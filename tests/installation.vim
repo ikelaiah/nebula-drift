@@ -1,9 +1,9 @@
 " Run outside the source tree, with only the installed package on packpath.
 set termguicolors nomore
 try
-  let &packpath = getcwd()
-  packloadall
-  helptags pack/nebula/start/nebula-drift/doc
+  packloadall!
+  call assert_true(filereadable('pack/nebula/start/nebula-drift/doc/tags'))
+  call assert_equal(1, len(globpath(&packpath, 'pack/*/start/*/doc/tags', 0, 1)))
   help nebula-drift-migration
   call assert_equal('nebula-drift.txt', expand('%:t'))
   close
@@ -18,6 +18,10 @@ try
     close
   endfor
 catch
+  if has('nvim')
+    echom string(nvim_list_runtime_paths())
+    echom string(nvim_get_runtime_file('doc/nebula-drift.txt', v:true))
+  endif
   call add(v:errors, v:throwpoint . ' ' . v:exception)
 endtry
 if !empty(v:errors)

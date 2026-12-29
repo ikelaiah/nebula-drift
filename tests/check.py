@@ -54,7 +54,10 @@ def check_package(editors):
         for folder in ("colors", "doc", "lua"):
             shutil.copytree(folder, package / folder, ignore=shutil.ignore_patterns("tags"))
         for editor in editors:
-            run(*editor, "-S", str(Path("tests/installation.vim").resolve()), cwd=tmp)
+            # Generate the index once, then exercise a fresh editor startup.
+            run(*editor, "-c", "helptags " + str(Path("pack/nebula/start/nebula-drift/doc")), "-c", "qa!", cwd=tmp)
+            run(*editor, "--cmd", "set packpath=.", "-S",
+                str(Path("tests/installation.vim").resolve()), cwd=tmp)
 
 
 def main():
