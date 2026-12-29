@@ -1,5 +1,6 @@
 """Exercise release policy and reject incomplete or modified downloads."""
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,14 @@ import release
 
 
 class Release(unittest.TestCase):
+    def test_documentation(self):
+        for name in ("README.md", "MIGRATION.md", "ENGINEERING.md"):
+            text = Path(name).read_text(encoding="utf-8")
+            for link in re.findall(r"\]\(([^)]+)\)", text):
+                path = link.split("#")[0]
+                if path and "://" not in path:
+                    self.assertTrue(Path(path).exists(), f"{name} links to missing {path}")
+
     def test_versions(self):
         for tag in ("v2.0.0", "v10.12.34"):
             self.assertEqual(release.version(tag), tag)

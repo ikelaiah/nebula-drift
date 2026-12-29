@@ -47,6 +47,16 @@ def check_theme(theme, editors):
             run(*editors[-1], "-l", f"{folder}/{test}.lua")
 
 
+def check_package(editors):
+    # Test native package discovery without prepending the checkout to runtimepath.
+    with tempfile.TemporaryDirectory() as tmp:
+        package = Path(tmp) / "pack/nebula/start/nebula-drift"
+        for folder in ("colors", "doc", "lua"):
+            shutil.copytree(folder, package / folder, ignore=shutil.ignore_patterns("tags"))
+        for editor in editors:
+            run(*editor, "-S", str(Path("tests/installation.vim").resolve()), cwd=tmp)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--nvim-only", action="store_true")
@@ -61,6 +71,7 @@ def main():
     for theme in (args.theme,) if args.theme else THEMES:
         check_theme(theme, editors)
     if not args.theme:
+        check_package(editors)
         run(sys.executable, "tests/generation.py")
         for editor in editors:
             for test in ("switch", "preferences"):

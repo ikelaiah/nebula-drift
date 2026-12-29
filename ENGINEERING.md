@@ -31,8 +31,10 @@ python3 tests/check.py --nvim-only
 ```
 
 The default exercises both themes, their independent help and smoke suites,
-isolated standalone installs, and transitions in both directions. Explicit
-theme selection scopes the run to one suite. The combined switch test runs
+isolated standalone installs, native package discovery and transitions in
+both directions. The native package test generates help tags in a temporary
+installation and loads both Lualine modules through Neovim's runtime path.
+Explicit theme selection scopes the run to one suite. The combined switch test runs
 only in the default and combined Neovim modes. Use the Neovim subset on
 Windows and macOS. Keep the editor runtime independent of Python and Node.
 
@@ -67,12 +69,12 @@ for test in tokens screenshots; do
 done
 xvfb-run -a gvim -f -Nu NONE -U NONE -n -i NONE -S tests/omega/smoke.vim
 xvfb-run -a bash scripts/screenshots.sh captures
-python3 tests/rosette/visual.py captures
+python3 tests/visual.py captures
 ```
 
 The GUI tests require GVim, Xvfb, xauth, xdotool, ImageMagick, DejaVu Sans
-Mono and Pillow. Keep the two Omega reference grids and the 16 Rosette
-captures under review. Preserve per-theme sample paths and asset directories.
+Mono and Pillow. Keep the two Omega reference grids and the 20 GVim
+captures across both themes under review. Preserve per-theme sample paths and asset directories.
 
 ## Shared highlighting engine
 
@@ -150,7 +152,9 @@ Only a push of a stable `vMAJOR.MINOR.PATCH` tag publishes. Each component
 is a non-negative decimal integer without leading zeros. Other `v*` tags,
 including prereleases, fail validation. Tag deletions cannot publish.
 
-1. Confirm the intended commit on main has passed checks. Review the
+1. Confirm repository visibility matches the intended audience. A private
+   repository restricts release downloads to users with access. Confirm
+   the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.
 2. When ready to publish, tag the reviewed commit and push only that tag.
    For example, `git tag -a v2.0.0 <commit> -m "Nebula Drift v2.0.0"`

@@ -12,7 +12,10 @@ Omega keeps its name. Both themes keep their existing option names.
 - **Manual installation** — Remove old copies of `colors/nebula_drift_rosette.vim`
   and `lua/lualine/themes/nebula_drift_rosette.lua` from your runtime directories.
   Extracting a ZIP over an older installation can leave these files behind.
-  Install the new plugin into a clean directory on your runtime path.
+  Extract the full plugin ZIP under a user directory listed by
+  `:set packpath?`, in `pack/nebula/start/nebula-drift/`. Check that
+  `colors/`, `doc/` and `lua/` are directly inside `nebula-drift/`.
+  Restart and run `:helptags /path/to/nebula-drift/doc` using the actual path.
 - **Standalone colourscheme** — Copy `colors/nebula-drift-omega.vim` or
   `colors/nebula-drift-rosette.vim` into your own `colors/` directory.
   Install the full plugin for Lualine and Vim help.
