@@ -1,5 +1,5 @@
 -- Run against the exact plugin revisions in ecosystem.lock.
-local root = assert(vim.env.ROSETTE_PLUGINS)
+local root = assert(vim.env.NEBULA_PLUGINS)
 vim.opt.rtp:prepend('.')
 for _, line in ipairs(vim.fn.readfile('tests/ecosystem.lock')) do
   local name = assert(line:match('/([^ ]+) '))
@@ -22,23 +22,27 @@ local function hl(name)
   return vim.api.nvim_get_hl(0, {name = name, link = false})
 end
 
-for _, style in ipairs({'dark', 'light', 'dark'}) do
-  vim.o.background = style
-  vim.cmd.colorscheme('nebula-drift-rosette')
-  assert(vim.wait(1000, function()
-    return hl('lualine_a_normal').bg == hl('Identifier').fg
-  end), 'Lualine failed to follow the active palette')
-  for group, target in pairs({
-    NvimTreeFolderName = 'Directory', NeoTreeDirectoryName = 'Directory',
-    NvimTreeGitFileDeletedHL = 'GitSignsDelete', NeoTreeGitAdded = 'GitSignsAdd',
-    SignifySignAdd = 'GitSignsAdd', GitGutterAdd = 'GitSignsAdd', WhichKey = 'RosetteAccent',
-    CmpItemAbbrMatch = 'RosetteMatch', BlinkCmpLabelMatch = 'RosetteMatch',
-    TelescopeBorder = 'FloatBorder', BlinkCmpMenuSelection = 'PmenuSel',
-    CmpItemKindFunction = 'Function',
-  }) do
-    assert(hl(group).fg and hl(group).fg == hl(target).fg, style .. ': ' .. group)
+for _, enhanced in ipairs({false, true}) do
+  vim.g.nebula_drift_rosette_high_contrast = enhanced
+  for _, style in ipairs({'dark', 'light', 'dark'}) do
+    vim.o.background = style
+    vim.cmd.colorscheme('nebula-drift-rosette')
+    assert(vim.wait(1000, function()
+      return hl('lualine_a_normal').bg == hl('Identifier').fg
+    end), 'Lualine failed to follow the active palette')
+    for group, target in pairs({
+      NvimTreeFolderName = 'Directory', NeoTreeDirectoryName = 'Directory',
+      NvimTreeGitFileDeletedHL = 'GitSignsDelete', NeoTreeGitAdded = 'GitSignsAdd',
+      SignifySignAdd = 'GitSignsAdd', GitGutterAdd = 'GitSignsAdd', WhichKey = 'RosetteAccent',
+      CmpItemAbbrMatch = 'RosetteMatch', BlinkCmpLabelMatch = 'RosetteMatch',
+      TelescopeBorder = 'FloatBorder', BlinkCmpMenuSelection = 'PmenuSel',
+      CmpItemKindFunction = 'Function',
+    }) do
+      assert(hl(group).fg and hl(group).fg == hl(target).fg, style .. ': ' .. group)
+    end
   end
 end
+vim.g.nebula_drift_rosette_high_contrast = false
 
 -- Existing Lualine configurations can still use the v1 spelling.
 vim.cmd.colorscheme('nebula_drift_rosette')

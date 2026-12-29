@@ -48,7 +48,7 @@
 23|000011111111111111111111111111111111111111111111111111111111111111111111111111
 CursorLine { bg = 1122856 }
 CursorLineNr { bg = 1122856, bold = true, cterm = { bold = true }, fg = 15247416 }
-LineNr { fg = 7892833 }
+LineNr { fg = 9273969 }
 Normal { bg = 793118, fg = 15654072 }
 pythonAsync { bold = true, cterm = { bold = true }, fg = 15247416 }
 pythonBuiltin { fg = 4757672 }

@@ -1,5 +1,5 @@
 -- Run against the exact plugin revisions in ecosystem.lock.
-local root = assert(vim.env.OMEGA_PLUGINS)
+local root = assert(vim.env.NEBULA_PLUGINS)
 vim.opt.rtp:prepend('.')
 for _, line in ipairs(vim.fn.readfile('tests/ecosystem.lock')) do
   local name = assert(line:match('/([^ ]+) '))
@@ -22,20 +22,24 @@ local function hl(name)
   return vim.api.nvim_get_hl(0, {name = name, link = false})
 end
 
-for _, style in ipairs({'dark', 'light', 'dark'}) do
-  vim.g.nebula_drift_omega_style = style
-  vim.cmd.colorscheme('nebula-drift-omega')
-  assert(vim.wait(1000, function()
-    return hl('lualine_a_normal').bg == hl('NebulaFunction').fg
-  end), 'Lualine failed to follow the active palette')
-  for group, target in pairs({
-    NvimTreeFolderName = 'Directory', NeoTreeDirectoryName = 'Directory',
-    NvimTreeGitDeletedIcon = 'Removed', NeoTreeGitAdded = 'Added',
-    SignifySignAdd = 'Added', GitGutterAdd = 'Added', WhichKey = 'Keyword',
-    CmpItemAbbrMatch = 'Keyword', BlinkCmpLabelMatch = 'Keyword',
-    TelescopePromptBorder = 'Keyword', BlinkCmpMenuSelection = 'PmenuSel',
-    CmpItemKindFunction = 'NebulaFunction', BlinkCmpKindMethod = 'NebulaFunction',
-  }) do
-    assert(hl(group).fg and hl(group).fg == hl(target).fg, style .. ': ' .. group)
+for _, enhanced in ipairs({false, true}) do
+  vim.g.nebula_drift_omega_high_contrast = enhanced
+  for _, style in ipairs({'dark', 'light', 'dark'}) do
+    vim.g.nebula_drift_omega_style = style
+    vim.cmd.colorscheme('nebula-drift-omega')
+    assert(vim.wait(1000, function()
+      return hl('lualine_a_normal').bg == hl('NebulaFunction').fg
+    end), 'Lualine failed to follow the active palette')
+    for group, target in pairs({
+      NvimTreeFolderName = 'Directory', NeoTreeDirectoryName = 'Directory',
+      NvimTreeGitDeletedIcon = 'Removed', NeoTreeGitAdded = 'Added',
+      SignifySignAdd = 'Added', GitGutterAdd = 'Added', WhichKey = 'Keyword',
+      CmpItemAbbrMatch = 'Keyword', BlinkCmpLabelMatch = 'Keyword',
+      TelescopePromptBorder = 'Keyword', BlinkCmpMenuSelection = 'PmenuSel',
+      CmpItemKindFunction = 'NebulaFunction', BlinkCmpKindMethod = 'NebulaFunction',
+    }) do
+      assert(hl(group).fg and hl(group).fg == hl(target).fg, style .. ': ' .. group)
+    end
   end
 end
+vim.g.nebula_drift_omega_high_contrast = false

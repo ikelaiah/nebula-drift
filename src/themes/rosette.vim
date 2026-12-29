@@ -63,7 +63,7 @@ call s:paint('VertSplit', 'edge', 'void')
 call s:paint('StatusLine', 'text', 'panel', 'bold', 'bold')
 call s:paint('StatusLineNC', 'dust', 'quiet')
 call s:paint('Pmenu', 'text', 'panel')
-call s:paint('PmenuSel', 'bright', 'purple')
+call s:paint('PmenuSel', 'bright', 'menuSelection', 'bold,underline', 'bold,underline')
 call s:paint('PmenuSbar', '', 'edge')
 call s:paint('PmenuThumb', '', 'purple')
 call s:paint('TabLine', 'dust', 'void')
@@ -301,54 +301,6 @@ hi! link javaField Identifier
 hi! link javaMember Identifier
 hi! link javaVariable Identifier
 hi! link javaLocalVar Identifier
-
-" Semantic-token fallback groups used by Vim LSP/Coc ecosystems.
-" These are safe no-ops when the plugin/group is absent.
-hi! link CocSemVariable Identifier
-hi! link CocSemParameter Identifier
-hi! link CocSemProperty Identifier
-hi! link CocSemField Identifier
-hi! link CocSemFunction Function
-hi! link CocSemMethod Function
-hi! link CocSemOperator Operator
-hi! link CocSemClass Type
-hi! link CocSemStruct Type
-hi! link CocSemInterface Type
-hi! link CocSemEnum Type
-hi! link CocSemEnumMember Constant
-hi! link CocSemType Type
-hi! link CocSemTypeParameter Type
-hi! link CocSemNamespace Include
-
-hi! link LspSemanticVariable Identifier
-hi! link LspSemanticParameter Identifier
-hi! link LspSemanticProperty Identifier
-hi! link LspSemanticField Identifier
-hi! link LspSemanticFunction Function
-hi! link LspSemanticMethod Function
-hi! link LspSemanticOperator Operator
-hi! link LspSemanticClass Type
-hi! link LspSemanticStruct Type
-hi! link LspSemanticInterface Type
-hi! link LspSemanticEnum Type
-hi! link LspSemanticEnumMember Constant
-hi! link LspSemanticType Type
-hi! link LspSemanticTypeParameter Type
-hi! link LspSemanticNamespace Include
-
-hi! link LspCxxHlSymVariable Identifier
-hi! link LspCxxHlSymParameter Identifier
-hi! link LspCxxHlSymField Identifier
-hi! link LspCxxHlSymMember Identifier
-hi! link LspCxxHlSymFunction Function
-hi! link LspCxxHlSymMethod Function
-hi! link LspCxxHlSymStaticMethod Function
-hi! link LspCxxHlSymClass Type
-hi! link LspCxxHlSymStruct Type
-hi! link LspCxxHlSymTypeAlias Type
-hi! link LspCxxHlSymEnum Type
-hi! link LspCxxHlSymEnumMember Constant
-hi! link LspCxxHlSymNamespace Include
 
 " ============================================================
 " LANGUAGE-SPECIFIC EXTRAS
@@ -867,18 +819,23 @@ call s:paint('SignifySignAdd', 'teal', '')
 call s:paint('SignifySignChange', 'gold', '')
 call s:paint('SignifySignDelete', 'red', '')
 
+" @plugins
+hi! link GitGutterChangeDelete GitGutterChange
+hi! link SignifySignChangeDelete SignifySignChange
+hi! link SignifySignDeleteFirstLine SignifySignDelete
+hi! link NERDTreeDir Directory
+hi! link NERDTreeDirSlash LineNr
+hi! link NERDTreeExecFile Function
+hi! link NERDTreeFile Normal
+hi! link NERDTreeOpenable Identifier
+hi! link NERDTreeClosable Identifier
+
 " Fugitive status sections, headings and file modifiers.
 hi! link fugitiveHash Identifier
 hi! link fugitiveHeader Title
-hi! link fugitiveHeading Title
 hi! link fugitiveSymbolicRef Function
 hi! link fugitiveCount Number
-hi! link fugitiveStagedHeading GitGutterAdd
-hi! link fugitiveStagedModifier GitGutterAdd
-hi! link fugitiveUnstagedHeading GitGutterChange
-hi! link fugitiveUnstagedModifier GitGutterChange
-hi! link fugitiveUntrackedHeading Comment
-hi! link fugitiveUntrackedModifier Comment
+
 " Keep paths at normal text contrast, using colour on their status markers.
 hi! link fugitiveStagedSection Normal
 hi! link fugitiveUnstagedSection Normal
@@ -893,19 +850,12 @@ call s:paint('CocErrorHighlight', '', '', 'undercurl', 'underline', 'red')
 call s:paint('CocWarningHighlight', '', '', 'undercurl', 'underline', 'orange')
 call s:paint('CocInfoHighlight', '', '', 'undercurl', 'underline', 'blue')
 call s:paint('CocHintHighlight', '', '', 'undercurl', 'underline', 'teal')
-for s:severity in ['Error', 'Warning', 'Info', 'Hint']
-  for s:surface in ['VirtualText', 'Float']
-    execute 'highlight! link Coc' . s:severity . s:surface . ' Coc' . s:severity . 'Sign'
-  endfor
-endfor
 hi! link CocMenuSel PmenuSel
 hi! link CocFloating Pmenu
-hi! link CocPumMenu Pmenu
+
 call s:paint('CocSelectedText', '', '', 'bold,underline', 'bold,underline')
-hi! link CocSearch CocSelectedText
-hi! link CocPumSearch CocSelectedText
+
 call s:paint('CocPumDetail', 'doc', '')
-hi! link CocPumShortcut CocPumDetail
 
 " fzf's Vim adapter reads these groups through g:fzf_colors.
 call s:paint('fzf1', 'gold', 'panel', 'bold', 'bold')
@@ -930,7 +880,7 @@ if has('nvim')
   call s:paint('PmenuKind', 'violet', 'panel')
   call s:paint('PmenuExtra', 'doc', 'panel')
   call s:paint('PmenuMatch', 'gold', 'panel', 'bold', 'bold')
-  call s:paint('PmenuMatchSel', 'bright', 'purple', 'bold,underline', 'bold,underline')
+  call s:paint('PmenuMatchSel', 'bright', 'menuSelection', 'bold,underline', 'bold,underline')
   call s:paint('RosetteAccent', 'blue', '')
   call s:paint('RosetteHint', 'teal', '')
   call s:paint('RosetteMuted', 'dust', '')
@@ -951,19 +901,27 @@ if has('nvim')
   hi! link MiniDiffSignAdd GitSignsAdd
   hi! link MiniDiffSignChange GitSignsChange
   hi! link MiniDiffSignDelete GitSignsDelete
+  let s:kind_function = 'Function'
+  let s:kind_variable = 'Identifier'
+  let s:kind_type = 'Type'
   " @links
-  hi! link MiniDiffOverChangeBuf DiffChange
-  hi! link MiniDiffOverContext DiffChange
-  hi! link MiniDiffOverContextBuf DiffChange
+  hi! link TelescopePromptBorder TelescopeBorder
+  hi! link TelescopeResultsBorder TelescopeBorder
+  hi! link TelescopePreviewBorder TelescopeBorder
+  hi! link NeoTreeRootName NeoTreeRootFolder
+  hi! link NeoTreeFileNameOpened Function
+  hi! link NvimTreeSymlink NvimTreeSymbolicLink
+  hi! link NvimTreeGitRenamed RosetteHint
+  hi! link NvimTreeGitStaged GitSignsAdd
+  hi! link NvimTreeGitMerge DiagnosticError
+  for s:state in ['Dirty', 'New', 'Deleted', 'Ignored', 'Merge', 'Renamed', 'Staged']
+    execute 'hi! link NvimTreeGit' . s:state . 'Icon NvimTreeGit' . s:state
+  endfor
   call s:paint('MiniStatuslineModeNormal', 'void', 'blue', 'bold', 'bold')
   call s:paint('MiniStatuslineModeInsert', 'void', 'teal', 'bold', 'bold')
   call s:paint('MiniStatuslineModeVisual', 'void', 'violet', 'bold', 'bold')
   call s:paint('MiniStatuslineModeReplace', 'void', 'red', 'bold', 'bold')
   call s:paint('MiniStatuslineModeCommand', 'void', 'gold', 'bold', 'bold')
-  hi! link MiniStatuslineDevinfo StatusLine
-  hi! link MiniStatuslineFileinfo StatusLine
-  hi! link PmenuBorder FloatBorder
-  hi! link PmenuSelBorder FloatBorder
   " Match spans must inherit the host row, including its selection colour.
   call s:paint('RosetteMatch', 'gold', '', 'bold,underline', 'bold,underline')
   call s:paint('RosetteLabel', 'text', '')
@@ -971,24 +929,15 @@ if has('nvim')
   call s:paint('WinSeparator', 'dust', '')
   hi! link TelescopeNormal NormalFloat
   hi! link TelescopeBorder FloatBorder
-  hi! link TelescopeTitle FloatTitle
   hi! link TelescopePromptPrefix RosetteFocus
   hi! link TelescopeMatching RosetteMatch
   hi! link TelescopeSelection PmenuSel
-  hi! link TelescopeSelectionCaret PmenuSel
-  hi! link TelescopeMultiSelection Visual
-  hi! link TelescopeResultsComment Comment
+  hi! link TelescopeResultsComment RosetteDetail
   hi! link GitSignsTopdelete GitSignsDelete
   hi! link GitSignsChangedelete GitSignsChange
   hi! link GitSignsUntracked GitSignsAdd
-  hi! link NvimTreeGitFileDirtyHL GitSignsChange
-  hi! link NvimTreeGitFileNewHL GitSignsAdd
-  hi! link NvimTreeGitFileDeletedHL GitSignsDelete
   hi! link NvimTreeGitFileIgnoredHL RosetteMuted
-  hi! link NvimTreeGitFileMergeHL DiagnosticError
-  hi! link NeoTreeFileName Normal
   hi! link NeoTreeGitRenamed RosetteHint
-  hi! link NeoTreeGitStaged GitSignsAdd
   hi! link WhichKey RosetteAccent
   hi! link WhichKeyGroup Function
   hi! link WhichKeyDesc NormalFloat
@@ -1001,11 +950,6 @@ if has('nvim')
   hi! link CmpItemAbbrDeprecated RosetteMuted
   hi! link CmpItemKind PreProc
   hi! link CmpItemMenu RosetteDetail
-  hi! link CmpItemKindFunction Function
-  hi! link CmpItemKindMethod Function
-  hi! link CmpItemKindVariable Identifier
-  hi! link CmpItemKindClass Type
-  hi! link CmpItemKindKeyword Keyword
   hi! link BlinkCmpLabel RosetteLabel
   hi! link BlinkCmpLabelMatch RosetteMatch
   hi! link BlinkCmpKind PreProc
@@ -1037,7 +981,6 @@ if has('nvim')
   hi! link NvimTreeGitUntracked RosetteHint
   hi! link NvimTreeGitConflict DiagnosticError
   hi! link NvimTreeSymbolicLink RosetteHint
-  hi! link NvimTreeFloatBorder FloatBorder
   hi! link NvimTreeWinSeparator WinSeparator
   hi! link DiagnosticSignError DiagnosticError
   hi! link DiagnosticFloatingError DiagnosticError

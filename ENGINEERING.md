@@ -35,29 +35,33 @@ theme selection scopes the run to one suite. The combined switch test runs
 only in the default and combined Neovim modes. Use the Neovim subset on
 Windows and macOS. Keep the editor runtime independent of Python and Node.
 
-Both palettes check 17 common resolved highlights at 4.5:1 in standard mode.
-Omega permits 3:1 for fg3 in standard mode. High contrast targets 7:1 for
-primary text. Rosette also checks xterm-256. User overrides and transparent
-surfaces can affect contrast. Review changes before updating any references.
+Both themes check resolved text against its actual host background, including
+both completion rows and all 25 LSP completion kinds in nvim-cmp and blink.cmp.
+The RGB minimum is 4.5:1 for tested text in both modes. High contrast raises
+the target for primary syntax, diagnostics, line numbers and normal text to
+7:1. Omega reserves fg3 for the scroll thumb and ANSI bright black. Rosette
+also checks xterm-256. Custom colours and transparent surfaces can change
+contrast. Review changes before updating any references.
 
 ## Linux integration
 
 The [workflow](.github/workflows/test.yml) pins Neovim and dependencies and
-specifies the complete commands. Set OMEGA_PLUGINS and ROSETTE_PLUGINS to
-external cache directories. Set OMEGA_MINI and OMEGA_GITSIGNS to the pinned
-mini.nvim and gitsigns.nvim checkouts. Use a C compiler, Node, clangd, rustc
+specifies the complete commands. Set NEBULA_PLUGINS to an external
+cache directory for the revisions in [ecosystem.lock](tests/ecosystem.lock).
+Use a C compiler, Node, clangd, rustc
 and rust-analyzer for the parser and local server tests.
 
 ```sh
 set -e
 npm ci --prefix tests/integration --ignore-scripts
 export PATH="$PWD/tests/integration/node_modules/.bin:$PATH"
+sh tests/ecosystem.sh
+export OMEGA_MINI="$NEBULA_PLUGINS/mini.nvim"
 for theme in omega rosette; do
-  sh tests/$theme/ecosystem.sh
   sh tests/$theme/integration/parsers.sh
   nvim --headless -u NONE -i NONE -l tests/$theme/integration/servers.lua
 done
-for test in tokens plugins screenshots; do
+for test in tokens screenshots; do
   nvim --headless -u NONE -i NONE -l tests/omega/$test.lua
 done
 xvfb-run -a gvim -f -Nu NONE -U NONE -n -i NONE -S tests/omega/smoke.vim
@@ -72,7 +76,8 @@ captures under review. Preserve per-theme sample paths and asset directories.
 ## Shared highlighting engine
 
 Edit `src/common/engine.vim` for background selection, high contrast,
-transparency and RGB, xterm and special highlight channels. The shared links
+transparency and RGB, xterm and special highlight channels. Vim and Neovim
+share the plugin links in `src/common/plugins.vim`. The additional links
 in `src/common/links.vim` are inserted in the appropriate scope for each
 theme. The lifecycle code in `src/common/lifecycle.vim` manages Neovim ANSI
 slots, syntax cleanup and theme-specific autocommand groups. It restores
@@ -80,8 +85,8 @@ only unchanged terminal slots and defers hidden-buffer cleanup until entry.
 
 Each `src/themes/*.vim` template owns the theme's highlight order, style
 and transparency rules, overrides and optional syntax patterns. The generator
-inserts the palettes and engine at the engine marker, inserts common links
-at the links marker and appends the lifecycle code. Keep both markers unique.
+fills the engine, plugins and links markers and appends the lifecycle code.
+Keep all three markers unique.
 Edit the source files and commit both generated outputs. The underscore
 Rosette alias remains a small forwarder.
 

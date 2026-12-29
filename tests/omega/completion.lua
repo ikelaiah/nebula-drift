@@ -47,7 +47,7 @@ for _, style in ipairs({'dark', 'light'}) do
       'DiagnosticError', 'DiagnosticWarn', 'DiagnosticInfo', 'DiagnosticHint', 'LineNr'}) do
     local fg = luminance(group, 'fg')
     local ratio = math.max(fg,bg)/math.min(fg,bg)
-    assert(ratio >= (group == 'LineNr' and 4.5 or 7), style .. ' ' .. group .. ' ' .. ratio)
+    assert(ratio >= 7, style .. ' ' .. group .. ' ' .. ratio)
   end
   vim.g.nebula_drift_omega_high_contrast = 0
   vim.cmd.colorscheme('nebula-drift-omega')

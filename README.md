@@ -42,7 +42,31 @@ terminal colours alone, set `g:nebula_drift_omega_terminal` or
 [:help nebula-drift-rosette](doc/nebula-drift-rosette.txt) for options.
 For Lualine, use the same hyphenated theme name after loading the scheme.
 
-## Plugin examples
+## Accessibility and plugin support
+
+Enable high contrast before loading the scheme you use.
+
+```vim
+let g:nebula_drift_omega_high_contrast = 1
+let g:nebula_drift_rosette_high_contrast = 1
+```
+
+Both themes target at least 4.5:1 for tested text on opaque backgrounds.
+High contrast raises the target to 7:1 for primary syntax, diagnostics,
+line numbers and normal text. Transparent backgrounds and personal colour
+overrides can change those ratios.
+
+Both themes provide highlights for these optional integrations.
+
+- **Completion and diagnostics** – nvim-cmp, blink.cmp, coc.nvim and Neovim LSP.
+- **Files and navigation** – Telescope, fzf, which-key.nvim, Neo-tree, nvim-tree and NERDTree.
+- **Git** – Gitsigns, GitGutter, Signify, Fugitive and mini.diff.
+- **Editor UI** – Lualine, mini.statusline, vim-illuminate and vim-indent-guides.
+
+Completion colours cover all 25 LSP item kinds in nvim-cmp and blink.cmp.
+See the theme help for fzf colour mappings and indent guide settings.
+
+### Plugin examples
 
 | Omega | Rosette |
 |---|---|

@@ -1,10 +1,10 @@
 #!/bin/sh
 # Download test-only dependencies once. Keep them outside the project.
 set -eu
-: "${OMEGA_PLUGINS:?Set OMEGA_PLUGINS to a test dependency directory}"
-mkdir -p "$OMEGA_PLUGINS"
+: "${NEBULA_PLUGINS:?Set NEBULA_PLUGINS to a test dependency directory}"
+mkdir -p "$NEBULA_PLUGINS"
 while read -r repo revision; do
-  path="$OMEGA_PLUGINS/${repo##*/}"
+  path="$NEBULA_PLUGINS/${repo##*/}"
   if [ ! -d "$path" ]; then
     git init -q "$path"
     git -C "$path" fetch -q --depth=1 "https://github.com/$repo.git" "$revision"
@@ -12,4 +12,8 @@ while read -r repo revision; do
   fi
   test "$(git -C "$path" rev-parse HEAD)" = "$revision"
 done < tests/ecosystem.lock
-nvim --headless -u NONE -n -i NONE -l tests/omega/ecosystem.lua
+for theme in omega rosette; do
+  echo "Testing $theme with pinned plugins"
+  nvim --headless -u NONE -n -i NONE -l "tests/$theme/ecosystem.lua"
+  nvim --headless -u NONE -n -i NONE -l tests/plugins.lua "$theme"
+done

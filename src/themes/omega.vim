@@ -34,15 +34,15 @@ call s:paint('NormalNC', 'fg1', 'bg0')
 call s:paint('CursorLine', '', 'bg1')
 call s:paint('CursorColumn', '', 'bg1')
 call s:paint('CursorLineNr', 'amber1', 'bg1', 'bold', 'bold')
-call s:paint('LineNr', 'fg3', '')
-call s:paint('SignColumn', 'fg3', 'bg0')
+call s:paint('LineNr', 'gutter', '')
+call s:paint('SignColumn', 'gutter', 'bg0')
 call s:paint('ColorColumn', '', 'bg2')
-call s:paint('FoldColumn', 'fg3', 'bg0')
+call s:paint('FoldColumn', 'gutter', 'bg0')
 call s:paint('Folded', 'fg1', 'bg2', 'italic', 'italic')
 call s:paint('VertSplit', 'bg4', '')
 call s:paint('WinSeparator', 'bg4', '')
 call s:paint('EndOfBuffer', 'bg3', '')
-call s:paint('Conceal', 'fg3', '')
+call s:paint('Conceal', 'gutter', '')
 
 " ── Selection & Search ─────────────────────────────────────
 call s:paint('Visual', 'selectionText', 'selection')
@@ -131,7 +131,7 @@ call s:paint('Delimiter', 'sienna1', '')
 call s:paint('SpecialComment', 'fg2', '', 'bold,italic', 'bold,italic')
 call s:paint('Debug', 'rose0', '')
 call s:paint('Underlined', 'teal0', '', 'underline', 'underline')
-call s:paint('Ignore', 'fg3', '')
+call s:paint('Ignore', 'gutter', '')
 call s:paint('Error', 'rose1', '', 'bold,underline', 'bold,underline')
 call s:paint('Todo', 'amber1', 'bg2', 'bold,italic', 'bold,italic')
 
@@ -285,7 +285,7 @@ call s:paint('markdownH3', 'jade0', '', 'bold', 'bold')
 call s:paint('markdownH4', 'teal0', '', 'bold', 'bold')
 call s:paint('markdownH5', 'fg0', '', 'bold', 'bold')
 call s:paint('markdownH6', 'fg1', '', 'bold', 'bold')
-call s:paint('markdownRule', 'fg3', '')
+call s:paint('markdownRule', 'gutter', '')
 call s:paint('markdownBold', 'amber0', '', 'bold', 'bold')
 call s:paint('markdownItalic', 'amber0', '', 'italic', 'italic')
 call s:paint('markdownBoldItalic', 'amber0', '', 'bold,italic', 'bold,italic')
@@ -443,7 +443,15 @@ highlight! link GitSignsUntracked Added
 highlight! link MiniDiffSignAdd Added
 highlight! link MiniDiffSignChange Changed
 highlight! link MiniDiffSignDelete Removed
+let s:kind_function = 'NebulaFunction'
+let s:kind_variable = 'NebulaVariable'
+let s:kind_type = 'PmenuKind'
 " @links
+hi! link TelescopeResultsComment PmenuExtra
+hi! link NvimTreeGitFileIgnoredHL Comment
+hi! link NvimTreeSymbolicLink NvimTreeSymlink
+hi! link NeoTreeRootFolder NeoTreeRootName
+hi! link WhichKeyIcon NebulaFunction
 
 call s:paint('MiniStatuslineModeNormal', 'bg0', 'teal1', 'bold', 'bold')
 call s:paint('MiniStatuslineModeInsert', 'bg0', 'jade0', 'bold', 'bold')
@@ -473,11 +481,6 @@ highlight! link SignifySignChange Changed
 highlight! link SignifySignDelete Removed
 highlight! link SignifySignDeleteFirstLine Removed
 highlight! link SignifySignChangeDelete Changed
-highlight! link SignifyLineAdd DiffAdd
-highlight! link SignifyLineChange DiffChange
-highlight! link SignifyLineDelete DiffDelete
-highlight! link SignifyLineDeleteFirstLine DiffDelete
-highlight! link SignifyLineChangeDelete DiffChange
 
 " File explorers
 for s:tree in ['NeoTree', 'NvimTree']
@@ -516,7 +519,7 @@ highlight! link NvimTreeSymlink Underlined
 highlight! link WhichKey Keyword
 highlight! link WhichKeyGroup NebulaFunction
 highlight! link WhichKeyDesc NebulaVariable
-highlight! link WhichKeySeparator Comment
+highlight! link WhichKeySeparator PmenuExtra
 highlight! link WhichKeyValue NebulaString
 
 " nvim-cmp and blink.cmp
@@ -528,23 +531,7 @@ highlight! link CmpItemMenu PmenuExtra
 highlight! link CmpItemKind PmenuKind
 highlight! link BlinkCmpLabel CmpItemAbbr
 highlight! link BlinkCmpLabelMatch CmpItemAbbrMatch
-highlight! link BlinkCmpLabelDeprecated CmpItemAbbrDeprecated
-highlight! link BlinkCmpLabelDetail PmenuExtra
-highlight! link BlinkCmpLabelDescription PmenuExtra
 highlight! link BlinkCmpKind CmpItemKind
-highlight! link BlinkCmpSource PmenuExtra
-highlight! link BlinkCmpSignatureHelp NormalFloat
-highlight! link BlinkCmpSignatureHelpBorder FloatBorder
-for [s:kind, s:target] in items({
-      \ 'Function': 'NebulaFunction', 'Method': 'NebulaFunction', 'Constructor': 'NebulaFunction',
-      \ 'Variable': 'NebulaVariable', 'Field': 'PmenuKind', 'Property': 'PmenuKind',
-      \ 'Class': 'PmenuKind', 'Interface': 'PmenuKind', 'Struct': 'PmenuKind',
-      \ 'Keyword': 'Keyword', 'Constant': 'PmenuKind', 'Snippet': 'PmenuExtra',
-      \ 'File': 'PmenuKind', 'Folder': 'PmenuKind', 'Operator': 'PmenuExtra'})
-  execute 'highlight! link CmpItemKind' . s:kind . ' ' . s:target
-  execute 'highlight! link BlinkCmpKind' . s:kind . ' ' . s:target
-endfor
-
 " ── Telescope ───────────────────────────────────────────────
 call s:paint('TelescopeNormal', 'fg0', 'bg1')
 call s:paint('TelescopeBorder', 'jade1', 'bg1')
@@ -557,7 +544,7 @@ call s:paint('TelescopePromptPrefix', 'amber0', '', 'bold', 'bold')
 
 " ── NERDTree / Netrw ────────────────────────────────────────
 call s:paint('NERDTreeDir', 'teal0', '')
-call s:paint('NERDTreeDirSlash', 'fg3', '')
+call s:paint('NERDTreeDirSlash', 'gutter', '')
 call s:paint('NERDTreeFile', 'fg1', '')
 call s:paint('NERDTreeExecFile', 'jade0', '', 'bold', 'bold')
 call s:paint('NERDTreeOpenable', 'amber0', '')
@@ -840,6 +827,12 @@ call s:paint('schemeLambda', 'teal0', '', 'bold', 'bold')
 call s:paint('schemeSpecialSyntax', 'amber0', '', 'italic', 'italic')
 
 " ── Popular Plugins ─────────────────────────────────────────
+" @plugins
+hi! link CocPumDetail PmenuExtra
+call s:paint('IlluminatedWordText', '', '', 'underline', 'underline', 'amber1')
+call s:paint('IlluminatedWordRead', '', '', 'underline', 'underline', 'teal1')
+call s:paint('IlluminatedWordWrite', '', '', 'bold,underline', 'bold,underline', 'rose1')
+
 " vim-fugitive
 call s:paint('fugitiveHash', 'teal1', '')
 call s:paint('fugitiveStagedSection', 'jade0', '', 'bold', 'bold')
@@ -859,13 +852,13 @@ call s:paint('CocWarningHighlight', '', '', 'undercurl', 'underline', 'gold0')
 call s:paint('CocInfoHighlight', '', '', 'undercurl', 'underline', 'teal1')
 call s:paint('CocHintHighlight', '', '', 'undercurl', 'underline', 'jade0')
 call s:paint('CocSelectedText', 'amber1', '', 'bold', 'bold')
-call s:paint('CocMenuSel', 'fg0', 'bg4', 'bold', 'bold')
+call s:paint('CocMenuSel', 'fg0', 'bgMenu', 'bold', 'bold')
 call s:paint('CocFloating', 'fg0', 'bg2')
 
 " fzf
 call s:paint('fzf1', 'amber1', 'bg3', 'bold', 'bold')
 call s:paint('fzf2', 'teal1', 'bg3')
-call s:paint('fzf3', 'fg2', 'bg3')
+call s:paint('fzf3', 'fg1', 'bg3')
 
 " vim-indent-guides
 call s:paint('IndentGuidesOdd', '', 'bg1')
@@ -1199,6 +1192,7 @@ call s:paint('NebulaHeuristicKeywordGuard', 'amber1', '', 'bold', 'bold')
 if has("nvim")
   " LSP semantic token types, with language-specific fallback via Neovim.
   highlight! link @lsp.type.parameter NebulaParameter
+  highlight! link @lsp.type.field NebulaMember
   highlight! link @lsp.type.property NebulaMember
   highlight! link @lsp.type.variable NebulaVariable
   highlight! link @lsp.type.function NebulaFunction

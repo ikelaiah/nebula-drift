@@ -48,9 +48,11 @@ the option to 0 and reload Rosette or switch to a different colour scheme.
 
 PLUGINS                                      *nebula-drift-rosette-plugins*
 
-Rosette highlights mini.statusline, mini.diff, Fugitive, coc.nvim and
-vim-illuminate when installed. Set g:indent_guides_auto_colors to 0 before
-loading vim-indent-guides to preserve Rosette's guide colours.
+Both themes highlight nvim-cmp, blink.cmp, Telescope, which-key, Neo-tree,
+nvim-tree, NERDTree, Gitsigns, GitGutter, Signify, mini.statusline,
+mini.diff, Fugitive, coc.nvim and vim-illuminate when installed.
+Set g:indent_guides_auto_colors to 0 before
+loading vim-indent-guides to preserve the theme's guide colours.
 
 For fzf, add these entries to g:fzf_colors to style the prompt, pointer
 and information line. >

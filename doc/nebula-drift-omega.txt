@@ -50,6 +50,19 @@ and NebulaDecorator. Use |:highlight| to inspect a group or |:hi-link| to
 link a language-specific group to a shared one. Choose colours that suit
 your current palette.
 
+Plugins                                                 *nebula-omega-plugins*
+
+Both themes highlight nvim-cmp, blink.cmp, Telescope, which-key, Neo-tree,
+nvim-tree, NERDTree, Gitsigns, GitGutter, Signify, mini.statusline,
+mini.diff, Fugitive, coc.nvim and vim-illuminate when installed.
+Set g:indent_guides_auto_colors to 0 before
+loading vim-indent-guides to preserve the theme's guide colours.
+
+For fzf, add these entries to g:fzf_colors to style the prompt, pointer
+and information line. >
+    let g:fzf_colors = {'prompt': ['fg', 'fzf1'],
+          \ 'pointer': ['fg', 'fzf2'], 'info': ['fg', 'fzf3']}
+<
 Neovim                                                 *nebula-omega-neovim*
 
 Set options through vim.g before vim.cmd.colorscheme(). For Lualine, install

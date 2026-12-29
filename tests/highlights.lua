@@ -12,28 +12,66 @@ local function luminance(rgb)
   return 0.2126 * linear(16) + 0.7152 * linear(8) + 0.0722 * linear(0)
 end
 
-local groups = {
-  'Normal', 'Comment', 'Keyword', 'Function', 'Identifier', 'Type', 'String',
-  'Number', 'DiagnosticError', 'DiagnosticWarn', 'DiagnosticInfo', 'DiagnosticHint',
-  'Pmenu', 'PmenuSel', 'Visual', 'NormalFloat', 'StatusLine',
-}
-for _, mode in ipairs({'dark', 'light'}) do
-  if theme == 'rosette' then
-    vim.o.background = mode
-    vim.cmd.colorscheme('nebula-drift-rosette')
-  else
-    vim.g.nebula_drift_omega_style = mode
-    vim.cmd.colorscheme('nebula-drift-omega')
-  end
+local function hl(name)
+  return vim.api.nvim_get_hl(0, {name=name, link=false, create=false})
+end
+
+local function audit(mode, enhanced)
+  vim.g['nebula_drift_' .. theme .. '_high_contrast'] = enhanced
+  vim.o.background = mode
+  vim.cmd.colorscheme('nebula-drift-' .. theme)
   assert(vim.g.colors_name == 'nebula-drift-' .. theme)
   assert(vim.o.background == mode)
-  local base = assert(vim.api.nvim_get_hl(0, {name='Normal', link=false}).bg)
-  for _, name in ipairs(groups) do
-    local hl = vim.api.nvim_get_hl(0, {name=name, link=false})
-    local fg = luminance(assert(hl.fg, name .. ' missing foreground'))
-    local bg = luminance(hl.bg or base)
-    local ratio = (math.max(fg, bg) + 0.05) / (math.min(fg, bg) + 0.05)
-    assert(ratio >= 4.5, ('%s %s contrast %.3f:1'):format(mode, name, ratio))
+  local base = assert(hl('Normal').bg)
+  local count = 0
+  local function check(names, surface, minimum)
+    for name in names:gmatch('%S+') do
+      local group = hl(name)
+      local fg = luminance(assert(group.fg, name .. ' missing foreground'))
+      local bg = luminance(surface and assert(hl(surface).bg, surface) or group.bg or base)
+      local ratio = (math.max(fg, bg) + 0.05) / (math.min(fg, bg) + 0.05)
+      assert(ratio >= (minimum or 4.5), ('%s %s on %s contrast %.3f:1'):format(
+        mode, name, surface or 'own background', ratio))
+      count = count + 1
+    end
   end
-  print(mode .. ': ' .. #groups .. ' shared highlight checks passed')
+  check([[Normal LineNr Comment Keyword Function Identifier Type String Operator Number Boolean
+    Special Directory DiagnosticError DiagnosticWarn DiagnosticInfo DiagnosticHint]],
+    nil, enhanced and 7 or 4.5)
+  check([[Pmenu PmenuSel Visual NormalFloat StatusLine StatusLineNC
+    MiniStatuslineModeNormal MiniStatuslineModeInsert MiniStatuslineModeVisual
+    MiniStatuslineModeReplace MiniStatuslineModeCommand MiniStatuslineDevinfo
+    MiniStatuslineFileinfo NeoTreeRootFolder NeoTreeFileNameOpened NeoTreeGitStaged
+    NERDTreeDir NERDTreeDirSlash NvimTreeRootFolder NvimTreeSymlink
+    GitGutterChangeDelete SignifySignChangeDelete SignifyLineAdd SignifyLineDelete
+    fugitiveStagedHeading fugitiveUnstagedHeading fugitiveUntrackedHeading fzf1 fzf2 fzf3
+    CocSemFunction LspSemanticVariable LspCxxHlSymClass CocMenuSel CocFloating
+    BlinkCmpSignatureHelp BlinkCmpGhostText TelescopeSelection TelescopeTitle]])
+  check('WhichKey WhichKeyDesc WhichKeyIcon WhichKeySeparator WhichKeyGroup WhichKeyValue',
+    'WhichKeyNormal')
+  check('TelescopeResultsComment TelescopeMatching TelescopePromptPrefix', 'TelescopeNormal')
+  check('TelescopeMatching', 'TelescopeSelection')
+  for _, severity in ipairs({'Error', 'Warning', 'Info', 'Hint'}) do
+    check('Coc' .. severity .. 'Float', 'CocFloating')
+    check('Coc' .. severity .. 'VirtualText')
+  end
+  for _, state in ipairs({'Dirty', 'New', 'Deleted', 'Ignored', 'Merge', 'Renamed', 'Staged'}) do
+    check('NvimTreeGit' .. state .. 'Icon')
+  end
+  for _, surface in ipairs({'Pmenu', 'PmenuSel'}) do
+    check([[CmpItemAbbr CmpItemAbbrDeprecated CmpItemAbbrMatch CmpItemKind CmpItemMenu
+      BlinkCmpLabel BlinkCmpLabelMatch BlinkCmpLabelDeprecated BlinkCmpLabelDetail
+      BlinkCmpLabelDescription BlinkCmpKind BlinkCmpSource CocPumDetail CocPumShortcut]], surface)
+    for _, kind in ipairs(vim.lsp.protocol.CompletionItemKind) do
+      local cmp, blink = 'CmpItemKind' .. kind, 'BlinkCmpKind' .. kind
+      check(cmp .. ' ' .. blink, surface)
+      assert(hl(cmp).fg == hl(blink).fg, kind)
+    end
+  end
+  print(('%s %s high contrast=%s: %d text pairs passed'):format(theme, mode, enhanced, count))
+end
+
+for _, mode in ipairs({'dark', 'light'}) do
+  audit(mode, false)
+  audit(mode, true)
 end

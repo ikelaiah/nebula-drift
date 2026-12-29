@@ -1,17 +1,21 @@
 -- Exercise the optional plugins in isolation from users' configuration.
+local theme = assert(arg[1])
+local omega = theme == 'omega'
+local scheme = 'nebula-drift-' .. theme
 vim.opt.rtp:prepend('.')
-for _, line in ipairs(vim.fn.readfile('tests/rosette/rosette.lock')) do
-  vim.opt.rtp:append(assert(vim.env.ROSETTE_PLUGINS) .. '/' .. line:match('/([^ ]+) '))
+for _, line in ipairs(vim.fn.readfile('tests/ecosystem.lock')) do
+  vim.opt.rtp:append(assert(vim.env.NEBULA_PLUGINS) .. '/' .. line:match('/([^ ]+) '))
 end
 vim.o.termguicolors = true
 vim.g.coc_start_at_startup = 0
 vim.g.indent_guides_auto_colors = 0
 vim.g.fzf_colors = {prompt={'fg', 'fzf1'}, pointer={'fg', 'fzf2'}, info={'fg', 'fzf3'}}
-vim.cmd.colorscheme('nebula-drift-rosette')
+vim.cmd.colorscheme(scheme)
 for _, plugin in ipairs({'fugitive', 'fzf', 'indent_guides', 'coc'}) do
   vim.cmd('runtime plugin/' .. plugin .. '.vim')
 end
 assert(vim.g.did_coc_loaded and vim.g.loaded_fugitive and vim.g.loaded_indent_guides)
+require('gitsigns').setup({auto_attach=false})
 require('mini.statusline').setup({use_icons=false})
 local diff = require('mini.diff')
 diff.setup({source = diff.gen_source.none()})
@@ -20,13 +24,19 @@ local function hl(name)
 end
 
 for _, enhanced in ipairs({false, true}) do
-  vim.g.nebula_drift_rosette_high_contrast = enhanced
+  vim.g['nebula_drift_' .. theme .. '_high_contrast'] = enhanced
   for _, style in ipairs({'dark', 'light'}) do
+    if omega then vim.g.nebula_drift_omega_style = style end
     vim.o.background = style
-    vim.cmd.colorscheme('nebula-drift-rosette')
+    vim.cmd.colorscheme(scheme)
     assert(MiniStatusline.active():find('MiniStatuslineModeNormal'))
-    assert(hl('MiniStatuslineModeNormal').bg == hl('Identifier').fg)
+    assert(hl('MiniStatuslineModeNormal').bg == hl(omega and 'NebulaFunction' or 'Identifier').fg)
     for suffix, group in pairs({Add='GitSignsAdd', Change='GitSignsChange', Delete='GitSignsDelete'}) do
+      assert(hl(group).fg, group)
+      if omega then
+        local base = ({Add='Added', Change='Changed', Delete='Removed'})[suffix]
+        assert(hl(group).fg == hl(base).fg, group)
+      end
       assert(hl('MiniDiffSign' .. suffix).fg == hl(group).fg, suffix)
     end
     assert(hl('CocMenuSel').bg == hl('PmenuSel').bg)
@@ -60,3 +70,25 @@ vim.bo.syntax = 'fugitive'
 local id = vim.fn.synID(1, 1, 1)
 assert(vim.fn.synIDattr(id, 'name') == 'fugitiveStagedHeading')
 assert(vim.fn.synIDtrans(id) == vim.fn.hlID('GitGutterAdd'))
+
+-- Use an isolated index so the checkout and the user's Git settings are untouched.
+local dir = vim.fn.tempname()
+vim.fn.mkdir(dir, 'p')
+local function git(...)
+  local cmd = {'git', '-C', dir}
+  local result = vim.system(vim.list_extend(cmd, {...})):wait()
+  assert(result.code == 0, result.stderr)
+end
+git('init', '-q')
+vim.fn.writefile({'original'}, dir .. '/example.txt')
+git('add', 'example.txt')
+vim.cmd('edit! ' .. vim.fn.fnameescape(dir .. '/example.txt'))
+require('gitsigns').attach(vim.api.nvim_get_current_buf())
+assert(vim.wait(4000, function() return vim.b.gitsigns_status_dict ~= nil end), 'Gitsigns attach failed')
+vim.api.nvim_buf_set_lines(0, 0, -1, false, {'changed'})
+assert(vim.wait(4000, function()
+  local hunks = require('gitsigns').get_hunks()
+  return hunks and #hunks > 0
+end), 'Gitsigns did not detect the edit')
+require('gitsigns').detach()
+vim.fn.delete(dir, 'rf')
