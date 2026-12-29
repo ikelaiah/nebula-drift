@@ -7,6 +7,8 @@ augroup END
 let g:terminal_color_1 = '#114477'
 unlet! g:terminal_color_3
 try
+  let s:themes = filter(getcompletion('nebula', 'color'), "v:val =~# '^nebula[-_]drift[-_]'")
+  call assert_equal(['nebula-drift-omega', 'nebula-drift-rosette'], sort(s:themes))
   for [s:style, s:omega, s:rosette] in [
         \ ['dark', ['#0c1a1e', '#050e11'], ['#0d0918', '#080512']],
         \ ['light', ['#fff8eb', '#ffffff'], ['#faf7f5', '#fffcfa']]]
@@ -14,7 +16,8 @@ try
     for s:hc in [0, 1]
       let g:nebula_drift_omega_high_contrast = s:hc
       let g:nebula_drift_rosette_high_contrast = s:hc
-      for s:name in ['nebula-drift-omega', 'nebula-drift-rosette', 'nebula_drift_rosette', 'nebula-drift-omega']
+      " Reload Rosette once before returning to Omega to exercise repeated activation.
+      for s:name in ['nebula-drift-omega', 'nebula-drift-rosette', 'nebula-drift-rosette', 'nebula-drift-omega']
         let g:seen = []
         execute 'colorscheme ' . s:name
         call assert_equal([[s:name, s:name]], g:seen)

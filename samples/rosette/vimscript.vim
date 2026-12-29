@@ -30,16 +30,16 @@ function! s:DumpPalette() abort
   endfor
 endfunction
 
-command! NebulaPreview call s:EchoTheme('nebula_drift_rosette') | call s:DumpPalette()
+command! NebulaPreview call s:EchoTheme('nebula-drift-rosette') | call s:DumpPalette()
 
 augroup NebulaDriftPreview
   autocmd!
-  autocmd VimEnter * call s:EchoTheme('nebula_drift_rosette')
-  autocmd ColorScheme * if g:colors_name ==# 'nebula_drift_rosette' | call s:DumpPalette() | endif
+  autocmd VimEnter * call s:EchoTheme('nebula-drift-rosette')
+  autocmd ColorScheme * if g:colors_name ==# 'nebula-drift-rosette' | call s:DumpPalette() | endif
 augroup END
 
 highlight link NebulaAccent Statement
-nnoremap <silent> <leader>nr :colorscheme nebula_drift_rosette<CR>
+nnoremap <silent> <leader>nr :colorscheme nebula-drift-rosette<CR>
 nnoremap <silent> <leader>np :NebulaPreview<CR>
 
 for s:group in ['Comment', 'Statement', 'Function', 'Type', 'String']

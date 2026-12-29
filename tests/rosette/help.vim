@@ -1,6 +1,8 @@
 set runtimepath^=.
 try
   helptags doc
+  help nebula-drift-migration
+  call assert_equal('nebula-drift.txt', expand('%:t'))
   help nebula-drift-rosette
   call assert_equal('nebula-drift-rosette.txt', expand('%:t'))
   help nebula-drift-rosette-lualine

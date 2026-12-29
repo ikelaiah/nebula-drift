@@ -12,14 +12,14 @@ Dark theme preview for Vim / Neovim.
 
 ## Inline styles
 
-Use `:colorscheme nebula_drift_rosette` and enable **true color** with
+Use `:colorscheme nebula-drift-rosette` and enable **true color** with
 `set termguicolors`.
 
 > The Rosette Nebula palette is bold but readable.
 
 ```vim
 set background=dark
-colorscheme nebula_drift_rosette
+colorscheme nebula-drift-rosette
 ```
 
 ## Language coverage

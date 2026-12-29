@@ -44,13 +44,5 @@ for _, enhanced in ipairs({false, true}) do
 end
 vim.g.nebula_drift_rosette_high_contrast = false
 
--- Existing Lualine configurations can still use the v1 spelling.
-vim.cmd.colorscheme('nebula_drift_rosette')
-require('lualine').setup({options = {theme = 'nebula_drift_rosette', icons_enabled = false}})
-for _, style in ipairs({'light', 'dark'}) do
-  vim.o.background = style
-  assert(vim.g.colors_name == 'nebula_drift_rosette')
-  assert(vim.wait(1000, function()
-    return hl('lualine_a_normal').bg == hl('Identifier').fg
-  end), 'Legacy Lualine theme failed to follow ' .. style)
-end
+-- A v1 configuration must not silently load a compatibility module.
+assert(#vim.api.nvim_get_runtime_file('lua/lualine/themes/nebula_drift_rosette.lua', true) == 0)

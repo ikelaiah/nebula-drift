@@ -15,8 +15,9 @@ with omega/ or rosette/ to avoid collisions.
 | Rosette v1.5.0 | [dd4df61](https://github.com/ikelaiah/nebula-drift-rosette/commit/dd4df611f551a438e9c230b7ccf76fe21d640155) | [Changes](CHANGELOG-rosette.md) |
 
 Each generated Vim file embeds the engine and works without Python.
-Rosette's legacy Vimscript entry point loads its sibling and preserves
-the requested alias.
+The only public names for colourschemes and Lualine themes are
+`nebula-drift-omega` and `nebula-drift-rosette`. Keep option identifiers
+unchanged. See [the v2 migration guide](MIGRATION.md).
 
 ## Baseline
 
@@ -87,14 +88,14 @@ Each `src/themes/*.vim` template owns the theme's highlight order, style
 and transparency rules, overrides and optional syntax patterns. The generator
 fills the engine, plugins and links markers and appends the lifecycle code.
 Keep all three markers unique.
-Edit the source files and commit both generated outputs. The underscore
-Rosette alias remains a small forwarder.
+Edit the source files and commit both generated outputs.
 
 CI runs the pinned vimcolorschemes extractor against the plugin with no
 user overrides. To reproduce with the checkout specified in the workflow,
 run `nvim --headless -u NONE -i NONE -l tests/extractor.lua .deps/extractor`.
-This checks completion, actual dark and light background colours and legacy
-alias equivalence. It does not submit the repository to the website.
+The extractor must find exactly the two hyphenated Nebula Drift names and
+return the expected dark and light background colours for each. This check
+runs locally and does not submit the repository to the website.
 
 ## Palette maintenance
 

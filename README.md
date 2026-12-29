@@ -79,12 +79,13 @@ contain additional examples. Use the installation instructions above for the com
 
 ## Upgrading from v1
 
-The full plugin retains `nebula_drift_rosette` as a colourscheme and Lualine
-alias. Each spelling fires its own ColorScheme event and sets g:colors_name
-to the requested name. Update matching callbacks when changing spelling.
-Vimscript option names keep their underscores. Standalone Rosette users
-should replace the old file with `nebula-drift-rosette.vim` and update their
-colourscheme command. Omega retains its original filename.
+**Breaking change in v2.0.0** — Rosette now uses `nebula-drift-rosette`
+for both the colourscheme and Lualine. Replace `nebula_drift_rosette` in
+theme selections, `ColorScheme` callbacks and `g:colors_name` comparisons.
+Keep underscores in Vimscript and Lua option names. Omega keeps its name.
+
+Follow the [migration guide](MIGRATION.md) or run `:help nebula-drift-migration`
+for upgrade steps and instructions for finding old runtime files.
 
 Find all 16 [terminal presets](terminals) under Alacritty, kitty, Mintty
 or Windows Terminal. Omega's old `terminal/` path is now `terminals/`.
@@ -96,7 +97,7 @@ or Windows Terminal. Omega's old `terminal/` path is now `terminals/`.
 [theme definitions](src/themes), then run `python3 scripts/generate.py`.
 Each generated Vim file includes the engine and works without Python.
 CI uses [vimcolorschemes' extractor](https://github.com/vimcolorschemes/extractor.nvim)
-to check both backgrounds. The legacy Rosette name also appears in colour
-completion and can appear as a separate preview.
+to verify that the plugin exposes exactly two schemes and that both
+produce dark and light previews.
 
 See [engineering and migration notes](ENGINEERING.md) for tests and history.

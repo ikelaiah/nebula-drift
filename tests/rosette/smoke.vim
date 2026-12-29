@@ -16,13 +16,11 @@ try
   let s:reports = {}
   for s:mode in ['dark', 'light']
     let s:bg = s:mode ==# 'light' ? '#faf7f5' : '#0d0918'
-    for s:name in ['nebula_drift_rosette', 'nebula-drift-rosette']
-      execute 'set background=' . s:mode
-      execute 'colorscheme ' . s:name
-      call assert_equal(s:name, g:colors_name)
-      call assert_equal(s:mode, &background)
-      call assert_equal(s:bg, tolower(synIDattr(hlID('Normal'), 'bg#', 'gui')))
-    endfor
+    let &background = s:mode
+    colorscheme nebula-drift-rosette
+    call assert_equal('nebula-drift-rosette', g:colors_name)
+    call assert_equal(s:mode, &background)
+    call assert_equal(s:bg, tolower(synIDattr(hlID('Normal'), 'bg#', 'gui')))
 
     if s:mode ==# 'light'
       let s:expected = [

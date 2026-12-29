@@ -9,11 +9,13 @@ local extractor = require('extractor')
 local names = vim.tbl_filter(function(name)
   return name:match('^nebula[-_]drift[-_]')
 end, extractor.colorschemes())
-local data = extractor.extract({colorschemes = names})
 local expected = {
   ['nebula-drift-omega'] = {dark = '#0C1A1E', light = '#FFF8EB'},
   ['nebula-drift-rosette'] = {dark = '#0D0918', light = '#FAF7F5'},
 }
+assert(vim.deep_equal(vim.fn.sort(names), vim.fn.sort(vim.tbl_keys(expected))),
+  'Unexpected Nebula Drift schemes: ' .. vim.inspect(names))
+local data = extractor.extract({colorschemes = names})
 for name, modes in pairs(expected) do
   for mode, background in pairs(modes) do
     local groups = assert(data[name] and data[name][mode], name .. ' missing ' .. mode)
@@ -27,4 +29,3 @@ for name, modes in pairs(expected) do
   end
   print(name .. ' passed dark and light extraction')
 end
-assert(vim.deep_equal(data.nebula_drift_rosette, data['nebula-drift-rosette']))

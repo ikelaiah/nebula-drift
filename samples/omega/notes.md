@@ -1,4 +1,4 @@
-# Nebula Drift: Rosette Sample
+# Nebula Drift: Omega Sample
 
 Dark theme preview for Vim / Neovim.
 
@@ -12,14 +12,14 @@ Dark theme preview for Vim / Neovim.
 
 ## Inline styles
 
-Use `:colorscheme nebula_drift_rosette` and enable **true color** with
+Use `:colorscheme nebula-drift-omega` and enable **true color** with
 `set termguicolors`.
 
-> The Rosette Nebula palette is bold but readable.
+> The Omega palette is bold but readable.
 
 ```vim
 set background=dark
-colorscheme nebula_drift_rosette
+colorscheme nebula-drift-omega
 ```
 
 ## Language coverage

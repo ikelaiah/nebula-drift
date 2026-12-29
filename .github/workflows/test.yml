@@ -37,7 +37,7 @@ jobs:
           ref: 0f17ecf356154a5f65d9aba85b6674a625f30aaf
           path: .deps/extractor
           persist-credentials: false
-      - name: Verify vimcolorschemes discovery and light and dark previews
+      - name: Verify exactly two Nebula Drift schemes and their light and dark previews
         run: nvim --headless -u NONE -i NONE -l tests/extractor.lua .deps/extractor
       - name: Check syntax, Tree-sitter and LSP tokens
         run: nvim --headless -u NONE -n -i NONE -l tests/omega/tokens.lua
@@ -138,7 +138,7 @@ jobs:
           persist-credentials: false
       - name: Build preview from the tested tree
         run: |
-          git archive -o nebula-drift-preview.zip HEAD colors lua doc LICENSE
+          git archive -o nebula-drift-preview.zip HEAD colors lua doc LICENSE MIGRATION.md
           git archive -o nebula-drift-terminals-preview.zip HEAD terminals LICENSE
           unzip -t nebula-drift-preview.zip
           unzip -t nebula-drift-terminals-preview.zip
