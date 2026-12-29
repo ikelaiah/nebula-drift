@@ -1,4 +1,4 @@
-"""Validate committed presets independently of the Lua exporter."""
+"""Validate committed presets independently of the shared generator."""
 import json
 from pathlib import Path
 import tomllib
@@ -12,6 +12,11 @@ for style in ('dark', 'light'):
     mintty = dict(line.split('=') for line in preset('mintty', 'minttyrc').splitlines())
     windows = json.loads(preset('windows-terminal', 'json'))
     alacritty = tomllib.loads(preset('alacritty', 'toml'))['colors']
+
+    assert windows['name'] == f'Nebula Drift Omega {style.title()}'
+    assert alacritty['cursor']['text'] == kitty['cursor_text_color']
+    assert alacritty['selection']['text'] == kitty['selection_foreground']
+    assert bytes(map(int, mintty['HighlightForegroundColour'].split(','))).hex() == kitty['selection_foreground'][1:]
 
     def compare(slot, key, name, color):
         rgb = bytes(map(int, mintty[name].split(',')))

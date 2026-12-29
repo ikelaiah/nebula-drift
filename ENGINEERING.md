@@ -15,8 +15,7 @@ with omega/ or rosette/ to avoid collisions.
 | Rosette v1.5.0 | [dd4df61](https://github.com/ikelaiah/nebula-drift-rosette/commit/dd4df611f551a438e9c230b7ccf76fe21d640155) | [Changes](CHANGELOG-rosette.md) |
 
 Both standalone themes are self-contained. Rosette's legacy Vimscript entry
-point loads its sibling and preserves the requested alias. Keep the two
-palette implementations separate during the coexistence phase.
+point loads its sibling and preserves the requested alias. Both themes embed generated palettes. The highlight renderers remain separate.
 
 ## Baseline
 
@@ -69,10 +68,30 @@ The GUI tests require GVim, Xvfb, xauth, xdotool, ImageMagick, DejaVu Sans
 Mono and Pillow. Keep the two Omega reference grids and the 16 Rosette
 captures under review. Preserve per-theme sample paths and asset directories.
 
-## Maintenance
+## Palette maintenance
 
-Refresh Rosette with `python3 scripts/generate.py` after editing palette.toml.
-For Omega use `UPDATE_TERMINAL=1 nvim --headless -u NONE -i NONE -l tests/omega/terminal.lua`.
-Inspect the diffs for all 16 presets. Keep test dependency revisions pinned.
-The read-only workflow only builds preview archives after Linux, Windows,
-macOS and visual checks pass. Release publication is disabled during migration.
+Edit [Omega](palettes/omega.toml) or [Rosette](palettes/rosette.toml).
+Each file contains dark and light tables with matching role names. Omega
+uses RGB strings and Rosette uses RGB plus a fixed xterm index from 16 to
+255. Each high_contrast table overrides existing roles. Each ansi table has
+eight normal and eight bright entries. Slot values are role names or literal
+RGB strings. References follow the active palette in Neovim. Standalone
+profiles use the standard dark and light palettes.
+
+```sh
+python3 scripts/generate.py
+python3 scripts/generate.py --check
+python3 tests/check.py
+```
+
+Use `--theme omega` or `--theme rosette` to scope generation or verification.
+The generator replaces only the marked blocks in the two standalone Vim files
+and writes dark and light presets for Alacritty, kitty, Mintty and Windows
+Terminal. Commit the TOML and regenerated files together. Review the diff
+for profile names, cursor and selection colours and ANSI slot order.
+The check command reports missing or stale outputs without rewriting them.
+Generation requires Python 3.11+ only during development.
+
+Keep test dependency revisions pinned. The read-only workflow builds preview
+archives after Linux, Windows, macOS and visual checks pass. Release
+publication is disabled during migration.

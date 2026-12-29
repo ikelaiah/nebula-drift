@@ -18,8 +18,8 @@ def run(*args, cwd=None, **env):
 def check_theme(theme, editors):
     print("Testing", theme, flush=True)
     folder = f"tests/{theme}"
+    run(sys.executable, "scripts/generate.py", "--theme", theme, "--check")
     if theme == "rosette":
-        run(sys.executable, "scripts/generate.py", "--check")
         run(sys.executable, f"{folder}/terminals.py")
     else:
         run(sys.executable, f"{folder}/contrast.py")
@@ -61,6 +61,7 @@ def main():
     for theme in (args.theme,) if args.theme else THEMES:
         check_theme(theme, editors)
     if not args.theme:
+        run(sys.executable, "tests/generation.py")
         for editor in editors:
             run(*editor, "-S", "tests/switch.vim")
 

@@ -31,9 +31,9 @@ Override palette roles per variant after high contrast is applied. >
           \ 'dark':  {'violet': ['#D7AFFF', 183]},
           \ 'light': {'violet': ['#5F0087', 54]}}
 <
-Each pair contains #RRGGBB and a terminal index (0 to 255). See palette.toml
-for role names. Unrecognised roles and malformed pairs are ignored. Set to
-{} and reload to clear. The default is {}.
+Each pair contains #RRGGBB and a terminal index (0 to 255).
+See palettes/rosette.toml for role names. Unrecognised roles and malformed
+pairs are ignored. Set to {} and reload to clear. The default is {}.
 
                                             *g:nebula_drift_rosette_terminal*
 Neovim uses 16 palette slots for new :terminal buffers by default. Set to 0

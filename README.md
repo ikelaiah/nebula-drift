@@ -61,4 +61,11 @@ colourscheme command. Omega retains its original filename.
 Find all 16 [terminal presets](terminals) under Alacritty, kitty, Mintty
 or Windows Terminal. Omega's old `terminal/` path is now `terminals/`.
 
+## Palette sources
+
+[Omega](palettes/omega.toml) and [Rosette](palettes/rosette.toml) share one
+generator for their embedded palettes and terminal profiles. Run
+`python3 scripts/generate.py` after editing the TOML. The committed Vim
+files work on their own without Python.
+
 See [engineering and migration notes](ENGINEERING.md) for tests and history.

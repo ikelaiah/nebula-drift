@@ -13,6 +13,16 @@ end
 for _, style in ipairs({'dark', 'light'}) do
   vim.g.nebula_drift_omega_style = style
   vim.cmd.colorscheme('nebula-drift-omega')
+  -- Check the resolved surfaces even when highlight definitions are linked.
+  for _, group in ipairs({'Folded', 'TabLine', 'StatusLineNC', 'Pmenu', 'PmenuSel',
+      'NormalFloat', 'Visual', 'VisualNOS'}) do
+    local fg, bg = luminance(group, 'fg'), luminance(group, 'bg')
+    assert(math.max(fg,bg)/math.min(fg,bg) >= 4.5, style .. ' ' .. group)
+    if group:match('^Visual') then
+      local canvas = luminance('Normal', 'bg')
+      assert(math.max(canvas,bg)/math.min(canvas,bg) >= 3, style .. ' selection')
+    end
+  end
   for _, name in ipairs({'PmenuKind', 'PmenuExtra', 'CmpItemMenu', 'CmpItemKind',
       'CmpItemAbbrDeprecated', 'BlinkCmpLabelDetail', 'BlinkCmpLabelDescription',
       'BlinkCmpKind', 'BlinkCmpSource', 'BlinkCmpKindClass', 'CmpItemKindMethod'}) do

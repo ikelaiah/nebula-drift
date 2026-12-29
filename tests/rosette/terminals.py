@@ -5,7 +5,7 @@ import tomllib
 from pathlib import Path
 
 names = "black red green yellow blue magenta cyan white".split()
-scheme = Path("colors/nebula-drift-rosette.vim").read_text()
+palettes = tomllib.loads(Path("palettes/rosette.toml").read_text())
 for mode in ("dark", "light"):
     with Path(f"terminals/alacritty/rosette-{mode}.toml").open("rb") as stream:
         colors = tomllib.load(stream)["colors"]
@@ -26,8 +26,7 @@ for mode in ("dark", "light"):
     ]:
         assert mintty.pop(mintty_key) == windows.pop(windows_key) == kitty[option], (mode, option)
     assert mintty.pop("HighlightForegroundColour") == kitty["selection_foreground"]
-    block = scheme.split(f"let s:{mode} = {{")[1].split("}")[0]
-    palette = dict(re.findall(r"'(\w+)': \['(#[0-9A-F]{6})'", block))
+    palette = palettes[mode]
     for section, key, option, role in [
         ("primary", "background", "background", "void"),
         ("primary", "foreground", "foreground", "text"),
@@ -36,7 +35,7 @@ for mode in ("dark", "light"):
         ("cursor", "cursor", "cursor", "bright"),
         ("cursor", "text", "cursor_text_color", "void"),
     ]:
-        assert colors[section][key] == kitty[option] == palette[role], (mode, option)
+        assert colors[section][key] == kitty[option] == palette[role][0].upper(), (mode, option)
     for i in range(16):
         value = colors["normal" if i < 8 else "bright"][names[i % 8]]
         assert re.fullmatch("#[0-9A-F]{6}", value) and value == kitty[f"color{i}"], (mode, i)
