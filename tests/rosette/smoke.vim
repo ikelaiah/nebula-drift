@@ -24,18 +24,18 @@ try
 
     if s:mode ==# 'light'
       let s:expected = [
-            \ ['Comment', '756580', '60'], ['LineNr', '6d5e79', '60'],
+            \ ['Comment', '695775', '60'], ['LineNr', '6d5e79', '60'],
             \ ['Keyword', 'a52535', '124'], ['TabLine', '6d5e79', '60'],
             \ ['TabLineSel', '271930', '234'], ['Function', '7742a0', '90'],
-            \ ['Type', '246b69', '23'], ['Identifier', '285a91', '24'],
+            \ ['Type', '236665', '23'], ['Identifier', '285a91', '24'],
             \ ['Symbol', '4356a0', '25']]
     else
       let s:expected = [
-            \ ['Comment', '9986bc', '139'], ['LineNr', '907da6', '103'],
-            \ ['Keyword', 'e05252', '203'], ['TabLine', '907da6', '103'],
-            \ ['TabLineSel', 'f4f0e8', '231'], ['Function', 'a06dc8', '135'],
-            \ ['Type', '4a9090', '72'], ['Identifier', '8ab4e8', '117'],
-            \ ['Symbol', '5b8fd4', '111']]
+            \ ['Comment', 'a18dbb', '139'], ['LineNr', '9582ab', '139'],
+            \ ['Keyword', 'f07380', '203'], ['TabLine', '9582ab', '139'],
+            \ ['TabLineSel', 'f4f0e8', '231'], ['Function', 'b88ae6', '141'],
+            \ ['Type', '58a39e', '72'], ['Identifier', '8ab4e8', '117'],
+            \ ['Symbol', '6092d7', '111']]
     endif
     for [s:group, s:rgb, s:index] in s:expected
       let s:id = hlID(s:group)
@@ -56,6 +56,9 @@ try
             \ 'Function': ['@function.call', '@function.method', '@lsp.type.function', '@lsp.type.method.cpp'],
             \ 'Type': ['@type', '@type.builtin', '@lsp.type.class', '@lsp.type.struct'],
             \ 'Operator': ['@operator', '@lsp.type.operator'],
+            \ 'Delimiter': ['@punctuation.bracket', '@punctuation.delimiter', '@punctuation.special', '@lsp.type.punctuation', '@lsp.type.delimiter'],
+            \ 'SpecialChar': ['@string.escape', '@escape', '@character.special', '@lsp.type.escapeSequence'],
+            \ 'Character': ['@character', '@lsp.type.character'],
             \ 'Symbol': ['@symbol'],
             \ 'NormalFloat': ['TelescopeNormal', 'WhichKeyNormal', 'BlinkCmpDoc'],
             \ 'PmenuSel': ['TelescopeSelection', 'BlinkCmpMenuSelection'],
@@ -72,6 +75,8 @@ try
     endif
 
     for [s:language, s:target] in items({'dosiniHeader': 'Title', 'dosiniLabel': 'Identifier',
+          \ 'RosettePunctuation': 'Delimiter', 'jsonBrackets': 'Delimiter', 'luaTable': 'Delimiter',
+          \ 'pythonEscape': 'SpecialChar', 'goEscapeC': 'SpecialChar', 'ps1Escape': 'SpecialChar',
           \ 'dosiniValue': 'String', 'luaFunction': 'Function', 'luaNumber': 'Number', 'luaOperator': 'Operator'})
       call assert_equal(hlID(s:target), synIDtrans(hlID(s:language)), s:language)
     endfor
@@ -113,6 +118,13 @@ try
       call assert_false(empty(&filetype), s:file)
       call assert_true(exists("b:current_syntax"), s:file)
       call synID(line('$'), 1, 1)
+      if expand('%:t') ==# 'symbols.js'
+        for [s:row, s:char, s:role] in [[2, '[', 'Delimiter'], [7, '(', 'Delimiter'], [11, '\n', 'SpecialChar']]
+          let s:column = stridx(getline(s:row), s:char) + 1
+          call assert_true(s:column > 0, s:char)
+          call assert_equal(hlID(s:role), synIDtrans(synID(s:row, s:column, 1)), s:char)
+        endfor
+      endif
     endfor
   endfor
   " Changing the option alone must refresh an already loaded scheme.

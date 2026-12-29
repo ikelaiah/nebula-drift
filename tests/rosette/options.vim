@@ -20,13 +20,16 @@ for s:style in ['dark', 'light']
 endfor
 
 let g:nebula_drift_rosette_colors = {
-      \ 'dark': {'violet': ['#abcdef', 153], 'red': ['#000000 | echo 1', 5]},
+      \ 'dark': {'violet': ['#abcdef', 153], 'punctuation': ['#cdddee', 146],
+      \          'escape': ['#fefefe', 231], 'red': ['#000000 | echo 1', 5]},
       \ 'light': {'violet': ['#123456', 24], 'red': ['#000000', 256]}}
 set background=dark
 colorscheme nebula-drift-rosette
 call assert_equal('#abcdef', tolower(synIDattr(hlID('Function'), 'fg#', 'gui')))
+call assert_equal('146', synIDattr(hlID('Delimiter'), 'fg', 'cterm'))
+call assert_equal('#fefefe', tolower(synIDattr(hlID('SpecialChar'), 'fg#', 'gui')))
 call assert_equal('153', synIDattr(hlID('Function'), 'fg', 'cterm'))
-call assert_equal('#e05252', tolower(synIDattr(hlID('Keyword'), 'fg#', 'gui')))
+call assert_equal('#f07380', tolower(synIDattr(hlID('Keyword'), 'fg#', 'gui')))
 set background=light
 call assert_equal('#123456', tolower(synIDattr(hlID('Function'), 'fg#', 'gui')))
 call assert_equal('#a52535', tolower(synIDattr(hlID('Keyword'), 'fg#', 'gui')))

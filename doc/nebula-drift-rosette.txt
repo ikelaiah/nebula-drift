@@ -31,6 +31,10 @@ Override palette roles per variant after high contrast is applied. >
           \ 'dark':  {'violet': ['#D7AFFF', 183]},
           \ 'light': {'violet': ['#5F0087', 54]}}
 <
+Use punctuation for delimiters and escape for character literals and escape
+sequences. These roles are independent of violet (functions) and orange
+(operators) as of v2.0.1. Syntax engines vary in the tokens they recognise.
+
 Each pair contains #RRGGBB and a terminal index (0 to 255).
 See palettes/rosette.toml for role names. Unrecognised roles and malformed
 pairs are ignored. Set to {} and reload to clear. The default is {}.

@@ -35,25 +35,27 @@ let s:dark = {
       \ 'text': ['#D4C8E8', 189],
       \ 'muted': ['#A090C0', 146],
       \ 'shade': ['#0A0614', 232],
-      \ 'dust': ['#907DA6', 103],
-      \ 'comment': ['#9986BC', 139],
+      \ 'dust': ['#9582AB', 139],
+      \ 'comment': ['#A18DBB', 139],
       \ 'doc': ['#AE97CC', 146],
-      \ 'line': ['#1A0F2E', 234],
+      \ 'line': ['#271A39', 235],
       \ 'panel': ['#1E1040', 234],
       \ 'quiet': ['#120922', 232],
       \ 'edge': ['#2E2440', 236],
       \ 'purple': ['#7B4F9E', 97],
       \ 'menuSelection': ['#130823', 232],
-      \ 'violet': ['#A06DC8', 135],
-      \ 'red': ['#E05252', 203],
-      \ 'orange': ['#D16A27', 208],
+      \ 'violet': ['#B88AE6', 141],
+      \ 'red': ['#F07380', 203],
+      \ 'orange': ['#E98545', 208],
+      \ 'punctuation': ['#BBA8D4', 146],
+      \ 'escape': ['#F4BC58', 215],
       \ 'gold': ['#D4A020', 178],
       \ 'yellow': ['#E8D080', 222],
       \ 'blue': ['#8AB4E8', 117],
-      \ 'iris': ['#5B8FD4', 111],
-      \ 'teal': ['#4A9090', 72],
+      \ 'iris': ['#6092D7', 111],
+      \ 'teal': ['#58A39E', 72],
       \ 'bright': ['#F4F0E8', 231],
-      \ 'selected': ['#59417A', 60],
+      \ 'selected': ['#735491', 60],
       \ 'error': ['#8B2020', 88],
       \ 'added': ['#1A2A10', 22],
       \ 'changed': ['#0A1A30', 17],
@@ -71,6 +73,8 @@ let s:dark_hc = {
       \ 'violet': ['#D29AFF', 183],
       \ 'red': ['#FF888B', 210],
       \ 'orange': ['#FF995A', 215],
+      \ 'punctuation': ['#E2D2FA', 189],
+      \ 'escape': ['#FFCF68', 221],
       \ 'gold': ['#F7C447', 221],
       \ 'yellow': ['#FFE89C', 229],
       \ 'blue': ['#AAD5FF', 153],
@@ -87,9 +91,9 @@ let s:light = {
       \ 'muted': ['#594965', 60],
       \ 'shade': ['#F6F1EF', 255],
       \ 'dust': ['#6D5E79', 60],
-      \ 'comment': ['#756580', 60],
+      \ 'comment': ['#695775', 60],
       \ 'doc': ['#694D77', 60],
-      \ 'line': ['#F0EAF3', 254],
+      \ 'line': ['#EAE0F0', 254],
       \ 'panel': ['#EDE5F2', 254],
       \ 'quiet': ['#F4EFF4', 255],
       \ 'edge': ['#B3A5BC', 146],
@@ -97,14 +101,16 @@ let s:light = {
       \ 'menuSelection': ['#E9DFF2', 253],
       \ 'violet': ['#7742A0', 90],
       \ 'red': ['#A52535', 124],
-      \ 'orange': ['#A34716', 88],
-      \ 'gold': ['#875100', 94],
+      \ 'orange': ['#963D12', 88],
+      \ 'punctuation': ['#584266', 60],
+      \ 'escape': ['#765011', 94],
+      \ 'gold': ['#805000', 94],
       \ 'yellow': ['#795900', 58],
       \ 'blue': ['#285A91', 24],
       \ 'iris': ['#4356A0', 25],
-      \ 'teal': ['#246B69', 23],
+      \ 'teal': ['#236665', 23],
       \ 'bright': ['#271930', 234],
-      \ 'selected': ['#E5D9EF', 189],
+      \ 'selected': ['#9F83B7', 102],
       \ 'error': ['#F0B5B8', 217],
       \ 'added': ['#E4F3E8', 194],
       \ 'changed': ['#E4EFF7', 195],
@@ -121,7 +127,9 @@ let s:light_hc = {
       \ 'doc': ['#51335F', 53],
       \ 'violet': ['#60217F', 54],
       \ 'red': ['#89132C', 88],
-      \ 'orange': ['#853000', 52],
+      \ 'orange': ['#853000', 88],
+      \ 'punctuation': ['#47345C', 239],
+      \ 'escape': ['#603800', 52],
       \ 'gold': ['#6C3A00', 52],
       \ 'yellow': ['#5D4200', 52],
       \ 'blue': ['#164476', 24],
@@ -275,7 +283,7 @@ call s:paint('Comment', 'comment', '', 'italic', 'none')
 " Constants — golden starlight, steady and sure
 call s:paint('Constant', 'gold', '')
 call s:paint('String', 'yellow', '')
-call s:paint('Character', 'orange', '')
+call s:paint('Character', 'escape', '')
 call s:paint('Number', 'gold', '')
 call s:paint('Boolean', 'violet', '')
 call s:paint('Float', 'gold', '')
@@ -308,9 +316,9 @@ call s:paint('Typedef', 'teal', '')
 
 " Special — teal wisps and young-star glow
 call s:paint('Special', 'teal', '')
-call s:paint('SpecialChar', 'orange', '')
+call s:paint('SpecialChar', 'escape', '', 'bold', 'bold')
 call s:paint('Tag', 'gold', '')
-call s:paint('Delimiter', 'violet', '')
+call s:paint('Delimiter', 'punctuation', '')
 call s:paint('SpecialComment', 'dust', '', 'italic', 'none')
 call s:paint('Debug', 'red', '')
 
@@ -341,6 +349,10 @@ if has("nvim")
   hi! link @type.definition Type
 
   hi! link @symbol Symbol
+  hi! link @character Character
+  hi! link @character.special SpecialChar
+  hi! link @string.escape SpecialChar
+  hi! link @escape SpecialChar
 
   hi! link @number Number
   hi! link @function Function
@@ -366,6 +378,10 @@ if has("nvim")
   hi! link @lsp.type.function Function
   hi! link @lsp.type.method Function
   hi! link @lsp.type.operator Operator
+  hi! link @lsp.type.delimiter Delimiter
+  hi! link @lsp.type.punctuation Delimiter
+  hi! link @lsp.type.character Character
+  hi! link @lsp.type.escapeSequence SpecialChar
   hi! link @lsp.type.type Type
   hi! link @lsp.type.class Type
   hi! link @lsp.type.struct Type
@@ -401,6 +417,32 @@ endif
 
 " Vim syntax fallback links for function/operator groups that vary by plugin.
 " (No-op if a group is not present in the active syntax.)
+" Follow the parser's token boundaries, including escapes inside strings.
+hi! link pythonEscape SpecialChar
+hi! link rustEscape SpecialChar
+hi! link javaScriptSpecial SpecialChar
+hi! link javaScriptSpecialCharacter SpecialChar
+hi! link javaScriptBraces Delimiter
+hi! link javaScriptParens Delimiter
+hi! link typescriptBraces Delimiter
+hi! link typescriptParens Delimiter
+hi! link typescriptTypeBracket Delimiter
+hi! link typescriptEndColons Delimiter
+hi! link typescriptObjectColon Delimiter
+hi! link typescriptDotNotation Delimiter
+hi! link typescriptAssign Operator
+hi! link typescriptBinaryOp Operator
+hi! link javaBlockStart Delimiter
+hi! link javaBlockOtherStart Delimiter
+hi! link jsSpecial SpecialChar
+hi! link typescriptSpecial SpecialChar
+hi! link goSpecialString SpecialChar
+hi! link javaSpecialChar SpecialChar
+hi! link phpSpecialChar SpecialChar
+hi! link jsonEscape SpecialChar
+hi! link luaSpecial SpecialChar
+hi! link cSpecialCharacter SpecialChar
+hi! link cppSpecialCharacter SpecialChar
 hi! link pythonFunction Function
 hi! link pythonFuncName Function
 hi! link pythonLambda Function
@@ -465,7 +507,7 @@ hi! link luaStatement Statement
 hi! link luaOperator Operator
 hi! link luaSymbolOperator Operator
 hi! link luaConstant Constant
-hi! link luaTable Structure
+hi! link luaTable Delimiter
 hi! link luaNumber Number
 hi! link luaString String
 hi! link luaComment Comment
@@ -495,7 +537,7 @@ call s:paint('pythonBuiltinObj', 'teal', '')
 call s:paint('pythonBuiltinFunc', 'violet', '', 'bold', 'bold')
 call s:paint('pythonDecorator', 'violet', '', 'bold', 'bold')
 call s:paint('pythonDecoratorName', 'violet', '')
-call s:paint('pythonDot', 'text', '')
+hi! link pythonDot Delimiter
 call s:paint('pythonException', 'red', '', 'bold', 'bold')
 call s:paint('pythonExceptions', 'red', '')
 call s:paint('pythonImport', 'violet', '')
@@ -531,7 +573,7 @@ call s:paint('jsFrom', 'violet', '')
 call s:paint('jsModuleKeyword', 'violet', '')
 call s:paint('jsClassKeyword', 'red', '', 'bold', 'bold')
 call s:paint('jsClassDefinition', 'teal', '', 'bold', 'bold')
-call s:paint('jsTemplateBraces', 'orange', '')
+hi! link jsTemplateBraces Delimiter
 call s:paint('jsTemplateString', 'yellow', '')
 call s:paint('jsObjectKey', 'blue', '')
 call s:paint('jsObjectValue', 'text', '')
@@ -560,7 +602,7 @@ call s:paint('phpThis', 'iris', '', 'bold,italic', 'bold,')
 call s:paint('phpMemberSelector', 'text', '')
 call s:paint('phpObjectOperator', 'orange', '')
 call s:paint('phpNullCoalescing', 'orange', '')
-call s:paint('phpParent', 'iris', '', 'bold', 'bold')
+hi! link phpParent Delimiter
 call s:paint('phpStaticOperator', 'orange', '')
 " Values
 call s:paint('phpNullValue', 'violet', '')
@@ -698,7 +740,7 @@ call s:paint('goComplexes', 'teal', '')
 call s:paint('goFormatSpecifier', 'teal', '')
 call s:paint('goVarArgs', 'orange', '')
 call s:paint('goReceiverType', 'teal', '', 'italic', 'none')
-call s:paint('goEscapeC', 'orange', '')
+hi! link goEscapeC SpecialChar
 
 " ------------------------------------------------------------
 " Pascal / Delphi
@@ -726,11 +768,11 @@ call s:paint('jsonString', 'yellow', '')
 call s:paint('jsonBoolean', 'violet', '')
 call s:paint('jsonNull', 'violet', '')
 call s:paint('jsonNumber', 'gold', '')
-call s:paint('jsonBraces', 'text', '')
-call s:paint('jsonBrackets', 'orange', '')
-call s:paint('jsonComma', 'text', '')
+hi! link jsonBraces Delimiter
+hi! link jsonBrackets Delimiter
+hi! link jsonComma Delimiter
 call s:paint('jsonQuote', 'doc', '')
-call s:paint('jsonNoise', 'text', '')
+hi! link jsonNoise Delimiter
 
 " ------------------------------------------------------------
 " YAML
@@ -772,7 +814,7 @@ call s:paint('markdownListMarker', 'red', '', 'bold', 'bold')
 call s:paint('markdownOrderedListMarker', 'orange', '', 'bold', 'bold')
 call s:paint('markdownRule', 'dust', '')
 call s:paint('markdownLinkText', 'blue', '', 'underline', 'underline')
-call s:paint('markdownLinkDelimiter', 'dust', '')
+hi! link markdownLinkDelimiter Delimiter
 call s:paint('markdownUrl', 'iris', '', 'underline', 'underline')
 call s:paint('markdownUrlTitle', 'yellow', '')
 call s:paint('markdownIdDeclaration', 'violet', '')
@@ -821,7 +863,7 @@ call s:paint('ps1Operator', 'orange', '')
 call s:paint('ps1BuiltIn', 'teal', '')
 call s:paint('ps1Cmdlet', 'violet', '')
 call s:paint('ps1Constant', 'gold', '')
-call s:paint('ps1Escape', 'orange', '')
+hi! link ps1Escape SpecialChar
 
 " ------------------------------------------------------------
 " LISP (Common Lisp, Emacs Lisp)
@@ -835,7 +877,7 @@ call s:paint('lispAtom', 'gold', '')
 call s:paint('lispString', 'yellow', '')
 call s:paint('lispNumber', 'gold', '')
 call s:paint('lispSpecial', 'violet', '')
-call s:paint('lispBracket', 'orange', '')
+hi! link lispBracket Delimiter
 call s:paint('lispList', 'text', '')
 call s:paint('lispBarSymbol', 'iris', '')
 call s:paint('lispComment', 'comment', '', 'italic', 'none')
@@ -850,10 +892,10 @@ call s:paint('schemeFunc', 'violet', '', 'bold', 'bold')
 call s:paint('schemeBoolean', 'violet', '')
 call s:paint('schemeNumber', 'gold', '')
 call s:paint('schemeString', 'yellow', '')
-call s:paint('schemeCharacter', 'orange', '')
+hi! link schemeCharacter Character
 call s:paint('schemeSymbol', 'iris', '')
 call s:paint('schemeVector', 'teal', '')
-call s:paint('schemeParen', 'orange', '')
+hi! link schemeParen Delimiter
 call s:paint('schemeComment', 'comment', '', 'italic', 'none')
 call s:paint('racketKeyword', 'red', '', 'bold', 'bold')
 call s:paint('racketSyntax', 'violet', '')
@@ -900,7 +942,7 @@ call s:paint('htmlItalic', 'yellow', '', 'italic', 'none')
 call s:paint('htmlBoldItalic', 'bright', '', 'bold,italic', 'bold,')
 call s:paint('htmlComment', 'comment', '', 'italic', 'none')
 call s:paint('htmlCommentPart', 'comment', '', 'italic', 'none')
-call s:paint('htmlSpecialChar', 'orange', '')
+hi! link htmlSpecialChar SpecialChar
 call s:paint('htmlEvent', 'violet', '')
 call s:paint('htmlCSSStyleComment', 'comment', '', 'italic', 'none')
 call s:paint('htmlScriptTag', 'dust', '')
@@ -935,15 +977,15 @@ call s:paint('cssStringQ', 'yellow', '')
 call s:paint('cssStringQQ', 'yellow', '')
 call s:paint('cssURL', 'iris', '', 'underline', 'underline')
 call s:paint('cssImportant', 'red', '', 'bold', 'bold')
-call s:paint('cssBraces', 'text', '')
-call s:paint('cssBracket', 'text', '')
+hi! link cssBraces Delimiter
+hi! link cssBracket Delimiter
 call s:paint('cssUnitDecorators', 'orange', '')
 call s:paint('cssFunctionName', 'violet', '')
-call s:paint('cssFunctionComma', 'text', '')
+hi! link cssFunctionComma Delimiter
 call s:paint('cssComment', 'comment', '', 'italic', 'none')
 call s:paint('cssVendor', 'violet', '')
 call s:paint('cssDefinition', 'blue', '')
-call s:paint('cssNoise', 'dust', '')
+hi! link cssNoise Delimiter
 call s:paint('cssSelectorOp', 'orange', '')
 call s:paint('cssSelectorOp2', 'orange', '')
 call s:paint('cssAnimationProp', 'blue', '')
@@ -1284,7 +1326,7 @@ endif
 " Optional legacy syntax fallback. Keep native keyword, string and comment rules.
 hi! link RosetteCall Function
 hi! link RosetteAssignment Identifier
-hi! link RosettePunctuation Symbol
+hi! link RosettePunctuation Delimiter
 
 function! s:define_matches() abort
   syntax match RosettePunctuation display /[(){}\[\],.;]/

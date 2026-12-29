@@ -4,8 +4,8 @@ Two colour schemes for Vim and Neovim. Omega pairs amber and teal with
 deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
 with plum or soft white backgrounds. Both include high-contrast variants.
 
-**[Nebula Drift v2.0.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.0)**
-brings Omega and Rosette together in one plugin. Upgrading from v1?
+**[Nebula Drift v2.0.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1)**
+refines Rosette’s punctuation, escapes and selections. Omega is unchanged. Upgrading from v1?
 Read the [migration guide](MIGRATION.md) before updating Rosette.
 
 | Omega | Rosette |
@@ -66,6 +66,25 @@ set background=dark
 colorscheme nebula-drift-rosette
 ```
 
+Rosette uses lavender-grey for punctuation, orange for operators and warm
+gold for character literals and escapes. Escapes also use bold. Your syntax
+engine determines which tokens receive these colours. Vim syntax and
+Tree-sitter can recognise different parts of the same expression.
+
+<details>
+<summary>Compare Rosette’s punctuation, cursor line and small glyphs</summary>
+
+| Standard | High contrast |
+|---|---|
+| ![Dark JavaScript with operators and escapes](assets/rosette/dark/js.png) | ![Dark high-contrast JavaScript](assets/rosette/dark/js-hc.png) |
+| ![Light JavaScript with operators and escapes](assets/rosette/light/js.png) | ![Light high-contrast JavaScript](assets/rosette/light/js-hc.png) |
+
+Open the [symbol sample](samples/rosette/symbols.js) in your editor to
+compare `0 O o`, `1 l I |` and `rn m` at your usual font size. Glyph shapes
+depend on the font.
+
+</details>
+
 Both themes support high contrast and transparency. To leave Neovim's
 terminal colours alone, set `g:nebula_drift_omega_terminal` or
 `g:nebula_drift_rosette_terminal` to `0` before loading the corresponding theme. See
@@ -95,6 +114,12 @@ Both themes target at least 4.5:1 for tested text on opaque backgrounds.
 High contrast raises the target to 7:1 for primary syntax, diagnostics,
 line numbers and normal text. Transparent backgrounds and personal colour
 overrides can change those ratios.
+
+Rosette targets at least 6:1 for core syntax on its default true-colour
+canvas and 3:1 between the selection and editor backgrounds. Set
+`punctuation` or `escape` in `g:nebula_drift_rosette_colors` to customise
+these roles independently. Existing `violet` and `orange` overrides still
+control functions and operators.
 
 <details>
 <summary>Compare high-contrast variants</summary>
@@ -142,12 +167,12 @@ merging a profile.
 
 ## Release downloads
 
-Choose the files you need from the [v2.0.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.0).
+Choose the files you need from the [v2.0.1 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1).
 
 | File | Contents |
 |---|---|
-| `nebula-drift-v2.0.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
-| `nebula-drift-terminals-v2.0.0.zip` | All 16 terminal presets and licence |
+| `nebula-drift-v2.0.1.zip` | Both themes, Lualine, Vim help, licence and migration guide |
+| `nebula-drift-terminals-v2.0.1.zip` | All 16 terminal presets and licence |
 | `nebula-drift-omega.vim` | Standalone Omega colourscheme |
 | `nebula-drift-rosette.vim` | Standalone Rosette colourscheme |
 | `SHA256SUMS` | SHA-256 checksums for the four files above |

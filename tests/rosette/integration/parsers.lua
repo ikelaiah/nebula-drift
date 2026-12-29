@@ -6,7 +6,7 @@ for _, lang in ipairs({'python', 'javascript'}) do
 end
 
 local examples = {
-  python = 'def orbit(): return 42',
+  python = 'def orbit(): return 42, "\\n"',
   javascript = 'function orbit() { return 42; }',
   lua = 'local function orbit() return 42 end',
 }
@@ -17,10 +17,18 @@ for lang, line in pairs(examples) do
   vim.treesitter.start(0, lang)
   local tree = vim.treesitter.get_parser():parse()[1]
   assert(not tree:root():has_error(), lang)
-  for _, style in ipairs({'dark', 'light'}) do
-    vim.o.background = style
+  for _, variant in ipairs({'dark', 'light', 'dark_hc', 'light_hc'}) do
+    vim.g.nebula_drift_rosette_high_contrast = variant:match('_hc$') ~= nil
+    vim.o.background = variant:match('^%a+')
     vim.cmd.colorscheme('nebula-drift-rosette')
-    for _, token in ipairs({{'orbit', 'function', 'Function'}, {'42', 'number', 'Number'}}) do
+    local tokens = {{'orbit', 'function', 'Function'}, {'42', 'number', 'Number'}}
+    if lang == 'python' then
+      table.insert(tokens, {'\\n', 'escape', 'SpecialChar'})
+    elseif lang == 'javascript' then
+      table.insert(tokens, {'(', 'punctuation.bracket', 'Delimiter'})
+      table.insert(tokens, {';', 'punctuation.delimiter', 'Delimiter'})
+    end
+    for _, token in ipairs(tokens) do
       local col = line:find(token[1], 1, true) - 1
       local captures = vim.treesitter.get_captures_at_pos(0, 0, col)
       assert(vim.tbl_contains(captures, function(c) return c.capture == token[2] end,

@@ -125,7 +125,7 @@ call s:paint('Comment', 'comment', '', 'italic', 'none')
 " Constants — golden starlight, steady and sure
 call s:paint('Constant', 'gold', '')
 call s:paint('String', 'yellow', '')
-call s:paint('Character', 'orange', '')
+call s:paint('Character', 'escape', '')
 call s:paint('Number', 'gold', '')
 call s:paint('Boolean', 'violet', '')
 call s:paint('Float', 'gold', '')
@@ -158,9 +158,9 @@ call s:paint('Typedef', 'teal', '')
 
 " Special — teal wisps and young-star glow
 call s:paint('Special', 'teal', '')
-call s:paint('SpecialChar', 'orange', '')
+call s:paint('SpecialChar', 'escape', '', 'bold', 'bold')
 call s:paint('Tag', 'gold', '')
-call s:paint('Delimiter', 'violet', '')
+call s:paint('Delimiter', 'punctuation', '')
 call s:paint('SpecialComment', 'dust', '', 'italic', 'none')
 call s:paint('Debug', 'red', '')
 
@@ -191,6 +191,10 @@ if has("nvim")
   hi! link @type.definition Type
 
   hi! link @symbol Symbol
+  hi! link @character Character
+  hi! link @character.special SpecialChar
+  hi! link @string.escape SpecialChar
+  hi! link @escape SpecialChar
 
   hi! link @number Number
   hi! link @function Function
@@ -216,6 +220,10 @@ if has("nvim")
   hi! link @lsp.type.function Function
   hi! link @lsp.type.method Function
   hi! link @lsp.type.operator Operator
+  hi! link @lsp.type.delimiter Delimiter
+  hi! link @lsp.type.punctuation Delimiter
+  hi! link @lsp.type.character Character
+  hi! link @lsp.type.escapeSequence SpecialChar
   hi! link @lsp.type.type Type
   hi! link @lsp.type.class Type
   hi! link @lsp.type.struct Type
@@ -251,6 +259,32 @@ endif
 
 " Vim syntax fallback links for function/operator groups that vary by plugin.
 " (No-op if a group is not present in the active syntax.)
+" Follow the parser's token boundaries, including escapes inside strings.
+hi! link pythonEscape SpecialChar
+hi! link rustEscape SpecialChar
+hi! link javaScriptSpecial SpecialChar
+hi! link javaScriptSpecialCharacter SpecialChar
+hi! link javaScriptBraces Delimiter
+hi! link javaScriptParens Delimiter
+hi! link typescriptBraces Delimiter
+hi! link typescriptParens Delimiter
+hi! link typescriptTypeBracket Delimiter
+hi! link typescriptEndColons Delimiter
+hi! link typescriptObjectColon Delimiter
+hi! link typescriptDotNotation Delimiter
+hi! link typescriptAssign Operator
+hi! link typescriptBinaryOp Operator
+hi! link javaBlockStart Delimiter
+hi! link javaBlockOtherStart Delimiter
+hi! link jsSpecial SpecialChar
+hi! link typescriptSpecial SpecialChar
+hi! link goSpecialString SpecialChar
+hi! link javaSpecialChar SpecialChar
+hi! link phpSpecialChar SpecialChar
+hi! link jsonEscape SpecialChar
+hi! link luaSpecial SpecialChar
+hi! link cSpecialCharacter SpecialChar
+hi! link cppSpecialCharacter SpecialChar
 hi! link pythonFunction Function
 hi! link pythonFuncName Function
 hi! link pythonLambda Function
@@ -315,7 +349,7 @@ hi! link luaStatement Statement
 hi! link luaOperator Operator
 hi! link luaSymbolOperator Operator
 hi! link luaConstant Constant
-hi! link luaTable Structure
+hi! link luaTable Delimiter
 hi! link luaNumber Number
 hi! link luaString String
 hi! link luaComment Comment
@@ -345,7 +379,7 @@ call s:paint('pythonBuiltinObj', 'teal', '')
 call s:paint('pythonBuiltinFunc', 'violet', '', 'bold', 'bold')
 call s:paint('pythonDecorator', 'violet', '', 'bold', 'bold')
 call s:paint('pythonDecoratorName', 'violet', '')
-call s:paint('pythonDot', 'text', '')
+hi! link pythonDot Delimiter
 call s:paint('pythonException', 'red', '', 'bold', 'bold')
 call s:paint('pythonExceptions', 'red', '')
 call s:paint('pythonImport', 'violet', '')
@@ -381,7 +415,7 @@ call s:paint('jsFrom', 'violet', '')
 call s:paint('jsModuleKeyword', 'violet', '')
 call s:paint('jsClassKeyword', 'red', '', 'bold', 'bold')
 call s:paint('jsClassDefinition', 'teal', '', 'bold', 'bold')
-call s:paint('jsTemplateBraces', 'orange', '')
+hi! link jsTemplateBraces Delimiter
 call s:paint('jsTemplateString', 'yellow', '')
 call s:paint('jsObjectKey', 'blue', '')
 call s:paint('jsObjectValue', 'text', '')
@@ -410,7 +444,7 @@ call s:paint('phpThis', 'iris', '', 'bold,italic', 'bold,')
 call s:paint('phpMemberSelector', 'text', '')
 call s:paint('phpObjectOperator', 'orange', '')
 call s:paint('phpNullCoalescing', 'orange', '')
-call s:paint('phpParent', 'iris', '', 'bold', 'bold')
+hi! link phpParent Delimiter
 call s:paint('phpStaticOperator', 'orange', '')
 " Values
 call s:paint('phpNullValue', 'violet', '')
@@ -548,7 +582,7 @@ call s:paint('goComplexes', 'teal', '')
 call s:paint('goFormatSpecifier', 'teal', '')
 call s:paint('goVarArgs', 'orange', '')
 call s:paint('goReceiverType', 'teal', '', 'italic', 'none')
-call s:paint('goEscapeC', 'orange', '')
+hi! link goEscapeC SpecialChar
 
 " ------------------------------------------------------------
 " Pascal / Delphi
@@ -576,11 +610,11 @@ call s:paint('jsonString', 'yellow', '')
 call s:paint('jsonBoolean', 'violet', '')
 call s:paint('jsonNull', 'violet', '')
 call s:paint('jsonNumber', 'gold', '')
-call s:paint('jsonBraces', 'text', '')
-call s:paint('jsonBrackets', 'orange', '')
-call s:paint('jsonComma', 'text', '')
+hi! link jsonBraces Delimiter
+hi! link jsonBrackets Delimiter
+hi! link jsonComma Delimiter
 call s:paint('jsonQuote', 'doc', '')
-call s:paint('jsonNoise', 'text', '')
+hi! link jsonNoise Delimiter
 
 " ------------------------------------------------------------
 " YAML
@@ -622,7 +656,7 @@ call s:paint('markdownListMarker', 'red', '', 'bold', 'bold')
 call s:paint('markdownOrderedListMarker', 'orange', '', 'bold', 'bold')
 call s:paint('markdownRule', 'dust', '')
 call s:paint('markdownLinkText', 'blue', '', 'underline', 'underline')
-call s:paint('markdownLinkDelimiter', 'dust', '')
+hi! link markdownLinkDelimiter Delimiter
 call s:paint('markdownUrl', 'iris', '', 'underline', 'underline')
 call s:paint('markdownUrlTitle', 'yellow', '')
 call s:paint('markdownIdDeclaration', 'violet', '')
@@ -671,7 +705,7 @@ call s:paint('ps1Operator', 'orange', '')
 call s:paint('ps1BuiltIn', 'teal', '')
 call s:paint('ps1Cmdlet', 'violet', '')
 call s:paint('ps1Constant', 'gold', '')
-call s:paint('ps1Escape', 'orange', '')
+hi! link ps1Escape SpecialChar
 
 " ------------------------------------------------------------
 " LISP (Common Lisp, Emacs Lisp)
@@ -685,7 +719,7 @@ call s:paint('lispAtom', 'gold', '')
 call s:paint('lispString', 'yellow', '')
 call s:paint('lispNumber', 'gold', '')
 call s:paint('lispSpecial', 'violet', '')
-call s:paint('lispBracket', 'orange', '')
+hi! link lispBracket Delimiter
 call s:paint('lispList', 'text', '')
 call s:paint('lispBarSymbol', 'iris', '')
 call s:paint('lispComment', 'comment', '', 'italic', 'none')
@@ -700,10 +734,10 @@ call s:paint('schemeFunc', 'violet', '', 'bold', 'bold')
 call s:paint('schemeBoolean', 'violet', '')
 call s:paint('schemeNumber', 'gold', '')
 call s:paint('schemeString', 'yellow', '')
-call s:paint('schemeCharacter', 'orange', '')
+hi! link schemeCharacter Character
 call s:paint('schemeSymbol', 'iris', '')
 call s:paint('schemeVector', 'teal', '')
-call s:paint('schemeParen', 'orange', '')
+hi! link schemeParen Delimiter
 call s:paint('schemeComment', 'comment', '', 'italic', 'none')
 call s:paint('racketKeyword', 'red', '', 'bold', 'bold')
 call s:paint('racketSyntax', 'violet', '')
@@ -750,7 +784,7 @@ call s:paint('htmlItalic', 'yellow', '', 'italic', 'none')
 call s:paint('htmlBoldItalic', 'bright', '', 'bold,italic', 'bold,')
 call s:paint('htmlComment', 'comment', '', 'italic', 'none')
 call s:paint('htmlCommentPart', 'comment', '', 'italic', 'none')
-call s:paint('htmlSpecialChar', 'orange', '')
+hi! link htmlSpecialChar SpecialChar
 call s:paint('htmlEvent', 'violet', '')
 call s:paint('htmlCSSStyleComment', 'comment', '', 'italic', 'none')
 call s:paint('htmlScriptTag', 'dust', '')
@@ -785,15 +819,15 @@ call s:paint('cssStringQ', 'yellow', '')
 call s:paint('cssStringQQ', 'yellow', '')
 call s:paint('cssURL', 'iris', '', 'underline', 'underline')
 call s:paint('cssImportant', 'red', '', 'bold', 'bold')
-call s:paint('cssBraces', 'text', '')
-call s:paint('cssBracket', 'text', '')
+hi! link cssBraces Delimiter
+hi! link cssBracket Delimiter
 call s:paint('cssUnitDecorators', 'orange', '')
 call s:paint('cssFunctionName', 'violet', '')
-call s:paint('cssFunctionComma', 'text', '')
+hi! link cssFunctionComma Delimiter
 call s:paint('cssComment', 'comment', '', 'italic', 'none')
 call s:paint('cssVendor', 'violet', '')
 call s:paint('cssDefinition', 'blue', '')
-call s:paint('cssNoise', 'dust', '')
+hi! link cssNoise Delimiter
 call s:paint('cssSelectorOp', 'orange', '')
 call s:paint('cssSelectorOp2', 'orange', '')
 call s:paint('cssAnimationProp', 'blue', '')
@@ -1007,7 +1041,7 @@ endif
 " Optional legacy syntax fallback. Keep native keyword, string and comment rules.
 hi! link RosetteCall Function
 hi! link RosetteAssignment Identifier
-hi! link RosettePunctuation Symbol
+hi! link RosettePunctuation Delimiter
 
 function! s:define_matches() abort
   syntax match RosettePunctuation display /[(){}\[\],.;]/
