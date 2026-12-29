@@ -1,0 +1,18 @@
+*nebula-drift.txt*     Nebula Drift for Vim and Neovim
+
+Nebula Drift                                                   *nebula-drift*
+
+Load one theme at a time. See |nebula-drift-omega| or |nebula-drift-rosette|
+for palette selection and optional features. >
+    set termguicolors
+    colorscheme nebula-drift-omega
+<
+To switch to Rosette, choose the background first. >
+    set background=dark
+    colorscheme nebula-drift-rosette
+<
+The plugin supports nebula_drift_rosette as a legacy alias for Rosette and
+its Lualine theme. The scheme name and ColorScheme event match the spelling
+you use. The standalone downloads use the hyphenated names only.
+
+vim:tw=78:ts=8:noet:ft=help:norl:

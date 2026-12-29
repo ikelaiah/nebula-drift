@@ -1,0 +1,161 @@
+name: Nebula Drift checks
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install editors
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y vim-gtk3 neovim xvfb xauth
+      - name: Test GVim on a virtual display
+        run: timeout 60 xvfb-run -a gvim -f -Nu NONE -U NONE -n -i NONE -c 'set nomore shortmess+=F' -c "if !has('gui_running') | cquit | endif" -S tests/omega/smoke.vim
+      - name: Test Neovim
+        run: nvim --headless -u NONE -n -i NONE -S tests/omega/smoke.vim
+      - name: Install pinned Neovim with bundled parsers
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz -o nvim.tar.gz
+          echo 'b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52  nvim.tar.gz' | sha256sum -c -
+          tar xzf nvim.tar.gz
+          echo "$RUNNER_TEMP/nvim-linux-x86_64/bin" >> "$GITHUB_PATH"
+      - name: Run the shared editor baseline
+        run: python3 tests/check.py
+      - name: Check syntax, Tree-sitter and LSP tokens
+        run: nvim --headless -u NONE -n -i NONE -l tests/omega/tokens.lua
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: nvim-mini/mini.nvim
+          ref: 94cae4660a8b2d95dbbd56e1fbc6fcfa2716d152
+          path: .deps/mini
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: lewis6991/gitsigns.nvim
+          ref: 7010000889bfb6c26065e0b0f7f1e6aa9163edd9
+          path: .deps/gitsigns
+          persist-credentials: false
+      - name: Test plugins and compare both reference screens
+        env:
+          OMEGA_MINI: ${{ github.workspace }}/.deps/mini
+          OMEGA_GITSIGNS: ${{ github.workspace }}/.deps/gitsigns
+        run: |
+          nvim --headless -u NONE -i NONE -l tests/omega/plugins.lua
+          nvim --headless -u NONE -i NONE -l tests/omega/screenshots.lua
+      - name: Verify explorer, completion, navigation and status plugins
+        env:
+          OMEGA_PLUGINS: ${{ runner.temp }}/omega-plugins
+          ROSETTE_PLUGINS: ${{ runner.temp }}/rosette-plugins
+        run: |
+          sh tests/omega/ecosystem.sh
+          sh tests/rosette/ecosystem.sh
+      - name: Install language servers and grammar sources
+        run: |
+          sudo apt-get install -y clangd
+          rustc --version
+          curl -fsSL --retry 3 https://github.com/rust-lang/rust-analyzer/releases/download/2025-06-23/rust-analyzer-x86_64-unknown-linux-gnu.gz -o "$RUNNER_TEMP/ra.gz"
+          echo "aa4cf9defcede931e465f441bcf14a2780aa5405cda3a38b6dbf6181c85484a2  $RUNNER_TEMP/ra.gz" | sha256sum -c -
+          gzip -dc "$RUNNER_TEMP/ra.gz" > "$RUNNER_TEMP/rust-analyzer"
+          chmod +x "$RUNNER_TEMP/rust-analyzer"
+          npm ci --prefix tests/integration --ignore-scripts --no-audit --no-fund
+      - name: Check Python, JavaScript and Lua Tree-sitter captures
+        run: |
+          sh tests/omega/integration/parsers.sh
+          sh tests/rosette/integration/parsers.sh
+      - name: Check live clangd, Pyright and rust-analyzer responses
+        run: |
+          export PATH="$RUNNER_TEMP:$PWD/tests/integration/node_modules/.bin:$PATH"
+          nvim --headless -u NONE -i NONE -l tests/omega/integration/servers.lua
+          nvim --headless -u NONE -i NONE -l tests/rosette/integration/servers.lua
+
+  platforms:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            archive: nvim-win64.zip
+            sha: 718e731326e7759cf17bbbb33f38975707a2ac85642614686b818ef5fde38f48
+          - os: macos-26
+            archive: nvim-macos-arm64.tar.gz
+            sha: 79143d3b408f7034f90b7cf59af2276de09ef8a4c2f1a28e4c99581b249d3107
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install official Neovim 0.11.5 archive
+        env:
+          ARCHIVE: ${{ matrix.archive }}
+          SHA: ${{ matrix.sha }}
+        shell: python
+        run: |
+          import hashlib, os, pathlib, shutil, urllib.request
+          archive = os.environ['ARCHIVE']
+          tmp = pathlib.Path(os.environ['RUNNER_TEMP'])
+          path = tmp / archive
+          urllib.request.urlretrieve('https://github.com/neovim/neovim/releases/download/v0.11.5/' + archive, path)
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == os.environ['SHA']
+          shutil.unpack_archive(path, tmp)
+          with open(os.environ['GITHUB_PATH'], 'a') as env:
+              print(tmp / archive.split('.')[0] / 'bin', file=env)
+      - name: Run the shared Neovim baseline
+        env:
+          PYTHONUTF8: '1'
+        run: python tests/check.py --nvim-only
+
+  visual:
+    if: github.event.deleted != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install GVim and capture tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq vim-gtk3 xvfb xauth xdotool imagemagick fonts-dejavu-core python3-pil
+      - name: Compare 16 GVim captures across variants and contrast modes
+        run: |
+          xvfb-run -a bash scripts/screenshots.sh captures
+          /usr/bin/python3 tests/rosette/visual.py captures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: gvim-screenshots
+          path: captures/*/*.png
+          retention-days: 7
+
+  preview:
+    needs: [linux, platforms, visual]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build preview from the tested tree
+        run: |
+          git archive -o nebula-drift-preview.zip HEAD colors lua doc LICENSE
+          git archive -o nebula-drift-terminals-preview.zip HEAD terminals LICENSE
+          unzip -t nebula-drift-preview.zip
+          unzip -t nebula-drift-terminals-preview.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: nebula-drift-preview
+          path: nebula-drift*preview.zip
+          retention-days: 7

@@ -1,0 +1,69 @@
+"""Run both theme suites and the combined installation checks."""
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+THEMES = ("omega", "rosette")
+
+
+def run(*args, cwd=None, **env):
+    print("+", *args, flush=True)
+    subprocess.run(args, check=True, cwd=cwd, env={**os.environ, **env})
+
+
+def check_theme(theme, editors):
+    print("Testing", theme, flush=True)
+    folder = f"tests/{theme}"
+    if theme == "rosette":
+        run(sys.executable, "scripts/generate.py", "--check")
+        run(sys.executable, f"{folder}/terminals.py")
+    else:
+        run(sys.executable, f"{folder}/contrast.py")
+        run(sys.executable, f"{folder}/integration/terminals.py")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        colors = Path(tmp) / "colors"
+        colors.mkdir()
+        name = f"nebula-drift-{theme}"
+        shutil.copyfile(f"colors/{name}.vim", colors / (name + ".vim"))
+        for editor in editors:
+            report = str(Path(tmp) / (editor[0] + ".json"))
+            for test in ("smoke", "help"):
+                run(*editor, "-S", f"{folder}/{test}.vim", ROSETTE_REPORT=report)
+            if theme == "rosette":
+                run(sys.executable, f"{folder}/contrast.py", report)
+            run(*editor, "-c", "set runtimepath^=. termguicolors",
+                "-c", "colorscheme " + name,
+                "-c", f"if get(g:, 'colors_name', '') !=# '{name}' || !empty(v:errmsg) | cquit | endif",
+                "-c", "qa!", cwd=tmp)
+
+    run(*editors[-1], "-l", "tests/highlights.lua", theme)
+    if theme == "omega":
+        for test in ("terminal", "completion"):
+            run(*editors[-1], "-l", f"{folder}/{test}.lua")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--nvim-only", action="store_true")
+    parser.add_argument("--theme", choices=THEMES, help="run just one theme in isolation")
+    args = parser.parse_args()
+    os.chdir(Path(__file__).resolve().parents[1])
+    if not __debug__:
+        sys.exit("Assertions must be enabled for the test suite")
+    editors = [["nvim", "--headless", "-u", "NONE", "-n", "-i", "NONE"]]
+    if not args.nvim_only:
+        editors.insert(0, ["vim", "-Nu", "NONE", "-es", "-n", "-i", "NONE"])
+    for theme in (args.theme,) if args.theme else THEMES:
+        check_theme(theme, editors)
+    if not args.theme:
+        for editor in editors:
+            run(*editor, "-S", "tests/switch.vim")
+
+
+if __name__ == "__main__":
+    main()
