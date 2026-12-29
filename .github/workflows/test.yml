@@ -2,6 +2,7 @@ name: Nebula Drift checks
 on:
   push:
     branches: ['**']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -23,12 +24,7 @@ jobs:
       - name: Test Neovim
         run: nvim --headless -u NONE -n -i NONE -S tests/omega/smoke.vim
       - name: Install pinned Neovim with bundled parsers
-        run: |
-          cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 https://github.com/neovim/neovim/releases/download/v0.11.5/nvim-linux-x86_64.tar.gz -o nvim.tar.gz
-          echo 'b2f91117be5b5ea39edd7297156dc2a4a8df4add6c95a90809a8df19e7ab6f52  nvim.tar.gz' | sha256sum -c -
-          tar xzf nvim.tar.gz
-          echo "$RUNNER_TEMP/nvim-linux-x86_64/bin" >> "$GITHUB_PATH"
+        run: bash scripts/install-ci-neovim.sh
       - name: Run the shared editor baseline
         run: python3 tests/check.py
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -129,21 +125,115 @@ jobs:
           path: captures/*/*.png
           retention-days: 7
 
-  preview:
+  package:
     needs: [linux, platforms, visual]
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.build.outputs.tag }}
+      digest: ${{ steps.build.outputs.digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Build preview from the tested tree
+      - name: Test version policy and corrupt downloads
+        run: python3 tests/release.py
+      - name: Build and verify assets from the tested commit
+        id: build
         run: |
-          git archive -o nebula-drift-preview.zip HEAD colors lua doc LICENSE MIGRATION.md
-          git archive -o nebula-drift-terminals-preview.zip HEAD terminals LICENSE
-          unzip -t nebula-drift-preview.zip
-          unzip -t nebula-drift-terminals-preview.zip
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag ]]; then
+            python3 scripts/release.py build dist --tag "$GITHUB_REF_NAME"
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/release.py build dist
+          fi
+          cd dist
+          sha256sum --check SHA256SUMS
+          echo "digest=$(sha256sum SHA256SUMS | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: nebula-drift-preview
-          path: nebula-drift*preview.zip
+          name: nebula-drift-${{ steps.build.outputs.tag || 'preview' }}
+          path: dist/
+          if-no-files-found: error
           retention-days: 7
+
+  publish:
+    needs: package
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted && needs.package.outputs.tag != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: release-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: nebula-drift-${{ needs.package.outputs.tag }}
+          path: dist
+      - name: Publish the verified assets without replacing an existing release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.package.outputs.tag }}
+          DIGEST: ${{ needs.package.outputs.digest }}
+        run: |
+          echo "$DIGEST  SHA256SUMS" | sha256sum -c -
+          sha256sum --check SHA256SUMS
+          test "$TAG" = "$GITHUB_REF_NAME"
+          test "$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$TAG" --verify-tag --generate-notes \
+            --title "Nebula Drift $TAG" \
+            --notes "Install nebula-drift-$TAG.zip for both themes, help and Lualine, or copy either .vim file to your colors/ directory. Use nebula-drift-omega or nebula-drift-rosette. See https://github.com/$GH_REPO/blob/$TAG/MIGRATION.md for v1 upgrades. The terminal ZIP contains all 16 presets." \
+            "nebula-drift-$TAG.zip" "nebula-drift-terminals-$TAG.zip" \
+            nebula-drift-omega.vim nebula-drift-rosette.vim SHA256SUMS
+
+  verify:
+    needs: [package, publish]
+    if: >-
+      !cancelled() && needs.package.result == 'success' &&
+      (needs.publish.result == 'success' ||
+      (needs.publish.result == 'skipped' && needs.package.outputs.tag == ''))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TAG: ${{ needs.package.outputs.tag }}
+      DIGEST: ${{ needs.package.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Download preview for a release rehearsal
+        if: env.TAG == ''
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: nebula-drift-preview
+          path: downloads
+      - name: Download all assets from the published GitHub release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for delay in 0 5 10 20 40; do
+            sleep "$delay"
+            if gh release download "$TAG" --dir downloads --clobber && test -f downloads/SHA256SUMS; then
+              exit 0
+            fi
+          done
+          exit 1
+      - name: Check downloaded manifest against the build
+        working-directory: downloads
+        run: |
+          echo "$DIGEST  SHA256SUMS" | sha256sum -c -
+          sha256sum --check SHA256SUMS
+      - name: Install Vim and pinned Neovim
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y vim
+          bash scripts/install-ci-neovim.sh
+      - name: Compare downloads with Git and rerun Vim and Neovim on the extracted plugin
+        run: |
+          args=()
+          if [[ -n "$TAG" ]]; then args+=(--tag "$TAG"); fi
+          python3 scripts/release.py verify downloads "${args[@]}"

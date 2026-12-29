@@ -14,6 +14,23 @@ of the individual plugins to avoid duplicate runtime files. For a manual
 installation, copy either hyphenated file from `colors/` into your own
 `colors/` directory. The full plugin includes Vim help and Lualine themes.
 
+### Release downloads
+
+The v2 workflow prepares five files for each stable release. For example,
+a `v2.0.0` tag produces the following downloads.
+
+| File | Contents |
+|---|---|
+| `nebula-drift-v2.0.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
+| `nebula-drift-terminals-v2.0.0.zip` | All 16 terminal presets and licence |
+| `nebula-drift-omega.vim` | Standalone Omega colourscheme |
+| `nebula-drift-rosette.vim` | Standalone Rosette colourscheme |
+| `SHA256SUMS` | SHA-256 checksums for the four files above |
+
+To verify a complete download, place all five files in one directory and
+run `sha256sum -c SHA256SUMS` there. On macOS, use `shasum -a 256 -c SHA256SUMS`.
+For preview builds, the ZIP filenames use `preview` in place of the version.
+
 ### Omega
 
 Use a GUI or true-colour terminal. Omega now follows `background` by default.

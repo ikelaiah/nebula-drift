@@ -121,6 +121,50 @@ for profile names, cursor and selection colours and ANSI slot order.
 The check command reports missing or stale outputs without rewriting them.
 Generation requires Python 3.11+ only during development.
 
-Keep test dependency revisions pinned. The read-only workflow builds preview
-archives after Linux, Windows, macOS and visual checks pass. Release
-publication is disabled during migration.
+## Release automation
+
+Keep dependency revisions pinned. The [checks workflow](.github/workflows/test.yml)
+runs Linux, Windows, macOS and visual tests before packaging. Branch pushes,
+pull requests and manual runs build the seven-day `nebula-drift-preview`
+artifact. The verification job downloads it and runs the editor baseline
+from a fresh installation. A manual run on a tag also produces a preview.
+
+### Local rehearsal
+
+Use Python 3.11+, Git, tar, Vim and Neovim. Packaging reads committed files
+from HEAD, so commit intended runtime changes before rehearsing.
+
+```sh
+python3 tests/release.py
+tmp=$(mktemp -d)
+python3 scripts/release.py build "$tmp/assets" --tag v2.0.0
+python3 scripts/release.py verify "$tmp/assets" --tag v2.0.0
+```
+
+These commands do not create a Git tag or contact GitHub. Omit both
+`--tag` options to rehearse the preview. Build into a new directory.
+
+### Publishing a stable release
+
+Only a push of a stable `vMAJOR.MINOR.PATCH` tag publishes. Each component
+is a non-negative decimal integer without leading zeros. Other `v*` tags,
+including prereleases, fail validation. Tag deletions cannot publish.
+
+1. Confirm the intended commit on main has passed checks. Review the
+   migration guide and preview files. Make sure the version is unused.
+2. When ready to publish, tag the reviewed commit and push only that tag.
+   For example, `git tag -a v2.0.0 <commit> -m "Nebula Drift v2.0.0"`
+   followed by `git push origin refs/tags/v2.0.0` triggers publication.
+3. Follow the tag run through **verify**. Only **publish** gets write access.
+   It checks the manifest digest from the build, the file checksums and
+   the remote tag's commit, then creates a GitHub Release with generated
+   notes and the five files listed in the [README](README.md#release-downloads).
+4. Verification downloads the published assets with the read-only GitHub
+   token, validates the original digest and every file against the tested
+   commit, then reruns `tests/check.py` with both editors on the extracted
+   plugin and presets. The tests and samples come from the tagged commit.
+
+If verification fails after publication, the release remains visible.
+Inspect the failed step and retry that job for transient download failures.
+Do not move a published tag or replace its files. Use a new patch version
+for corrections. Re-running publication cannot overwrite an existing release.
