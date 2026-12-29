@@ -16,7 +16,7 @@ class Generation(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        for folder in ("colors", "palettes", "scripts"):
+        for folder in ("colors", "palettes", "scripts", "src"):
             shutil.copytree(ROOT / folder, self.root / folder)
 
     def generate(self, *args, success=True):
@@ -45,6 +45,26 @@ class Generation(unittest.TestCase):
             self.assertEqual(profile.read_text(), "stale")
             self.generate("--theme", name)
             self.assertEqual(self.snapshot(), expected)
+
+    def test_standalone_engine(self):
+        self.generate()
+        expected = self.snapshot()
+        for name in ("omega", "rosette"):
+            (self.root / f"colors/nebula-drift-{name}.vim").unlink()
+        self.generate()
+        self.assertEqual(expected, self.snapshot())
+
+        engine = self.root / "src/common/engine.vim"
+        engine.write_text(engine.read_text(encoding="utf-8") + '" shared change\n', encoding="utf-8")
+        error = self.generate("--check", success=False)
+        for name in ("omega", "rosette"):
+            self.assertIn(f"nebula-drift-{name}.vim", error)
+        self.generate()
+        self.generate("--check")
+        for name in ("omega", "rosette"):
+            text = (self.root / f"colors/nebula-drift-{name}.vim").read_text(encoding="utf-8")
+            self.assertIn('" shared change', text)
+            self.assertNotIn("@theme@", text)
 
     def test_palette_edit(self):
         self.generate()

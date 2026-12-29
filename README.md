@@ -16,11 +16,13 @@ installation, copy either hyphenated file from `colors/` into your own
 
 ### Omega
 
-Use a GUI or true-colour terminal. Set the style to `light` for the light palette.
+Use a GUI or true-colour terminal. Omega now follows `background` by default.
+If you already set `g:nebula_drift_omega_style` to `'dark'` or `'light'`, your
+choice takes priority. Set it to `'auto'` or remove it to follow the editor.
 
 ```vim
 set termguicolors
-let g:nebula_drift_omega_style = 'dark'
+set background=dark
 colorscheme nebula-drift-omega
 ```
 
@@ -33,7 +35,9 @@ set background=dark
 colorscheme nebula-drift-rosette
 ```
 
-Both themes support high contrast and transparency. See
+Both themes support high contrast and transparency. To leave Neovim's
+terminal colours alone, set `g:nebula_drift_omega_terminal` or
+`g:nebula_drift_rosette_terminal` to `0` before loading the corresponding theme. See
 [:help nebula-drift-omega](doc/nebula-drift-omega.txt) and
 [:help nebula-drift-rosette](doc/nebula-drift-rosette.txt) for options.
 For Lualine, use the same hyphenated theme name after loading the scheme.
@@ -61,11 +65,14 @@ colourscheme command. Omega retains its original filename.
 Find all 16 [terminal presets](terminals) under Alacritty, kitty, Mintty
 or Windows Terminal. Omega's old `terminal/` path is now `terminals/`.
 
-## Palette sources
+## Theme sources
 
-[Omega](palettes/omega.toml) and [Rosette](palettes/rosette.toml) share one
-generator for their embedded palettes and terminal profiles. Run
-`python3 scripts/generate.py` after editing the TOML. The committed Vim
-files work on their own without Python.
+[Omega](palettes/omega.toml) and [Rosette](palettes/rosette.toml) use the same
+[highlighting engine](src/common). Edit the palettes or the
+[theme definitions](src/themes), then run `python3 scripts/generate.py`.
+Each generated Vim file includes the engine and works without Python.
+CI uses [vimcolorschemes' extractor](https://github.com/vimcolorschemes/extractor.nvim)
+to check both backgrounds. The legacy Rosette name also appears in colour
+completion and can appear as a separate preview.
 
 See [engineering and migration notes](ENGINEERING.md) for tests and history.

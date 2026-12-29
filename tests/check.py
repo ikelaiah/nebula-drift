@@ -63,7 +63,8 @@ def main():
     if not args.theme:
         run(sys.executable, "tests/generation.py")
         for editor in editors:
-            run(*editor, "-S", "tests/switch.vim")
+            for test in ("switch", "preferences"):
+                run(*editor, "-S", f"tests/{test}.vim")
 
 
 if __name__ == "__main__":

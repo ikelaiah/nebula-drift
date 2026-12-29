@@ -14,8 +14,9 @@ with omega/ or rosette/ to avoid collisions.
 | Omega v1.5.1 | [4348c2e](https://github.com/ikelaiah/nebula-drift-omega/commit/4348c2e1ea7a08742263a40291b2dff9e3e5d8bf) | [Changes](CHANGELOG-omega.md) |
 | Rosette v1.5.0 | [dd4df61](https://github.com/ikelaiah/nebula-drift-rosette/commit/dd4df611f551a438e9c230b7ccf76fe21d640155) | [Changes](CHANGELOG-rosette.md) |
 
-Both standalone themes are self-contained. Rosette's legacy Vimscript entry
-point loads its sibling and preserves the requested alias. Both themes embed generated palettes. The highlight renderers remain separate.
+Each generated Vim file embeds the engine and works without Python.
+Rosette's legacy Vimscript entry point loads its sibling and preserves
+the requested alias.
 
 ## Baseline
 
@@ -68,6 +69,28 @@ The GUI tests require GVim, Xvfb, xauth, xdotool, ImageMagick, DejaVu Sans
 Mono and Pillow. Keep the two Omega reference grids and the 16 Rosette
 captures under review. Preserve per-theme sample paths and asset directories.
 
+## Shared highlighting engine
+
+Edit `src/common/engine.vim` for background selection, high contrast,
+transparency and RGB, xterm and special highlight channels. The shared links
+in `src/common/links.vim` are inserted in the appropriate scope for each
+theme. The lifecycle code in `src/common/lifecycle.vim` manages Neovim ANSI
+slots, syntax cleanup and theme-specific autocommand groups. It restores
+only unchanged terminal slots and defers hidden-buffer cleanup until entry.
+
+Each `src/themes/*.vim` template owns the theme's highlight order, style
+and transparency rules, overrides and optional syntax patterns. The generator
+inserts the palettes and engine at the engine marker, inserts common links
+at the links marker and appends the lifecycle code. Keep both markers unique.
+Edit the source files and commit both generated outputs. The underscore
+Rosette alias remains a small forwarder.
+
+CI runs the pinned vimcolorschemes extractor against the plugin with no
+user overrides. To reproduce with the checkout specified in the workflow,
+run `nvim --headless -u NONE -i NONE -l tests/extractor.lua .deps/extractor`.
+This checks completion, actual dark and light background colours and legacy
+alias equivalence. It does not submit the repository to the website.
+
 ## Palette maintenance
 
 Edit [Omega](palettes/omega.toml) or [Rosette](palettes/rosette.toml).
@@ -85,7 +108,7 @@ python3 tests/check.py
 ```
 
 Use `--theme omega` or `--theme rosette` to scope generation or verification.
-The generator replaces only the marked blocks in the two standalone Vim files
+The generator builds the two complete standalone Vim files
 and writes dark and light presets for Alacritty, kitty, Mintty and Windows
 Terminal. Commit the TOML and regenerated files together. Review the diff
 for profile names, cursor and selection colours and ANSI slot order.
