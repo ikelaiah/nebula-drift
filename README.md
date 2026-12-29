@@ -4,7 +4,8 @@ Two colour schemes for Vim and Neovim. Omega pairs amber and teal with
 deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
 with plum or soft white backgrounds. Both include high-contrast variants.
 
-**v2.0.0 is in development.** Moving from the individual plugins?
+**[Nebula Drift v2.0.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.0)**
+brings Omega and Rosette together in one plugin. Upgrading from v1?
 Read the [migration guide](MIGRATION.md) before updating Rosette.
 
 | Omega | Rosette |
@@ -141,8 +142,7 @@ merging a profile.
 
 ## Release downloads
 
-The v2 workflow prepares five files for each stable release. For example,
-a `v2.0.0` tag produces the following downloads.
+Choose the files you need from the [v2.0.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.0).
 
 | File | Contents |
 |---|---|
