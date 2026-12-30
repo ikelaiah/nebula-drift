@@ -8,6 +8,10 @@ Use a GUI or a true-colour terminal with 'termguicolors'. Put the plugin on
     set background=dark
     colorscheme nebula-drift-omega
 <
+Punctuation uses a warm neutral colour. Operators use sienna. Character
+literals and escapes use gold, with bold text for escapes. The syntax
+engine determines which tokens receive these colours.
+
 Options                                                *nebula-omega-options*
 
                                                   *g:nebula_drift_omega_style*

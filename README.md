@@ -7,6 +7,7 @@ with plum or soft white backgrounds. Both include high-contrast variants.
 **[Nebula Drift v2.0.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1)**
 refines Rosette’s punctuation, escapes and selections. Omega is unchanged. Upgrading from v1?
 Read the [migration guide](MIGRATION.md) before updating Rosette.
+See the [changelog](CHANGELOG.md) for changes since the latest release.
 
 | Omega | Rosette |
 |---|---|
@@ -56,6 +57,20 @@ set termguicolors
 set background=dark
 colorscheme nebula-drift-omega
 ```
+
+On the development branch, Omega uses warm neutral punctuation, sienna
+operators and gold character literals. Escapes are bold gold when the
+syntax engine recognises them.
+
+<details>
+<summary>Compare Omega’s punctuation, cursor line and escapes</summary>
+
+| Standard | High contrast |
+|---|---|
+| ![Dark Omega JavaScript](assets/omega/dark/js.png) | ![Dark high-contrast Omega JavaScript](assets/omega/dark/js-hc.png) |
+| ![Light Omega JavaScript](assets/omega/light/js.png) | ![Light high-contrast Omega JavaScript](assets/omega/light/js-hc.png) |
+
+</details>
 
 ### Rosette
 
@@ -115,8 +130,8 @@ High contrast raises the target to 7:1 for primary syntax, diagnostics,
 line numbers and normal text. Transparent backgrounds and personal colour
 overrides can change those ratios.
 
-Rosette targets at least 6:1 for core syntax on its default true-colour
-canvas and 3:1 between the selection and editor backgrounds. Set
+Both themes target at least 6:1 for key syntax on the default true-colour
+canvas and 3:1 between the selection and editor backgrounds. In Rosette, set
 `punctuation` or `escape` in `g:nebula_drift_rosette_colors` to customise
 these roles independently. Existing `violet` and `orange` overrides still
 control functions and operators.

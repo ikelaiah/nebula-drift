@@ -7,6 +7,35 @@ function! s:group(col) abort
 endfunction
 
 try
+  if !empty($OMEGA_REPORT)
+    let reports = {}
+    for style in ['dark', 'light']
+      let g:nebula_drift_omega_style = style
+      for enhanced in [0, 1]
+        let g:nebula_drift_omega_high_contrast = enhanced
+        colorscheme nebula-drift-omega
+        let groups = {}
+        for name in split('Normal CursorLine Visual VisualNOS Keyword Function Operator'
+              \ . ' Delimiter SpecialChar Character Type Number NebulaMember'
+              \ . ' Identifier Comment String Boolean Special')
+          let id = synIDtrans(hlID(name))
+          let groups[name] = [synIDattr(id, 'fg#', 'gui'), synIDattr(id, 'bg#', 'gui')]
+        endfor
+        call assert_equal('1', synIDattr(hlID('SpecialChar'), 'bold', 'gui'))
+        for [role, names] in items({
+              \ 'Delimiter': 'javaScriptParens jsonBrackets typescriptBraces NebulaHeuristicSymbol',
+              \ 'SpecialChar': 'pythonEscape rustEscape javaScriptSpecial cSpecialCharacter goEscapeC',
+              \ 'Character': 'cCharacter rustCharacter javaCharacter'})
+          for name in split(names)
+            call assert_equal(hlID(role), synIDtrans(hlID(name)), name)
+          endfor
+        endfor
+        let reports[style . (enhanced ? '_hc' : '')] = groups
+      endfor
+    endfor
+    call writefile([json_encode(reports)], $OMEGA_REPORT)
+    unlet g:nebula_drift_omega_high_contrast
+  endif
   for [style, bg] in [['dark', '#0c1a1e'], ['light', '#fff8eb'], ['dark', '#0c1a1e']]
     let g:nebula_drift_omega_style = style
     colorscheme nebula-drift-omega

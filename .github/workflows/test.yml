@@ -114,7 +114,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq vim-gtk3 xvfb xauth xdotool imagemagick fonts-dejavu-core python3-pil
-      - name: Compare 24 GVim captures across variants and contrast modes
+      - name: Compare 28 GVim captures across variants and contrast modes
         run: |
           xvfb-run -a bash scripts/screenshots.sh captures
           /usr/bin/python3 tests/visual.py captures

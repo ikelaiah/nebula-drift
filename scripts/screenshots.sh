@@ -4,8 +4,8 @@ set -euo pipefail
 output=${1:-captures}
 export GDK_BACKEND=x11 GDK_SCALE=1 GDK_DPI_SCALE=1
 for theme in omega rosette; do
-  samples=(python.py)
-  if [[ $theme == rosette ]]; then samples+=(sample.sql observatory.lua observatory.ini symbols.js); fi
+  samples=(python.py symbols.js)
+  if [[ $theme == rosette ]]; then samples+=(sample.sql observatory.lua observatory.ini); fi
   for mode in dark light; do
     mkdir -p "$output/$theme/$mode"
     for sample in "${samples[@]}"; do
