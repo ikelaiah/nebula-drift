@@ -185,7 +185,9 @@ Only a push of a stable `vMAJOR.MINOR.PATCH` tag publishes. Each component
 is a non-negative decimal integer without leading zeros. Other `v*` tags,
 including prereleases, fail validation. Tag deletions cannot publish.
 
-1. Set the version in `editors/vscode/package.json` to the intended release without the leading `v`. Confirm repository visibility matches the intended audience. A private
+1. Set the version in `editors/vscode/package.json` to the intended release
+   without the leading `v`. Confirm repository visibility matches the intended
+   audience. A private
    repository restricts release downloads to users with access. Confirm
    the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.

@@ -34,6 +34,8 @@ class Themes(unittest.TestCase):
         base = ("vs-dark", "hc-black") if mode == "dark" else ("vs", "hc-light")
         self.assertEqual(item["uiTheme"], base[bool(suffix)])
         data = json.loads((EXT / item["path"]).read_text())
+        label = f"Nebula Drift {theme.title()} {mode.title()}" + (" High Contrast" if suffix else "")
+        self.assertEqual(item["label"], label)
         self.assertEqual(data["type"], mode)
         self.assertEqual(data["name"], item["label"])
         self.assertTrue(data["semanticHighlighting"])
