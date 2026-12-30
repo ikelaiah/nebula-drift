@@ -25,3 +25,8 @@ desktop.ini
 .nvimlog
 /captures/
 /tests/integration/node_modules/
+
+# DocSprout site, manual and offline archive
+/build/docs-site/
+/build/nebula-drift-docs.zip
+/build/nebula-drift-docs.zip.sha256
