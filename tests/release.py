@@ -13,7 +13,7 @@ import release
 
 class Release(unittest.TestCase):
     def test_documentation(self):
-        for name in ("README.md", "MIGRATION.md", "ENGINEERING.md"):
+        for name in ("README.md", "CHANGELOG.md", "MIGRATION.md", "ENGINEERING.md"):
             text = Path(name).read_text(encoding="utf-8")
             for link in re.findall(r"\]\(([^)]+)\)", text):
                 path = link.split("#")[0]

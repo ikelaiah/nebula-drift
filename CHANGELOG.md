@@ -1,0 +1,22 @@
+# Nebula Drift changelog
+
+## Unreleased
+
+- Omega now uses warm neutral punctuation, sienna operators and gold character literals. Bold gold escapes stand out inside strings. Highlighting follows the tokens supplied by Vim syntax, Tree-sitter or the language server.
+- Omega uses a more visible cursor line in all four variants. Comments have stronger contrast in both standard palettes. Dark Omega also brightens types, members, numbers and operators. The four dark terminal presets reflect the revised ANSI colours.
+- Both themes now check key syntax on the canvas and cursor line under three colour-vision simulations. New Omega JavaScript screenshots cover all four variants.
+
+## [v2.0.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1)
+
+- Rosette distinguishes punctuation, operators and escapes across all four variants. Added independent `punctuation` and `escape` overrides.
+- Improved Rosette's selection and cursor-line visibility and added colour-vision simulations. Omega was unchanged.
+
+## [v2.0.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.0)
+
+- Combined Omega and Rosette in one plugin with shared highlighting, help, Lualine support, standalone Vim files and 16 terminal presets.
+- **Breaking change** for Rosette users. Rename the colourscheme and Lualine theme to `nebula-drift-rosette`. Option names keep their underscores.
+- Omega follows `background` by default. Its terminal profiles moved from `terminal/` to `terminals/`. See the [migration guide](MIGRATION.md).
+
+## Earlier releases
+
+The [Omega v1 changelog](CHANGELOG-omega.md) and [Rosette v1 changelog](CHANGELOG-rosette.md) preserve the independent release histories.

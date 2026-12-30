@@ -46,9 +46,9 @@ the target for primary syntax, diagnostics, line numbers and normal text to
 also checks xterm-256. Custom colours and transparent surfaces can change
 contrast. Review changes before updating any references.
 
-Rosette additionally checks syntax on the cursor line, 3:1 selection
+Both themes check key syntax on the cursor line, 3:1 selection
 background differentiation and 6:1 for key RGB syntax groups on the canvas.
-Its contrast suite models protanopia, deuteranopia and tritanopia using
+The shared RGB audit models protanopia, deuteranopia and tritanopia using
 linear RGB matrices. These checks measure contrast under simulation.
 They cannot certify that a particular font or colour pair works for everyone.
 
@@ -79,7 +79,7 @@ python3 tests/visual.py captures
 ```
 
 The GUI tests require GVim, Xvfb, xauth, xdotool, ImageMagick, DejaVu Sans
-Mono and Pillow. Keep the two Omega reference grids and the 24 GVim
+Mono and Pillow. Keep the two Omega reference grids and the 28 GVim
 captures across both themes under review. Preserve per-theme sample paths and asset directories.
 
 ## Shared highlighting engine

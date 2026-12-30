@@ -1226,6 +1226,10 @@ if has("nvim")
   highlight! link @lsp.type.decorator NebulaDecorator
   highlight! link @lsp.type.operator NebulaOperator
   highlight! link @lsp.type.enumMember NebulaConstant
+  highlight! link @lsp.type.punctuation Delimiter
+  highlight! link @lsp.type.delimiter Delimiter
+  highlight! link @lsp.type.escapeSequence SpecialChar
+  highlight! link @lsp.type.character Character
   highlight! link @attribute NebulaDecorator
   " Generic capture defaults
   highlight! link @variable NebulaVariable
@@ -1239,13 +1243,9 @@ if has("nvim")
   highlight! link @function.method NebulaFunction
   highlight! link @function.method.call NebulaFunction
   highlight! link @operator NebulaOperator
-  highlight! link @lsp.type.punctuation Delimiter
-  highlight! link @lsp.type.delimiter Delimiter
-  highlight! link @lsp.type.escapeSequence SpecialChar
   highlight! link @escape SpecialChar
   highlight! link @string.escape SpecialChar
   highlight! link @character.special SpecialChar
-  highlight! link @lsp.type.character Character
   highlight! link @character Character
   call s:paint('@keyword', 'amber1', '', 'bold', 'bold')
   highlight! link @type NebulaType

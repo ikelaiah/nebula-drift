@@ -15,7 +15,9 @@ try
         let g:nebula_drift_omega_high_contrast = enhanced
         colorscheme nebula-drift-omega
         let groups = {}
-        for name in split('Normal CursorLine Visual VisualNOS Keyword Function Operator Delimiter SpecialChar Character Type Number NebulaMember Identifier Comment String Boolean Special')
+        for name in split('Normal CursorLine Visual VisualNOS Keyword Function Operator'
+              \ . ' Delimiter SpecialChar Character Type Number NebulaMember'
+              \ . ' Identifier Comment String Boolean Special')
           let id = synIDtrans(hlID(name))
           let groups[name] = [synIDattr(id, 'fg#', 'gui'), synIDattr(id, 'bg#', 'gui')]
         endfor
