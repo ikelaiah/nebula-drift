@@ -163,6 +163,25 @@ pull requests and manual runs build the seven-day `nebula-drift-preview`
 artifact. The verification job downloads it and runs the editor baseline
 from a fresh installation. A manual run on a tag also produces a preview.
 
+### macOS runner capacity
+
+If GitHub cannot assign a hosted macOS ARM64 runner, `retry-macos.yml`
+can request up to two retries (three attempts total, including manual attempts).
+It listens for completed **Nebula Drift checks** runs. It uses the default
+branch's script, never a pull request checkout or artifact.
+
+A retry requires an unassigned macOS job with no steps, both GitHub annotations
+for capacity and runner acquisition, successful Linux, Windows and visual jobs,
+and skipped packaging, publication and verification. The script checks that
+the failed attempt is still current. GitHub reruns only that job and its
+dependents. The package job still requires every platform to pass.
+
+If capacity stays unavailable or GitHub changes its annotations, inspect the
+original run. Use **Re-run jobs** on the macOS job after confirming no tests
+started. A successful retry workflow only means the decision completed.
+Check **Nebula Drift checks** for the actual result. Run
+`python3 tests/retry_macos.py` to test the policy without GitHub access.
+
 ### Local rehearsal
 
 Use Python 3.11+, Git, tar, Node.js 24, Vim and Neovim. Packaging reads committed files
