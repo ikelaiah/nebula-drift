@@ -1,2 +1,4 @@
 *.vim text eol=lf
 terminals/** text eol=lf
+editors/vscode/** text eol=lf
+LICENSE text eol=lf

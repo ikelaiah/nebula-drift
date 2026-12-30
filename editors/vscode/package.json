@@ -1,0 +1,72 @@
+{
+  "name": "nebula-drift",
+  "displayName": "Nebula Drift",
+  "publisher": "ikelaiah",
+  "version": "2.2.0",
+  "description": "Omega and Rosette in dark, light and high contrast for VS Code and VSCodium.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ikelaiah/nebula-drift.git",
+    "directory": "editors/vscode"
+  },
+  "homepage": "https://ikelaiah.github.io/nebula-drift/",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "files": ["themes/*.json", "LICENSE", "README.md"],
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "omega",
+    "rosette",
+    "dark",
+    "light",
+    "high contrast"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Nebula Drift Omega Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/omega-dark.json"
+      },
+      {
+        "label": "Nebula Drift Omega Dark High Contrast",
+        "uiTheme": "hc-black",
+        "path": "./themes/omega-dark-hc.json"
+      },
+      {
+        "label": "Nebula Drift Omega Light",
+        "uiTheme": "vs",
+        "path": "./themes/omega-light.json"
+      },
+      {
+        "label": "Nebula Drift Omega Light High Contrast",
+        "uiTheme": "hc-light",
+        "path": "./themes/omega-light-hc.json"
+      },
+      {
+        "label": "Nebula Drift Rosette Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/rosette-dark.json"
+      },
+      {
+        "label": "Nebula Drift Rosette Dark High Contrast",
+        "uiTheme": "hc-black",
+        "path": "./themes/rosette-dark-hc.json"
+      },
+      {
+        "label": "Nebula Drift Rosette Light",
+        "uiTheme": "vs",
+        "path": "./themes/rosette-light.json"
+      },
+      {
+        "label": "Nebula Drift Rosette Light High Contrast",
+        "uiTheme": "hc-light",
+        "path": "./themes/rosette-light-hc.json"
+      }
+    ]
+  }
+}

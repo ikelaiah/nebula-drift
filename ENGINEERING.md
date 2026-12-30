@@ -129,6 +129,32 @@ for profile names, cursor and selection colours and ANSI slot order.
 The check command reports missing or stale outputs without rewriting them.
 Generation requires Python 3.11+ only during development.
 
+## VS Code and VSCodium
+
+The generator resolves the TOML palettes through `scripts/generators/roles.py`.
+Edit `scripts/generators/vscode.py` for workbench keys, TextMate scopes and
+semantic tokens. Regenerate all eight JSON files with the usual command.
+The combined baseline checks the manifest, resolved colours and simulations.
+
+For extension packaging use Node.js 24 and the lockfile under `tools/vsce`.
+The [VSIX guide](docs/vscode.md) covers local packaging. To test a built
+extension in disposable profiles on Linux, run from the root:
+
+```sh
+xvfb-run -a sh tests/vscode/smoke.sh /absolute/path/to/extension.vsix code
+xvfb-run -a sh tests/vscode/smoke.sh /absolute/path/to/extension.vsix codium
+```
+
+Set `NEBULA_CAPTURES` to an empty absolute directory to save screenshots with
+ImageMagick. Use a dedicated 1180×760 Xvfb display for the reference images.
+Run `python3 tests/vscode/visual.py "$NEBULA_CAPTURES"` with Pillow to check the captured colours. Review the editor text before refreshing `assets/vscode/` and
+`docs/assets/vscode/`. The reference captures used VS Code 1.143.1.
+
+For TextMate integration run `node tools/vsce/grammars.cjs /path/to/resources/app/extensions /path/to/pascal.tmLanguage`.
+The first path points to the installed editor’s built-in grammars. Use the
+[Pascal grammar](https://github.com/alefragnani/vscode-language-pascal/blob/a1f5f94a5cbea5de71f18334d2b253919c113f0a/syntaxes/pascal.tmLanguage)
+at that revision. This checks the samples with both standard and enhanced palettes.
+
 ## Release automation
 
 Keep dependency revisions pinned. The [checks workflow](.github/workflows/test.yml)
@@ -139,14 +165,15 @@ from a fresh installation. A manual run on a tag also produces a preview.
 
 ### Local rehearsal
 
-Use Python 3.11+, Git, tar, Vim and Neovim. Packaging reads committed files
+Use Python 3.11+, Git, tar, Node.js 24, Vim and Neovim. Packaging reads committed files
 from HEAD, so commit intended runtime changes before rehearsing.
 
 ```sh
+npm ci --prefix tools/vsce --ignore-scripts
 python3 tests/release.py
 tmp=$(mktemp -d)
-python3 scripts/release.py build "$tmp/assets" --tag v2.0.0
-python3 scripts/release.py verify "$tmp/assets" --tag v2.0.0
+python3 scripts/release.py build "$tmp/assets" --tag v2.2.0
+python3 scripts/release.py verify "$tmp/assets" --tag v2.2.0
 ```
 
 These commands do not create a Git tag or contact GitHub. Omit both
@@ -158,17 +185,19 @@ Only a push of a stable `vMAJOR.MINOR.PATCH` tag publishes. Each component
 is a non-negative decimal integer without leading zeros. Other `v*` tags,
 including prereleases, fail validation. Tag deletions cannot publish.
 
-1. Confirm repository visibility matches the intended audience. A private
+1. Set the version in `editors/vscode/package.json` to the intended release
+   without the leading `v`. Confirm repository visibility matches the intended
+   audience. A private
    repository restricts release downloads to users with access. Confirm
    the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.
 2. When ready to publish, tag the reviewed commit and push only that tag.
-   For example, `git tag -a v2.0.0 <commit> -m "Nebula Drift v2.0.0"`
-   followed by `git push origin refs/tags/v2.0.0` triggers publication.
+   For example, `git tag -a v2.2.0 <commit> -m "Nebula Drift v2.2.0"`
+   followed by `git push origin refs/tags/v2.2.0` triggers publication.
 3. Follow the tag run through **verify**. Only **publish** gets write access.
    It checks the manifest digest from the build, the file checksums and
    the remote tag's commit, then creates a GitHub Release with generated
-   notes and the five files listed in the [README](README.md#release-downloads).
+   notes and the two ZIPs, two standalone Vim files, VSIX and SHA256SUMS.
 4. Verification downloads the published assets with the read-only GitHub
    token, validates the original digest and every file against the tested
    commit, then reruns `tests/check.py` with both editors on the extracted

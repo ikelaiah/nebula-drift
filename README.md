@@ -1,12 +1,11 @@
 # Nebula Drift
 
-Two colour schemes for Vim and Neovim. Omega pairs amber and teal with
+Two colour schemes for Vim, Neovim, VS Code and VSCodium. Omega pairs amber and teal with
 deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
 with plum or soft white backgrounds. Both include high-contrast variants.
 
-**[Nebula Drift v2.1.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.1.0)**
-makes Omega’s cursor line easier to see and gives punctuation, operators
-and escapes distinct colours. Explore the [new guides](https://ikelaiah.github.io/nebula-drift/)
+**[Nebula Drift v2.2.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.2.0)**
+adds all eight variants to VS Code and VSCodium. Explore the [guides](https://ikelaiah.github.io/nebula-drift/)
 or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 [migration guide](MIGRATION.md) before updating Rosette.
 
@@ -17,7 +16,21 @@ or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 
 [Documentation](https://ikelaiah.github.io/nebula-drift/) · [Compare themes](docs/index.md) · [Install and verify](docs/install.md) · [Customise colours](docs/options.md) · [Troubleshooting](docs/troubleshooting.md)
 
+## VS Code and VSCodium
+
+The v2.2.0 extension includes all eight variants, workbench colours, TextMate
+and semantic highlighting, Git decorations and integrated terminal colours.
+[Install the VSIX and compare screenshots](docs/vscode.md). In the Command
+Palette, choose **Preferences: Color Theme** and search for **Nebula Drift**.
+The extension contains no executable code.
+
+| Omega in VS Code | Rosette in VS Code |
+| --- | --- |
+| ![Dark Omega in VS Code](assets/vscode/omega-dark.png) | ![Dark Rosette in VS Code](assets/vscode/rosette-dark.png) |
+
 ## Installation
+
+### Vim and Neovim
 
 Install `ikelaiah/nebula-drift` once with your plugin manager. Remove older
 copies of the individual plugins to avoid duplicate runtime files.
@@ -184,17 +197,18 @@ merging a profile.
 
 ## Release downloads
 
-Choose the files you need from the [v2.1.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.1.0).
+Choose the files you need from the [v2.2.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.2.0).
 
 | File | Contents |
 |---|---|
-| `nebula-drift-v2.1.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
-| `nebula-drift-terminals-v2.1.0.zip` | All 16 terminal presets and licence |
+| `nebula-drift-v2.2.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
+| `nebula-drift-terminals-v2.2.0.zip` | All 16 terminal presets and licence |
 | `nebula-drift-omega.vim` | Standalone Omega colourscheme |
 | `nebula-drift-rosette.vim` | Standalone Rosette colourscheme |
-| `SHA256SUMS` | SHA-256 checksums for the four files above |
+| `nebula-drift-v2.2.0.vsix` | Eight themes for VS Code and VSCodium |
+| `SHA256SUMS` | SHA-256 checksums for the five files above |
 
-To verify a complete download, place all five files in one directory and
+To verify a complete download, place all six files in one directory and
 run `sha256sum -c SHA256SUMS` there. On macOS, use `shasum -a 256 -c SHA256SUMS`.
 For preview builds, the ZIP filenames use `preview` in place of the version.
 

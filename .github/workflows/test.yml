@@ -136,6 +136,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install pinned VSIX packaging tools
+        run: npm ci --prefix tools/vsce --ignore-scripts --no-audit --no-fund
       - name: Test version policy and corrupt downloads
         run: python3 tests/release.py
       - name: Build and verify assets from the tested commit
@@ -184,9 +189,9 @@ jobs:
           test "$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)" = "$GITHUB_SHA"
           gh release create "$TAG" --verify-tag --generate-notes \
             --title "Nebula Drift $TAG" \
-            --notes "Install nebula-drift-$TAG.zip for both themes, help and Lualine, or copy either .vim file to your colors/ directory. Use nebula-drift-omega or nebula-drift-rosette. See https://github.com/$GH_REPO/blob/$TAG/MIGRATION.md for v1 upgrades. The terminal ZIP contains all 16 presets." \
+            --notes "Install nebula-drift-$TAG.zip for both themes, help and Lualine, or copy either .vim file to your colors/ directory. Use nebula-drift-omega or nebula-drift-rosette. See https://github.com/$GH_REPO/blob/$TAG/MIGRATION.md for v1 upgrades. The terminal ZIP contains all 16 presets. Install nebula-drift-$TAG.vsix in VS Code or VSCodium for all eight themes." \
             "nebula-drift-$TAG.zip" "nebula-drift-terminals-$TAG.zip" \
-            nebula-drift-omega.vim nebula-drift-rosette.vim SHA256SUMS
+            "nebula-drift-$TAG.vsix" nebula-drift-omega.vim nebula-drift-rosette.vim SHA256SUMS
 
   verify:
     needs: [package, publish]

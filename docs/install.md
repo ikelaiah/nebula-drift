@@ -1,4 +1,6 @@
-# Install and verify
+# Install in Vim or Neovim
+
+Using VS Code or VSCodium? [Install the VSIX instead](vscode.md).
 
 Choose one method, then [save your choice](#save-your-choice) and [verify the installation](#verify-the-installation). You can use either theme without Python or Node.
 
@@ -18,7 +20,7 @@ Save the file, restart the editor and run `:PlugInstall`. Restart again before a
 
 ## Install a native package
 
-Download [the full v2.1.0 plugin ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.1.0/nebula-drift-v2.1.0.zip). Extract the plugin into a single package directory.
+Download [the full v2.2.0 plugin ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.2.0/nebula-drift-v2.2.0.zip). Extract the plugin into a single package directory.
 
 | Editor | Default package directory on Linux and macOS |
 | --- | --- |
@@ -41,7 +43,7 @@ Restart, then run `:helptags /path/to/nebula-drift/doc` with your actual path. T
 
 ## Install one standalone file
 
-Download [Omega](https://github.com/ikelaiah/nebula-drift/releases/download/v2.1.0/nebula-drift-omega.vim) or [Rosette](https://github.com/ikelaiah/nebula-drift/releases/download/v2.1.0/nebula-drift-rosette.vim). Copy the file into `~/.vim/colors/` for Vim or `~/.config/nvim/colors/` for Neovim on Linux and macOS. Create the directory if needed. For other locations, use a `colors/` directory under a user entry in `:set runtimepath?`.
+Download [Omega](https://github.com/ikelaiah/nebula-drift/releases/download/v2.2.0/nebula-drift-omega.vim) or [Rosette](https://github.com/ikelaiah/nebula-drift/releases/download/v2.2.0/nebula-drift-rosette.vim). Copy the file into `~/.vim/colors/` for Vim or `~/.config/nvim/colors/` for Neovim on Linux and macOS. Create the directory if needed. For other locations, use a `colors/` directory under a user entry in `:set runtimepath?`.
 
 ## Save your choice
 

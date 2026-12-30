@@ -1,11 +1,13 @@
 """Build or verify Nebula Drift assets against the checked-out Git commit."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 
 THEMES = ("nebula-drift-omega", "nebula-drift-rosette")
@@ -29,8 +31,52 @@ def archives(label):
             f"nebula-drift-terminals-{label}.zip": PRESETS}
 
 
+def vsix_name(label):
+    return f"nebula-drift-{label}.vsix"
+
+
+def build_vsix(folder, label):
+    # Like the Vim ZIPs, package only the committed sources.
+    tool = Path(__file__).resolve().parents[1] / "tools/vsce/node_modules/.bin/vsce"
+    if not tool.is_file():
+        raise SystemExit("Run npm ci --prefix tools/vsce --ignore-scripts first")
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run(["tar", "-xf", "-", "-C", tmp],
+                       input=git("archive", "HEAD", "editors/vscode"), check=True)
+        subprocess.run([str(tool), "package", "--no-dependencies", "--out",
+                        str(folder.resolve() / vsix_name(label))],
+                       cwd=Path(tmp) / "editors/vscode", check=True)
+
+
+def verify_vsix(folder, label, installed):
+    pkg = json.loads(git("show", "HEAD:editors/vscode/package.json"))
+    if label != "preview" and label != "v" + pkg["version"]:
+        raise ValueError("VSIX version must match the release tag")
+    paths = {"package.json": "package.json", "LICENSE.txt": "LICENSE", "readme.md": "README.md"}
+    for item in pkg["contributes"]["themes"]:
+        path = item["path"].removeprefix("./")
+        if not re.fullmatch(r"themes/[a-z-]+\.json", path):
+            raise ValueError("Invalid VSIX theme path")
+        paths[path] = path
+    expected = ["extension/" + name for name in paths] + ["extension.vsixmanifest", "[Content_Types].xml"]
+    with zipfile.ZipFile(folder / vsix_name(label)) as archive:
+        if sorted(archive.namelist()) != sorted(expected) or archive.testzip():
+            raise ValueError("Unexpected or missing VSIX files")
+        identity = ET.fromstring(archive.read("extension.vsixmanifest")).find(".//{*}Identity")
+        if identity is None or any(identity.get(key) != pkg[field] for key, field in
+                                   (("Id", "name"), ("Publisher", "publisher"), ("Version", "version"))):
+            raise ValueError("Invalid VSIX identity")
+        for name, path in paths.items():
+            data = archive.read("extension/" + name)
+            if data != git("show", "HEAD:editors/vscode/" + path):
+                raise ValueError(f"VSIX {name} differs from HEAD")
+            target = installed / "editors/vscode" / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
+
 def manifest(folder, label):
-    names = [*archives(label), *(f"{theme}.vim" for theme in THEMES)]
+    names = [*archives(label), vsix_name(label), *(f"{theme}.vim" for theme in THEMES)]
     if {p.name for p in folder.iterdir()} - {"SHA256SUMS"} != set(names):
         raise ValueError("Unexpected or missing release assets")
     return "".join(f"{hashlib.sha256((folder / name).read_bytes()).hexdigest()}  {name}\n"
@@ -39,6 +85,7 @@ def manifest(folder, label):
 
 def build(folder, label):
     folder.mkdir(parents=True, exist_ok=False)
+    build_vsix(folder, label)
     for name, paths in archives(label).items():
         git("archive", "--format=zip", "-o", str(folder / name), "HEAD", *paths)
     for theme in THEMES:
@@ -50,6 +97,7 @@ def build(folder, label):
 def verify(folder, label, installed):
     if manifest(folder, label) != (folder / "SHA256SUMS").read_bytes():
         raise ValueError("SHA256SUMS does not match the complete asset set")
+    verify_vsix(folder, label, installed)
     for name, paths in archives(label).items():
         expected = git("ls-tree", "-r", "--name-only", "HEAD", "--", *paths).decode().splitlines()
         with zipfile.ZipFile(folder / name) as archive:

@@ -1,11 +1,15 @@
-"""Generate standalone Vim colour schemes and all 16 terminal profiles."""
+"""Generate standalone Vim colour schemes, VS Code themes and terminal profiles."""
 import argparse
 import json
 import re
+import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 from textwrap import indent
+
+sys.dont_write_bytecode = True
+from generators import vscode
 
 ROOT = Path(__file__).resolve().parents[1]
 THEMES = ("omega", "rosette")
@@ -168,6 +172,9 @@ def generate(theme):
     palettes = parse(theme, tomllib.loads(path.read_text(encoding="utf-8")))
     yield ROOT / "colors" / f"nebula-drift-{theme}.vim", standalone(theme, palettes)
     for mode in MODES:
+        for enhanced in (False, True):
+            name, content = vscode.render(theme, mode, palettes[mode], enhanced)
+            yield ROOT / "editors/vscode" / name, content
         for name, content in terminals(theme, mode, palettes[mode]):
             yield ROOT / "terminals" / name, content
 
