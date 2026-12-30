@@ -14,7 +14,7 @@ See the [changelog](CHANGELOG.md) for changes since the latest release.
 | ![Omega dark](assets/omega/dark/py.png) | ![Rosette dark](assets/rosette/dark/py.png) |
 | ![Omega light](assets/omega/light/py.png) | ![Rosette light](assets/rosette/light/py.png) |
 
-[Compare themes](docs/index.md) · [Install and verify](docs/install.md) · [Customise colours](docs/options.md) · [Troubleshooting](docs/troubleshooting.md)
+[Documentation](https://ikelaiah.github.io/nebula-drift/) · [Compare themes](docs/index.md) · [Install and verify](docs/install.md) · [Customise colours](docs/options.md) · [Troubleshooting](docs/troubleshooting.md)
 
 ## Installation
 
