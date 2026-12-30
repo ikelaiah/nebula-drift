@@ -1,6 +1,6 @@
 # Nebula Drift changelog
 
-## Unreleased
+## [v2.2.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.2.0) — 2026-12-30
 
 - Added a VS Code and VSCodium extension with all eight Omega and Rosette variants. It includes TextMate and semantic token styles, workbench and terminal colours, and high-contrast support.
 - Added a shared colour mapping, VSIX packaging and checks against the committed palettes and extension files.
