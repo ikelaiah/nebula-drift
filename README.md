@@ -4,10 +4,11 @@ Two colour schemes for Vim and Neovim. Omega pairs amber and teal with
 deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
 with plum or soft white backgrounds. Both include high-contrast variants.
 
-**[Nebula Drift v2.0.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1)**
-refines Rosette’s punctuation, escapes and selections. Omega is unchanged. Upgrading from v1?
-Read the [migration guide](MIGRATION.md) before updating Rosette.
-See the [changelog](CHANGELOG.md) for changes since the latest release.
+**[Nebula Drift v2.1.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.1.0)**
+makes Omega’s cursor line easier to see and gives punctuation, operators
+and escapes distinct colours. Explore the [new guides](https://ikelaiah.github.io/nebula-drift/)
+or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
+[migration guide](MIGRATION.md) before updating Rosette.
 
 | Omega | Rosette |
 |---|---|
@@ -60,9 +61,8 @@ set background=dark
 colorscheme nebula-drift-omega
 ```
 
-On the development branch, Omega uses warm neutral punctuation, sienna
-operators and gold character literals. Escapes are bold gold when the
-syntax engine recognises them.
+Omega uses warm neutral punctuation, sienna operators and gold character
+literals. Escapes are bold gold when the syntax engine recognises them.
 
 <details>
 <summary>Compare Omega’s punctuation, cursor line and escapes</summary>
@@ -184,12 +184,12 @@ merging a profile.
 
 ## Release downloads
 
-Choose the files you need from the [v2.0.1 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1).
+Choose the files you need from the [v2.1.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.1.0).
 
 | File | Contents |
 |---|---|
-| `nebula-drift-v2.0.1.zip` | Both themes, Lualine, Vim help, licence and migration guide |
-| `nebula-drift-terminals-v2.0.1.zip` | All 16 terminal presets and licence |
+| `nebula-drift-v2.1.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
+| `nebula-drift-terminals-v2.1.0.zip` | All 16 terminal presets and licence |
 | `nebula-drift-omega.vim` | Standalone Omega colourscheme |
 | `nebula-drift-rosette.vim` | Standalone Rosette colourscheme |
 | `SHA256SUMS` | SHA-256 checksums for the four files above |

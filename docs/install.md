@@ -14,7 +14,7 @@ Save the file, restart the editor and run `:PlugInstall`. Restart again before a
 
 ## Install a native package
 
-Download the full plugin ZIP from [Nebula Drift releases](https://github.com/ikelaiah/nebula-drift/releases/latest). For v2.0.1 the file is `nebula-drift-v2.0.1.zip`. Extract the plugin into a single package directory.
+Download the full plugin ZIP from [Nebula Drift releases](https://github.com/ikelaiah/nebula-drift/releases/latest). For v2.1.0 the file is `nebula-drift-v2.1.0.zip`. Extract the plugin into a single package directory.
 
 | Editor | Default package directory on Linux and macOS |
 | --- | --- |

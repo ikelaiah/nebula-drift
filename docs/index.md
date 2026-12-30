@@ -34,4 +34,4 @@ On an xterm-256 terminal, use Rosette with `:set notermguicolors`. To keep your 
 - [Match your terminal](terminals.md) if the shell and editor backgrounds clash.
 - [Upgrade from the individual plugins](upgrade.md) if you used either theme before v2.
 
-These guides describe the source checkout. The Omega punctuation and contrast updates shown here are newer than [v2.0.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1).
+[Download Nebula Drift v2.1.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.1.0) for both themes, standalone Vim files and terminal presets.

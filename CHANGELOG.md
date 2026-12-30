@@ -1,10 +1,11 @@
 # Nebula Drift changelog
 
-## Unreleased
+## [v2.1.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.1.0) — 2026-12-30
 
 - Omega now uses warm neutral punctuation, sienna operators and gold character literals. Bold gold escapes stand out inside strings. Highlighting follows the tokens supplied by Vim syntax, Tree-sitter or the language server.
 - Omega uses a more visible cursor line in all four variants. Comments have stronger contrast in both standard palettes. Dark Omega also brightens types, members, numbers and operators. The four dark terminal presets reflect the revised ANSI colours.
 - Both themes now check key syntax on the canvas and cursor line under three colour-vision simulations. New Omega JavaScript screenshots cover all four variants.
+- The new [searchable documentation](https://ikelaiah.github.io/nebula-drift/) covers installation, theme comparisons, configuration, terminal presets and troubleshooting.
 
 ## [v2.0.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.0.1)
 
