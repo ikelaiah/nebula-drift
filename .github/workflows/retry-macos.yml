@@ -1,0 +1,30 @@
+name: Retry macOS runner capacity failures
+on:
+  workflow_run:
+    workflows: ["Nebula Drift checks"]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    if: >-
+      github.event.workflow_run.path == '.github/workflows/test.yml' &&
+      github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      checks: read
+      contents: read
+    steps:
+      # workflow_run can follow a fork PR. Only run code from the default branch.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Check runner allocation and request a targeted rerun
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/scripts/retry_macos.py
