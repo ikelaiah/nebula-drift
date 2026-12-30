@@ -1,0 +1,229 @@
+{
+  "metadata": {
+    "name": "Nebula Drift Omega Light High Contrast",
+    "revision": 1,
+    "license": "SPDX-License-Identifier: MIT",
+    "copyright": [
+      "SPDX-FileCopyrightText: 2026 Iwan Kelaiah"
+    ]
+  },
+  "text-styles": {
+    "Normal": {
+      "text-color": "#071b20",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Others": {
+      "text-color": "#071b20",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Keyword": {
+      "text-color": "#693900",
+      "selected-text-color": "#fff8eb",
+      "bold": true,
+      "italic": false
+    },
+    "ControlFlow": {
+      "text-color": "#693900",
+      "selected-text-color": "#fff8eb",
+      "bold": true,
+      "italic": false
+    },
+    "Preprocessor": {
+      "text-color": "#693900",
+      "selected-text-color": "#fff8eb",
+      "bold": true,
+      "italic": false
+    },
+    "Import": {
+      "text-color": "#693900",
+      "selected-text-color": "#fff8eb",
+      "bold": true,
+      "italic": false
+    },
+    "Function": {
+      "text-color": "#004e5e",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "BuiltIn": {
+      "text-color": "#004e5e",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Extension": {
+      "text-color": "#004e5e",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Variable": {
+      "text-color": "#17395b",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "CommentVar": {
+      "text-color": "#17395b",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Attribute": {
+      "text-color": "#134666",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Annotation": {
+      "text-color": "#134666",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Operator": {
+      "text-color": "#792c14",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "DataType": {
+      "text-color": "#004b40",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Char": {
+      "text-color": "#154b33",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "String": {
+      "text-color": "#154b33",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "VerbatimString": {
+      "text-color": "#154b33",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "SpecialChar": {
+      "text-color": "#683d00",
+      "selected-text-color": "#fff8eb",
+      "bold": true,
+      "italic": false
+    },
+    "SpecialString": {
+      "text-color": "#683d00",
+      "selected-text-color": "#fff8eb",
+      "bold": true,
+      "italic": false
+    },
+    "DecVal": {
+      "text-color": "#424b11",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "BaseN": {
+      "text-color": "#424b11",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Float": {
+      "text-color": "#424b11",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Constant": {
+      "text-color": "#424b11",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Comment": {
+      "text-color": "#524738",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": true
+    },
+    "Documentation": {
+      "text-color": "#524738",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": true
+    },
+    "RegionMarker": {
+      "text-color": "#524738",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": true
+    },
+    "Information": {
+      "text-color": "#004e5e",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Warning": {
+      "text-color": "#683d00",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Alert": {
+      "text-color": "#831621",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    },
+    "Error": {
+      "text-color": "#831621",
+      "selected-text-color": "#fff8eb",
+      "bold": false,
+      "italic": false
+    }
+  },
+  "editor-colors": {
+    "BackgroundColor": "#ffffff",
+    "CurrentLine": "#eee4d2",
+    "CodeFolding": "#eee4d2",
+    "IconBorder": "#f5eddf",
+    "TemplateBackground": "#f5eddf",
+    "TemplateReadOnlyPlaceholder": "#f5eddf",
+    "IndentationLine": "#c1d6d1",
+    "Separator": "#c1d6d1",
+    "TabMarker": "#c1d6d1",
+    "WordWrapMarker": "#c1d6d1",
+    "TextSelection": "#416f80",
+    "BracketMatching": "#416f80",
+    "ReplaceHighlight": "#416f80",
+    "SearchHighlight": "#416f80",
+    "TemplatePlaceholder": "#416f80",
+    "TemplateFocusedPlaceholder": "#416f80",
+    "LineNumbers": "#524738",
+    "MarkBreakpointDisabled": "#524738",
+    "CurrentLineNumber": "#071b20",
+    "MarkBookmark": "#004e5e",
+    "MarkExecution": "#004e5e",
+    "MarkWarning": "#683d00",
+    "ModifiedLines": "#683d00",
+    "MarkBreakpointReached": "#683d00",
+    "MarkError": "#831621",
+    "SpellChecking": "#831621",
+    "MarkBreakpointActive": "#831621",
+    "SavedLines": "#154b33"
+  },
+  "custom-styles": {}
+}

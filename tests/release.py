@@ -43,6 +43,7 @@ class Release(unittest.TestCase):
             release.verify(assets, label, installed)
             self.assertEqual({p.name for p in assets.iterdir()}, {
                 "nebula-drift-preview.zip", "nebula-drift-terminals-preview.zip",
+                "nebula-drift-editors-preview.zip",
                 "nebula-drift-preview.vsix", "nebula-drift-omega.vim", "nebula-drift-rosette.vim", "SHA256SUMS"})
             self.assertEqual(len(list((installed / "terminals").glob("*/*"))), 16)
             sums = assets / "SHA256SUMS"

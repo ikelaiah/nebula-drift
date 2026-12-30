@@ -13,6 +13,7 @@ import zipfile
 THEMES = ("nebula-drift-omega", "nebula-drift-rosette")
 PLUGIN = ("colors", "lua", "doc", "LICENSE", "MIGRATION.md")
 PRESETS = ("terminals", "LICENSE")
+EDITORS = ("editors/zed", "editors/helix", "editors/kde", "LICENSE", "docs/editors.md", "docs/assets/editors")
 NUMBER = r"(?:0|[1-9][0-9]*)"
 
 
@@ -28,6 +29,7 @@ def git(*args):
 
 def archives(label):
     return {f"nebula-drift-{label}.zip": PLUGIN,
+            f"nebula-drift-editors-{label}.zip": EDITORS,
             f"nebula-drift-terminals-{label}.zip": PRESETS}
 
 

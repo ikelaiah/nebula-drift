@@ -35,3 +35,7 @@ desktop.ini
 /tools/vsce/node_modules/
 /build/*.vsix
 /build/*.vsix.sha256
+
+# Local editor release rehearsal and Python caches
+/build/open-editors/
+__pycache__/
