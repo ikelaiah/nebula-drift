@@ -80,7 +80,9 @@ class Generation(unittest.TestCase):
             self.assertEqual(before, self.snapshot())
             self.generate()
             changed = [path for path, data in self.snapshot().items() if before[path] != data]
-            self.assertEqual(len(changed), 6)
+            self.assertEqual(len(changed), 9)
+            for editor, ext in (("zed", "json"), ("helix", "toml"), ("kde", "theme")):
+                self.assertIn(Path(f"editors/{editor}/nebula-drift-{name}-dark.{ext}"), changed)
             self.assertIn(Path(f"editors/vscode/themes/{name}-dark.json"), changed)
             self.assertTrue(all(name in p.name for p in changed))
             self.generate("--check")
