@@ -9,7 +9,7 @@ from pathlib import Path
 from textwrap import indent
 
 sys.dont_write_bytecode = True
-from generators import vscode
+from generators import native, vscode
 
 ROOT = Path(__file__).resolve().parents[1]
 THEMES = ("omega", "rosette")
@@ -175,6 +175,8 @@ def generate(theme):
         for enhanced in (False, True):
             name, content = vscode.render(theme, mode, palettes[mode], enhanced)
             yield ROOT / "editors/vscode" / name, content
+            for name, content in native.render(theme, mode, palettes[mode], enhanced):
+                yield ROOT / "editors" / name, content
         for name, content in terminals(theme, mode, palettes[mode]):
             yield ROOT / "terminals" / name, content
 

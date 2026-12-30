@@ -17,6 +17,11 @@ or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 [Documentation](https://ikelaiah.github.io/nebula-drift/) · [Compare themes](docs/index.md) · [Install and verify](docs/install.md) · [Customise colours](docs/options.md) · [Troubleshooting](docs/troubleshooting.md)
 
 ## VS Code and VSCodium
+## Open-source editor preview
+
+[Install the Zed, Helix, Kate and KDevelop themes](docs/editors.md).
+All eight variants use native theme files. These previews are separate from v2.2.0.
+
 
 The v2.2.0 extension includes all eight variants, workbench colours, TextMate
 and semantic highlighting, Git decorations and integrated terminal colours.

@@ -7,6 +7,7 @@
       {"title": "Compare themes", "path": "index.md"},
       {"title": "Vim and Neovim", "path": "install.md"},
       {"title": "VS Code and VSCodium", "path": "vscode.md"},
+      {"title": "Zed, Helix, Kate and KDevelop", "path": "editors.md"},
       {"title": "Upgrade from v1", "path": "upgrade.md"}
     ]},
     {"title": "Personalise your editor", "pages": [

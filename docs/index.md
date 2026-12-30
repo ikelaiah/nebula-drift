@@ -1,6 +1,6 @@
 # Nebula Drift
 
-Choose Omega or Rosette for [Vim and Neovim](install.md) or try the [VS Code and VSCodium](vscode.md). Both editions include eight variants.
+Choose Omega or Rosette for [Vim and Neovim](install.md) or [VS Code and VSCodium](vscode.md). Try the preview for [Zed, Helix, Kate and KDevelop](editors.md). Each editor has eight variants.
 
 ## Dark backgrounds
 

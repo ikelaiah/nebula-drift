@@ -197,7 +197,7 @@ including prereleases, fail validation. Tag deletions cannot publish.
 3. Follow the tag run through **verify**. Only **publish** gets write access.
    It checks the manifest digest from the build, the file checksums and
    the remote tag's commit, then creates a GitHub Release with generated
-   notes and the two ZIPs, two standalone Vim files, VSIX and SHA256SUMS.
+   notes and the three ZIPs, two standalone Vim files, VSIX and SHA256SUMS.
 4. Verification downloads the published assets with the read-only GitHub
    token, validates the original digest and every file against the tested
    commit, then reruns `tests/check.py` with both editors on the extracted
@@ -207,3 +207,20 @@ If verification fails after publication, the release remains visible.
 Inspect the failed step and retry that job for transient download failures.
 Do not move a published tag or replace its files. Use a new patch version
 for corrections. Re-running publication cannot overwrite an existing release.
+
+## Native editor previews
+
+Edit the role mappings in `scripts/generators/native.py` and run
+`python3 scripts/generate.py`. The KDE files serve both Kate and KDevelop.
+Run `python3 tests/native.py` for cross-editor agreement and contrast checks.
+The editors ZIP includes the installation guide, its screenshots and all 24 files.
+
+For visual verification, use the [installation guide](docs/editors.md) in isolated
+profiles. Open `samples/omega/python.py` in each host at the top of the file with
+syntax highlighting on, at least 22 lines visible and no dialogs. Save lossless
+window captures as `<editor>-<theme-stem>.png`, for example
+`kate-nebula-drift-omega-dark-hc.png`. Use the editor names `zed`, `helix`,
+`kate` and `kdevelop` and the eight Helix filename stems.
+Run `python3 tests/native_visual.py captures` with Pillow. Inspect the layout
+and syntax manually before updating the four examples in both `assets/editors/`
+and `docs/assets/editors/`.
