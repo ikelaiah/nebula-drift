@@ -27,7 +27,7 @@ Compare standard and high-contrast screenshots in both background modes. Check t
 Install [DocSprout](https://github.com/ikelaiah/docsprout) in a Python virtual environment. The following commands use the version tested with this site.
 
 ```sh
-python3 -m pip install "https://github.com/ikelaiah/docsprout/archive/refs/tags/v1.21.3.zip"
+python3 -m pip install "https://github.com/ikelaiah/docsprout/archive/refs/tags/v1.22.0.zip"
 docsprout check
 docsprout audit --writing --strict
 docsprout build --manual --offline-archive build/nebula-drift-docs.zip
