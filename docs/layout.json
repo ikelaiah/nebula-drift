@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "home": {"path": "index.md"},
+  "unlisted": "error",
+  "navigation": [
+    {"title": "Start here", "pages": [
+      {"title": "Compare themes", "path": "index.md"},
+      {"title": "Install and verify", "path": "install.md"},
+      {"title": "Upgrade from v1", "path": "upgrade.md"}
+    ]},
+    {"title": "Personalise your editor", "pages": [
+      {"title": "Options and colours", "path": "options.md"},
+      {"title": "Contrast and syntax", "path": "contrast.md"},
+      {"title": "Plugins and Lualine", "path": "plugins.md"},
+      {"title": "Terminal presets", "path": "terminals.md"}
+    ]},
+    {"title": "Support and development", "pages": [
+      {"title": "Troubleshooting", "path": "troubleshooting.md"},
+      {"title": "Contribute", "path": "contribute.md"}
+    ]}
+  ]
+}

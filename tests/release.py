@@ -20,6 +20,13 @@ class Release(unittest.TestCase):
                 if path and "://" not in path:
                     self.assertTrue(Path(path).exists(), f"{name} links to missing {path}")
 
+    def test_documentation_screenshots(self):
+        # DocSprout requires images inside docs/. Keep the visual references authoritative.
+        for page in Path("docs").glob("*.md"):
+            for image in re.findall(r"!\[[^]]*\]\((assets/[^)]+\.png)\)", page.read_text(encoding="utf-8")):
+                self.assertEqual((page.parent / image).read_bytes(), Path(image).read_bytes(),
+                                 f"Refresh docs/{image} from {image}")
+
     def test_versions(self):
         for tag in ("v2.0.0", "v10.12.34"):
             self.assertEqual(release.version(tag), tag)
