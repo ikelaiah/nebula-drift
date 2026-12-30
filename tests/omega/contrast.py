@@ -1,13 +1,13 @@
 """Check the true-colour roles independently of generated Vimscript syntax."""
+import json
+import sys
 import tomllib
 from pathlib import Path
 
 
-def luminance(color):
-    channels = [int(color[i:i+2], 16) / 255 for i in (1, 3, 5)]
-    linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
-              for c in channels]
-    return sum(c * w for c, w in zip(linear, (0.2126, 0.7152, 0.0722)))
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from accessibility import audit_rgb, contrast, luminance
 
 
 for style, colors in tomllib.loads(Path('palettes/omega.toml').read_text()).items():
@@ -19,3 +19,30 @@ for style, colors in tomllib.loads(Path('palettes/omega.toml').read_text()).item
         ratio = (high + 0.05) / (low + 0.05)
         print(f'{style} {name} {ratio:.2f}')
         assert ratio >= (3 if name == 'fg3' else 4.5), (style, name, ratio)
+
+
+if len(sys.argv) > 1:
+    reports = json.loads(Path(sys.argv[1]).read_text())
+    assert set(reports) == {"dark", "light", "dark_hc", "light_hc"}
+    failures = []
+    for mode, groups in reports.items():
+        errors = []
+        audit_rgb(groups, errors, "NebulaMember")
+        canvas = groups["Normal"][1]
+        marks = ("Operator", "Delimiter", "SpecialChar", "Function")
+        if len({groups[name][0] for name in marks}) != len(marks):
+            errors.append("Operators, delimiters, escapes and functions must be distinct")
+        for name in ("Visual", "VisualNOS"):
+            fg, bg = groups[name]
+            if contrast(canvas, bg) < 3 or contrast(fg, bg) < 4.5:
+                errors.append(f"{name} selection contrast too low")
+        for name, (fg, bg) in groups.items():
+            if name in ("CursorLine", "Visual", "VisualNOS"):
+                continue
+            if contrast(fg, canvas) < (7 if mode.endswith("_hc") else 4.5):
+                errors.append(f"{name} below canvas target")
+            if contrast(fg, groups["CursorLine"][1]) < 4.5:
+                errors.append(f"{name} below 4.5:1 on cursor line")
+        failures.extend(f"{mode}: {error}" for error in errors)
+    if failures:
+        sys.exit("\n".join(failures))

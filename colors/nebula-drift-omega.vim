@@ -38,19 +38,19 @@ let s:dark = {
       \ 'bg5': ['#2c4c58'],
       \ 'fg0': ['#eedcb8'],
       \ 'fg1': ['#c8b898'],
-      \ 'fg2': ['#958875'],
+      \ 'fg2': ['#a49681'],
       \ 'fg3': ['#786f61'],
       \ 'gutter': ['#8d8271'],
       \ 'amber0': ['#d48820'],
       \ 'amber1': ['#e8a838'],
       \ 'jade0': ['#5aaa88'],
-      \ 'jade1': ['#48977d'],
-      \ 'teal0': ['#4898a8'],
+      \ 'jade1': ['#50a68a'],
+      \ 'teal0': ['#50a7b6'],
       \ 'teal1': ['#6ab8c8'],
-      \ 'sienna0': ['#ca7040'],
-      \ 'sienna1': ['#d07848'],
+      \ 'sienna0': ['#e58b59'],
+      \ 'sienna1': ['#ee9868'],
       \ 'var0': ['#a8c8e0'],
-      \ 'olive0': ['#82934b'],
+      \ 'olive0': ['#92a457'],
       \ 'olive1': ['#909858'],
       \ 'rose0': ['#d37161'],
       \ 'rose1': ['#e07868'],
@@ -95,7 +95,7 @@ let s:light = {
       \ 'bg5': ['#adc7c2'],
       \ 'fg0': ['#152b30'],
       \ 'fg1': ['#394b49'],
-      \ 'fg2': ['#6e6253'],
+      \ 'fg2': ['#65594b'],
       \ 'fg3': ['#887b68'],
       \ 'gutter': ['#7c705f'],
       \ 'amber0': ['#854510'],
@@ -193,9 +193,9 @@ let s:none = ['NONE', 'NONE']
 call s:paint('Normal', 'fg0', 'bg0')
 call s:paint('NormalFloat', 'fg0', 'bg2')
 call s:paint('NormalNC', 'fg1', 'bg0')
-call s:paint('CursorLine', '', 'bg1')
-call s:paint('CursorColumn', '', 'bg1')
-call s:paint('CursorLineNr', 'amber1', 'bg1', 'bold', 'bold')
+call s:paint('CursorLine', '', 'bg2')
+call s:paint('CursorColumn', '', 'bg2')
+call s:paint('CursorLineNr', 'amber1', 'bg2', 'bold', 'bold')
 call s:paint('LineNr', 'gutter', '')
 call s:paint('SignColumn', 'gutter', 'bg0')
 call s:paint('ColorColumn', '', 'bg2')
@@ -264,7 +264,7 @@ call s:paint('NebulaParameter', 'var0', '', 'italic', 'italic')
 call s:paint('Comment', 'fg2', '', 'italic', 'italic')
 highlight! link Constant NebulaConstant
 highlight! link String NebulaString
-highlight! link Character NebulaString
+call s:paint('Character', 'gold0', '')
 highlight! link Number NebulaConstant
 highlight! link Float NebulaConstant
 call s:paint('Boolean', 'olive1', '', 'bold', 'bold')
@@ -287,15 +287,35 @@ call s:paint('StorageClass', 'jade1', '', 'bold', 'bold')
 highlight! link Structure NebulaType
 call s:paint('Typedef', 'jade1', '', 'italic', 'italic')
 call s:paint('Special', 'sienna1', '')
-call s:paint('SpecialChar', 'sienna1', '')
+call s:paint('SpecialChar', 'gold0', '', 'bold', 'bold')
 call s:paint('Tag', 'amber0', '')
-call s:paint('Delimiter', 'sienna1', '')
+call s:paint('Delimiter', 'fg1', '')
 call s:paint('SpecialComment', 'fg2', '', 'bold,italic', 'bold,italic')
 call s:paint('Debug', 'rose0', '')
 call s:paint('Underlined', 'teal0', '', 'underline', 'underline')
 call s:paint('Ignore', 'gutter', '')
 call s:paint('Error', 'rose1', '', 'bold,underline', 'bold,underline')
 call s:paint('Todo', 'amber1', 'bg2', 'bold,italic', 'bold,italic')
+
+" Use the boundaries supplied by each syntax engine.
+highlight! link typescriptBinaryOp NebulaOperator
+highlight! link typescriptAssign NebulaOperator
+highlight! link typescriptDotNotation Delimiter
+highlight! link typescriptObjectColon Delimiter
+highlight! link typescriptEndColons Delimiter
+highlight! link typescriptParens Delimiter
+highlight! link typescriptBraces Delimiter
+highlight! link luaSpecial SpecialChar
+highlight! link jsonEscape SpecialChar
+highlight! link phpSpecialChar SpecialChar
+highlight! link typescriptSpecial SpecialChar
+highlight! link jsSpecial SpecialChar
+highlight! link javaScriptSpecialCharacter SpecialChar
+highlight! link javaScriptSpecial SpecialChar
+highlight! link goSpecialString SpecialChar
+highlight! link goEscapeC SpecialChar
+highlight! link cppSpecialCharacter SpecialChar
+highlight! link pythonEscape SpecialChar
 
 " ── SQL ────────────────────────────────────────────────────
 call s:paint('sqlKeyword', 'amber1', '', 'bold', 'bold')
@@ -340,8 +360,8 @@ call s:paint('javaScriptNull', 'olive1', '', 'bold', 'bold')
 highlight! link javaScriptNumber NebulaConstant
 call s:paint('javaScriptRegexpString', 'sienna1', '')
 call s:paint('javaScriptTemplateVar', 'sienna1', '')
-call s:paint('javaScriptBraces', 'sienna1', '')
-call s:paint('javaScriptParens', 'sienna1', '')
+highlight! link javaScriptBraces Delimiter
+highlight! link javaScriptParens Delimiter
 call s:paint('jsArrowFunction', 'sienna0', '', 'bold', 'bold')
 call s:paint('jsClassKeyword', 'amber1', '', 'bold', 'bold')
 call s:paint('jsExtendsKeyword', 'amber0', '', 'bold', 'bold')
@@ -363,8 +383,8 @@ highlight! link javascriptFunction NebulaFunction
 highlight! link javascriptIdentifier NebulaVariable
 highlight! link javascriptOperator NebulaOperator
 call s:paint('javascriptMember', 'teal1', '')
-call s:paint('javascriptBraces', 'sienna1', '')
-call s:paint('javascriptParens', 'sienna1', '')
+highlight! link javascriptBraces Delimiter
+highlight! link javascriptParens Delimiter
 
 " ── PHP ────────────────────────────────────────────────────
 call s:paint('phpKeyword', 'amber1', '', 'bold', 'bold')
@@ -430,7 +450,8 @@ highlight! link jsonString NebulaString
 highlight! link jsonNumber NebulaConstant
 call s:paint('jsonBoolean', 'olive1', '', 'bold', 'bold')
 call s:paint('jsonNull', 'olive1', '', 'bold', 'bold')
-call s:paint('jsonBraces', 'fg1', '')
+highlight! link jsonBraces Delimiter
+highlight! link jsonBrackets Delimiter
 call s:paint('jsonComment', 'fg2', '', 'italic', 'italic')
 
 " ── INI / Config ────────────────────────────────────────────
@@ -779,12 +800,12 @@ call s:paint('cLabel', 'amber0', '', 'bold', 'bold')
 call s:paint('cConditional', 'amber1', '', 'bold', 'bold')
 call s:paint('cRepeat', 'amber1', '', 'bold', 'bold')
 call s:paint('cTodo', 'amber1', 'bg2', 'bold,italic', 'bold,italic')
-call s:paint('cSpecial', 'sienna1', '')
+highlight! link cSpecial SpecialChar
 call s:paint('cFormat', 'sienna1', '')
 highlight! link cString NebulaString
 highlight! link cCppString NebulaString
-highlight! link cCharacter NebulaString
-call s:paint('cSpecialCharacter', 'sienna1', '')
+highlight! link cCharacter Character
+highlight! link cSpecialCharacter SpecialChar
 highlight! link cNumber NebulaConstant
 highlight! link cFloat NebulaConstant
 call s:paint('cOctal', 'olive0', '')
@@ -856,8 +877,8 @@ call s:paint('javaBoolean', 'olive1', '', 'bold', 'bold')
 highlight! link javaNumber NebulaConstant
 highlight! link javaFloat NebulaConstant
 highlight! link javaString NebulaString
-highlight! link javaCharacter NebulaString
-call s:paint('javaSpecialChar', 'sienna1', '')
+highlight! link javaCharacter Character
+highlight! link javaSpecialChar SpecialChar
 call s:paint('javaComment', 'fg2', '', 'italic', 'italic')
 call s:paint('javaDocComment', 'fg2', '', 'italic', 'italic')
 call s:paint('javaDocTags', 'amber0', '', 'bold,italic', 'bold,italic')
@@ -872,10 +893,10 @@ call s:paint('javaNull', 'olive1', '', 'bold', 'bold')
 call s:paint('javaAssert', 'rose0', '', 'bold', 'bold')
 call s:paint('javaLabel', 'amber0', '', 'bold', 'bold')
 call s:paint('javaTodo', 'amber1', 'bg2', 'bold,italic', 'bold,italic')
-call s:paint('javaBraces', 'fg1', '')
-call s:paint('javaParen', 'sienna1', '')
-call s:paint('javaParen1', 'sienna1', '')
-call s:paint('javaParen2', 'sienna1', '')
+highlight! link javaBraces Delimiter
+highlight! link javaParen Delimiter
+highlight! link javaParen1 Delimiter
+highlight! link javaParen2 Delimiter
 
 " ── Rust ────────────────────────────────────────────────────
 call s:paint('rustKeyword', 'amber1', '', 'bold', 'bold')
@@ -897,7 +918,7 @@ call s:paint('rustDeriveTrait', 'teal0', '', 'italic', 'italic')
 call s:paint('rustEnum', 'jade1', '', 'bold', 'bold')
 call s:paint('rustEnumVariant', 'jade0', '')
 highlight! link rustString NebulaString
-highlight! link rustCharacter NebulaString
+highlight! link rustCharacter Character
 highlight! link rustNumber NebulaConstant
 highlight! link rustFloat NebulaConstant
 call s:paint('rustBoolean', 'olive1', '', 'bold', 'bold')
@@ -914,7 +935,7 @@ call s:paint('rustDerive', 'sienna1', '', 'italic', 'italic')
 call s:paint('rustStorage', 'jade1', '', 'bold', 'bold')
 highlight! link rustType NebulaType
 call s:paint('rustSigil', 'sienna1', '', 'bold', 'bold')
-call s:paint('rustEscape', 'sienna1', '')
+highlight! link rustEscape SpecialChar
 call s:paint('rustTodo', 'amber1', 'bg2', 'bold,italic', 'bold,italic')
 highlight! link rustFuncName NebulaFunction
 highlight! link rustFuncCall NebulaFunction
@@ -947,7 +968,7 @@ highlight! link goMethodCall NebulaFunction
 call s:paint('goBuiltins', 'teal0', '')
 highlight! link goString NebulaString
 highlight! link goRawString NebulaString
-highlight! link goCharacter NebulaString
+highlight! link goCharacter Character
 highlight! link goNumber NebulaConstant
 highlight! link goFloat NebulaConstant
 call s:paint('goBoolean', 'olive1', '', 'bold', 'bold')
@@ -1028,7 +1049,7 @@ highlight! link schemeIdentifier NebulaVariable
 highlight! link schemeVariable NebulaVariable
 highlight! link schemeOperator NebulaOperator
 highlight! link schemeString NebulaString
-highlight! link schemeCharacter NebulaString
+highlight! link schemeCharacter Character
 highlight! link schemeNumber NebulaConstant
 highlight! link schemeFloat NebulaConstant
 call s:paint('schemeBoolean', 'olive1', '', 'bold', 'bold')
@@ -1166,7 +1187,7 @@ highlight! link typescriptIdentifier NebulaVariable
 highlight! link typescriptVariable NebulaVariable
 highlight! link typescriptVariableDeclaration NebulaVariable
 highlight! link typescriptType NebulaType
-highlight! link typescriptTypeBracket NebulaType
+highlight! link typescriptTypeBracket Delimiter
 highlight! link typescriptTypeAnnotation NebulaType
 highlight! link typescriptTypeReference NebulaType
 call s:paint('typescriptTypeCast', 'jade1', '', 'italic', 'italic')
@@ -1267,7 +1288,7 @@ call s:paint('ps1CommandName', 'teal0', '')
 highlight! link ps1Operator NebulaOperator
 call s:paint('ps1Comment', 'fg2', '', 'italic', 'italic')
 call s:paint('ps1CommentDoc', 'fg2', '', 'italic', 'italic')
-call s:paint('ps1Escape', 'sienna1', '')
+highlight! link ps1Escape SpecialChar
 call s:paint('ps1Parameter', 'sienna1', '', 'italic', 'italic')
 call s:paint('ps1Attribute', 'sienna1', '', 'italic', 'italic')
 call s:paint('ps1Exception', 'rose0', '', 'bold', 'bold')
@@ -1291,9 +1312,9 @@ highlight! link luaConstant NebulaConstant
 highlight! link luaNumber NebulaConstant
 highlight! link luaString NebulaString
 highlight! link luaStringLong NebulaString
-call s:paint('luaTable', 'var0', '')
-call s:paint('luaBraces', 'fg1', '')
-call s:paint('luaParen', 'fg1', '')
+highlight! link luaTable Delimiter
+highlight! link luaBraces Delimiter
+highlight! link luaParen Delimiter
 call s:paint('luaComment', 'fg2', '', 'italic', 'italic')
 call s:paint('luaCommentLong', 'fg2', '', 'italic', 'italic')
 call s:paint('luaCommentTodo', 'amber1', 'bg2', 'bold,italic', 'bold,italic')
@@ -1361,7 +1382,7 @@ call s:paint('racketLet', 'amber0', '', 'bold', 'bold')
 call s:paint('racketLambda', 'teal0', '', 'bold', 'bold')
 highlight! link racketIdentifier NebulaVariable
 highlight! link racketString NebulaString
-highlight! link racketCharacter NebulaString
+highlight! link racketCharacter Character
 highlight! link racketNumber NebulaConstant
 highlight! link racketFloat NebulaConstant
 call s:paint('racketBoolean', 'olive1', '', 'bold', 'bold')
@@ -1474,7 +1495,7 @@ call s:paint('luaDot', 'fg2', '')
 " Heuristic fallback groups for sparse legacy syntax engines.
 highlight! link NebulaHeuristicCall NebulaFunction
 highlight! link NebulaHeuristicVar NebulaVariable
-call s:paint('NebulaHeuristicSymbol', 'sienna1', '')
+highlight! link NebulaHeuristicSymbol Delimiter
 call s:paint('NebulaHeuristicKeywordGuard', 'amber1', '', 'bold', 'bold')
 
 " ── Tree-sitter captures (Neovim) ───────────────────────────
@@ -1507,15 +1528,23 @@ if has("nvim")
   highlight! link @function.method NebulaFunction
   highlight! link @function.method.call NebulaFunction
   highlight! link @operator NebulaOperator
+  highlight! link @lsp.type.punctuation Delimiter
+  highlight! link @lsp.type.delimiter Delimiter
+  highlight! link @lsp.type.escapeSequence SpecialChar
+  highlight! link @escape SpecialChar
+  highlight! link @string.escape SpecialChar
+  highlight! link @character.special SpecialChar
+  highlight! link @lsp.type.character Character
+  highlight! link @character Character
   call s:paint('@keyword', 'amber1', '', 'bold', 'bold')
   highlight! link @type NebulaType
   highlight! link @string NebulaString
   highlight! link @number NebulaConstant
   call s:paint('@boolean', 'olive1', '', 'bold', 'bold')
   highlight! link @type.builtin NebulaType
-  call s:paint('@punctuation.delimiter', 'sienna1', '')
-  call s:paint('@punctuation.bracket', 'fg1', '')
-  call s:paint('@punctuation.special', 'sienna1', '')
+  highlight! link @punctuation.delimiter Delimiter
+  highlight! link @punctuation.bracket Delimiter
+  highlight! link @punctuation.special Delimiter
 
   " JavaScript and TypeScript specific overrides
   highlight! link @variable.javascript NebulaVariable

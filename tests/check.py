@@ -22,7 +22,6 @@ def check_theme(theme, editors):
     if theme == "rosette":
         run(sys.executable, f"{folder}/terminals.py")
     else:
-        run(sys.executable, f"{folder}/contrast.py")
         run(sys.executable, f"{folder}/integration/terminals.py")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -33,9 +32,8 @@ def check_theme(theme, editors):
         for editor in editors:
             report = str(Path(tmp) / (editor[0] + ".json"))
             for test in ("smoke", "help"):
-                run(*editor, "-S", f"{folder}/{test}.vim", ROSETTE_REPORT=report)
-            if theme == "rosette":
-                run(sys.executable, f"{folder}/contrast.py", report)
+                run(*editor, "-S", f"{folder}/{test}.vim", **{f"{theme.upper()}_REPORT": report})
+            run(sys.executable, f"{folder}/contrast.py", report)
             run(*editor, "-c", "set runtimepath^=. termguicolors",
                 "-c", "colorscheme " + name,
                 "-c", f"if get(g:, 'colors_name', '') !=# '{name}' || !empty(v:errmsg) | cquit | endif",

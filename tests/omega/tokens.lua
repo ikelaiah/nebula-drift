@@ -43,6 +43,18 @@ for _, style in ipairs({'dark', 'light'}) do
   buffer('python', {'@dataclass', 'def star(name: str):'})
   token(1, 'dataclass', 'NebulaDecorator')
   token(2, 'star', 'NebulaFunction')
+  buffer('javascript', {[[const x = ["a\nb"];]]})
+  token(1, '[', 'Delimiter')
+  token(1, [[\n]], 'SpecialChar')
+  for _, group in ipairs({'@punctuation.bracket', '@punctuation.delimiter', '@punctuation.special',
+                          '@lsp.type.punctuation', '@lsp.type.delimiter'}) do
+    linked(group, 'Delimiter')
+  end
+  for _, group in ipairs({'@string.escape', '@escape', '@character.special', '@lsp.type.escapeSequence'}) do
+    linked(group, 'SpecialChar')
+  end
+  linked('@character', 'Character')
+  linked('@lsp.type.character', 'Character')
   buffer('rust', {"fn test<'a>(x: &'a str) { println!(\"{}\", x); }"})
   token(1, "'a", 'rustLifetime')
   token(1, 'println', 'rustMacro')
