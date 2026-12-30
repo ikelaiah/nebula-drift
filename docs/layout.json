@@ -5,7 +5,8 @@
   "navigation": [
     {"title": "Start here", "pages": [
       {"title": "Compare themes", "path": "index.md"},
-      {"title": "Install and verify", "path": "install.md"},
+      {"title": "Vim and Neovim", "path": "install.md"},
+      {"title": "VS Code and VSCodium", "path": "vscode.md"},
       {"title": "Upgrade from v1", "path": "upgrade.md"}
     ]},
     {"title": "Personalise your editor", "pages": [

@@ -38,12 +38,12 @@ class Release(unittest.TestCase):
     def test_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
             assets, installed = Path(tmp) / "assets", Path(tmp) / "installed"
-            label = "v2.0.0"
+            label = "preview"
             release.build(assets, label)
             release.verify(assets, label, installed)
             self.assertEqual({p.name for p in assets.iterdir()}, {
-                "nebula-drift-v2.0.0.zip", "nebula-drift-terminals-v2.0.0.zip",
-                "nebula-drift-omega.vim", "nebula-drift-rosette.vim", "SHA256SUMS"})
+                "nebula-drift-preview.zip", "nebula-drift-terminals-preview.zip",
+                "nebula-drift-preview.vsix", "nebula-drift-omega.vim", "nebula-drift-rosette.vim", "SHA256SUMS"})
             self.assertEqual(len(list((installed / "terminals").glob("*/*"))), 16)
             sums = assets / "SHA256SUMS"
             sums.write_bytes(sums.read_bytes().splitlines(keepends=True)[0])
@@ -56,10 +56,16 @@ class Release(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Standalone"):
                 release.verify(assets, label, installed)
             standalone.write_bytes(original)
-            with zipfile.ZipFile(assets / "nebula-drift-v2.0.0.zip", "a") as archive:
+            with zipfile.ZipFile(assets / "nebula-drift-preview.zip", "a") as archive:
                 archive.writestr("unexpected.vim", b"extra")
             sums.write_bytes(release.manifest(assets, label))
             with self.assertRaisesRegex(ValueError, "Unexpected"):
+                release.verify(assets, label, installed)
+            vsix = assets / "nebula-drift-preview.vsix"
+            with zipfile.ZipFile(vsix, "a") as archive:
+                archive.writestr("extension/main.js", b"unexpected")
+            sums.write_bytes(release.manifest(assets, label))
+            with self.assertRaisesRegex(ValueError, "Unexpected or missing VSIX"):
                 release.verify(assets, label, installed)
             standalone.unlink()
             with self.assertRaisesRegex(ValueError, "missing"):

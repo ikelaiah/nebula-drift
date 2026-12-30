@@ -1,6 +1,6 @@
 # Nebula Drift
 
-Switch between Omega and Rosette in Vim or Neovim. One plugin includes both colour schemes.
+Choose Omega or Rosette for [Vim and Neovim](install.md) or try the [VS Code and VSCodium preview](vscode.md). Both editions include eight variants.
 
 ## Dark backgrounds
 
@@ -14,7 +14,7 @@ Compare the same Python file in both themes. Select a screenshot to see the code
 - **Omega · light** [![Omega light with dark teal functions on cream](assets/omega/light/py.png)](assets/omega/light/py.png)
 - **Rosette · light** [![Rosette light with purple functions on soft white](assets/rosette/light/py.png)](assets/rosette/light/py.png)
 
-## Try both in one session
+## Try both in Vim or Neovim
 
 After [installing the full plugin](install.md), open a familiar file. In a true-colour editor, run these commands one at a time. Watch how comments, function names and the current line change.
 

@@ -1,6 +1,6 @@
 # Nebula Drift
 
-Two colour schemes for Vim and Neovim. Omega pairs amber and teal with
+Two colour schemes for Vim and Neovim, now in preview for VS Code and VSCodium. Omega pairs amber and teal with
 deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
 with plum or soft white backgrounds. Both include high-contrast variants.
 
@@ -17,7 +17,21 @@ or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 
 [Documentation](https://ikelaiah.github.io/nebula-drift/) · [Compare themes](docs/index.md) · [Install and verify](docs/install.md) · [Customise colours](docs/options.md) · [Troubleshooting](docs/troubleshooting.md)
 
+## VS Code and VSCodium preview
+
+The v2.2.0 preview includes all eight variants, workbench colours, TextMate
+and semantic highlighting, Git decorations and integrated terminal colours.
+[Install the VSIX and compare screenshots](docs/vscode.md). In the Command
+Palette, choose **Preferences: Color Theme** and search for **Nebula Drift**.
+The extension contains no executable code. The v2.1.0 downloads below predate it.
+
+| Omega in VS Code | Rosette in VS Code |
+| --- | --- |
+| ![Dark Omega in VS Code](assets/vscode/omega-dark.png) | ![Dark Rosette in VS Code](assets/vscode/rosette-dark.png) |
+
 ## Installation
+
+### Vim and Neovim
 
 Install `ikelaiah/nebula-drift` once with your plugin manager. Remove older
 copies of the individual plugins to avoid duplicate runtime files.

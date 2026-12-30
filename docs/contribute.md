@@ -1,6 +1,6 @@
 # Contribute
 
-Work from the repository root. The editor runtime is self-contained. For development, use Python 3.11 or newer, Vim 9.1 and Neovim 0.11.5.
+Work from the repository root. The editor runtime is self-contained. Before running release tests, use Node.js 24 and run `npm ci --prefix tools/vsce --ignore-scripts`. For development, use Python 3.11 or newer, Vim 9.1 and Neovim 0.11.5.
 
 ## Change a colour
 

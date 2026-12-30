@@ -72,6 +72,7 @@ def main():
     for theme in (args.theme,) if args.theme else THEMES:
         check_theme(theme, editors)
     if not args.theme:
+        run(sys.executable, "tests/vscode/themes.py")
         check_package(editors)
         run(sys.executable, "tests/generation.py")
         for editor in editors:

@@ -1,4 +1,6 @@
-# Install and verify
+# Install in Vim or Neovim
+
+Using VS Code or VSCodium? [Install the VSIX instead](vscode.md).
 
 Choose one method, then [save your choice](#save-your-choice) and [verify the installation](#verify-the-installation). You can use either theme without Python or Node.
 

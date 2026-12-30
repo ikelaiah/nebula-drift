@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": {
     "name": "Nebula Drift",
-    "description": "Choose, install and customise the Omega and Rosette colour schemes for Vim and Neovim.",
+    "description": "Choose, install and customise the Omega and Rosette colour schemes for Vim, Neovim, VS Code and VSCodium.",
     "repository_url": "https://github.com/ikelaiah/nebula-drift"
   },
   "theme": {"style": "classic", "style_picker": true, "custom_css": "docs/assets/guide.css", "accent": "#006477", "accent_secondary": "#694095"},

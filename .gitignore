@@ -30,3 +30,5 @@ desktop.ini
 /build/docs-site/
 /build/nebula-drift-docs.zip
 /build/nebula-drift-docs.zip.sha256
+/tools/vsce/node_modules/
+/build/*.vsix
