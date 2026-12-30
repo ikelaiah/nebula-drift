@@ -2,6 +2,8 @@
 
 Choose a colour scheme for Vim or Neovim. Compare the same Python code in both themes, then [install the plugin](install.md) to switch between them.
 
+To change the appearance of this guide, choose **Style** in the header. On narrow screens, open **Display** first. Use **Mode** to follow your system or choose light or dark. These controls affect the guide only.
+
 ## Dark backgrounds
 
 | Omega | Rosette |
