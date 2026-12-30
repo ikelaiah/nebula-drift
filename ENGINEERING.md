@@ -172,8 +172,8 @@ from HEAD, so commit intended runtime changes before rehearsing.
 npm ci --prefix tools/vsce --ignore-scripts
 python3 tests/release.py
 tmp=$(mktemp -d)
-python3 scripts/release.py build "$tmp/assets" --tag v2.2.0
-python3 scripts/release.py verify "$tmp/assets" --tag v2.2.0
+python3 scripts/release.py build "$tmp/assets" --tag v2.3.0
+python3 scripts/release.py verify "$tmp/assets" --tag v2.3.0
 ```
 
 These commands do not create a Git tag or contact GitHub. Omit both
@@ -192,8 +192,8 @@ including prereleases, fail validation. Tag deletions cannot publish.
    the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.
 2. When ready to publish, tag the reviewed commit and push only that tag.
-   For example, `git tag -a v2.2.0 <commit> -m "Nebula Drift v2.2.0"`
-   followed by `git push origin refs/tags/v2.2.0` triggers publication.
+   For example, `git tag -a v2.3.0 <commit> -m "Nebula Drift v2.3.0"`
+   followed by `git push origin refs/tags/v2.3.0` triggers publication.
 3. Follow the tag run through **verify**. Only **publish** gets write access.
    It checks the manifest digest from the build, the file checksums and
    the remote tag's commit, then creates a GitHub Release with generated
@@ -208,7 +208,7 @@ Inspect the failed step and retry that job for transient download failures.
 Do not move a published tag or replace its files. Use a new patch version
 for corrections. Re-running publication cannot overwrite an existing release.
 
-## Native editor previews
+## Native editor themes
 
 Edit the role mappings in `scripts/generators/native.py` and run
 `python3 scripts/generate.py`. The KDE files serve both Kate and KDevelop.

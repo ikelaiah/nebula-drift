@@ -1,8 +1,10 @@
 # Nebula Drift changelog
 
-## Unreleased
+## [v2.3.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.0) — 2026-12-30
 
-- Added eight native themes each for Zed, Helix and the shared Kate and KDevelop editor component. The editors ZIP includes installation steps and screenshots.
+- Added all eight Omega and Rosette variants to Zed, Helix, Kate and KDevelop. Each palette has dark, light and high-contrast options.
+- Bundled 24 native theme files in the [editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.0/nebula-drift-editors-v2.3.0.zip) with an [illustrated installation guide](docs/editors.md). Kate and KDevelop share one set of files.
+- Added checks for palette consistency, syntax contrast and rendered colours across the four editors. Generated files now keep consistent line endings on Windows.
 
 ## [v2.2.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.2.0) — 2026-12-30
 

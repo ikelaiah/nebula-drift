@@ -1,6 +1,6 @@
 # Nebula Drift
 
-Choose Omega or Rosette for [Vim and Neovim](install.md) or [VS Code and VSCodium](vscode.md). Try the preview for [Zed, Helix, Kate and KDevelop](editors.md). Each editor has eight variants.
+Choose Omega or Rosette for [Vim and Neovim](install.md), [VS Code and VSCodium](vscode.md) or [Zed, Helix, Kate and KDevelop](editors.md). Each editor has eight variants.
 
 ## Dark backgrounds
 
@@ -34,7 +34,7 @@ On an xterm-256 terminal, use Rosette with `:set notermguicolors`. To keep your 
 - [Match your terminal](terminals.md) if the shell and editor backgrounds clash.
 - [Upgrade from the individual plugins](upgrade.md) if you used either theme before v2.
 
-[Download Nebula Drift v2.2.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.2.0) for both themes, standalone Vim files, terminal presets and the VSIX.
+[Download Nebula Drift v2.3.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.0) for the Vim plugin, standalone Vim files, terminal presets, VSIX and editors ZIP. To verify a download, compare its SHA-256 hash with the matching entry in [SHA256SUMS](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.0/SHA256SUMS).
 
 ## Change the guide’s appearance
 

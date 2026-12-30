@@ -2,9 +2,9 @@
 
 Choose **Omega** for amber keywords and teal functions or **Rosette** for violet functions and gold strings. Each comes in dark and light, with a high-contrast option for both.
 
-## Get the preview
+## Download the themes
 
-These themes are separate from v2.2.0. Download the [open-editors branch ZIP](https://github.com/ikelaiah/nebula-drift/archive/refs/heads/open-editors.zip) and extract it. Open the folder that contains `editors/`. If you already have the editors preview ZIP, extract it instead.
+[Download the v2.3.0 editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.0/nebula-drift-editors-v2.3.0.zip). Extract it and open the folder containing `editors/`. The archive includes these instructions and screenshots in `docs/`.
 
 The examples use a Linux shell from that folder. Create the destination directory before copying. If you set `XDG_CONFIG_HOME` or `XDG_DATA_HOME`, use those locations in place of the defaults. Files ending in `-hc` provide higher contrast.
 
