@@ -79,7 +79,7 @@ python3 tests/visual.py captures
 ```
 
 The GUI tests require GVim, Xvfb, xauth, xdotool, ImageMagick, DejaVu Sans
-Mono and Pillow. Keep the two Omega reference grids and the 28 GVim
+Mono and Pillow. Keep the two Omega reference grids and the 36 GVim
 captures across both themes under review. Preserve per-theme sample paths and asset directories.
 
 ## Shared highlighting engine
@@ -98,11 +98,18 @@ fills the engine, plugins and links markers and appends the lifecycle code.
 Keep all three markers unique.
 Edit the source files and commit both generated outputs.
 
+The split-window captures use the shared Python and JavaScript samples. Keep
+the opening parenthesis on line 9 and its partner on line 11 in targets.js.
+Compare both panes and the divider when reviewing palette changes.
+The ANSI suite checks all 16 slots against the opaque canvas (4.5:1) and
+slot 0 against slots 7 and 15 (3:1), including high-contrast overrides.
+Use the [shell sample](docs/terminals.md#check-ansi-text) to inspect actual profiles.
+
 CI runs the pinned vimcolorschemes extractor against the plugin with no
 user overrides. To reproduce with the checkout specified in the workflow,
 run `nvim --headless -u NONE -i NONE -l tests/extractor.lua .deps/extractor`.
 The extractor must find exactly the two hyphenated Nebula Drift names and
-return the expected dark and light background colours for each. This check
+return the expected dark and light backgrounds with distinct text, strings, comments and keywords. This check
 runs locally and does not submit the repository to the website.
 
 ## Palette maintenance
@@ -191,8 +198,8 @@ from HEAD, so commit intended runtime changes before rehearsing.
 npm ci --prefix tools/vsce --ignore-scripts
 python3 tests/release.py
 tmp=$(mktemp -d)
-python3 scripts/release.py build "$tmp/assets" --tag v2.3.0
-python3 scripts/release.py verify "$tmp/assets" --tag v2.3.0
+python3 scripts/release.py build "$tmp/assets" --tag v2.3.1
+python3 scripts/release.py verify "$tmp/assets" --tag v2.3.1
 ```
 
 These commands do not create a Git tag or contact GitHub. Omit both
@@ -211,8 +218,8 @@ including prereleases, fail validation. Tag deletions cannot publish.
    the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.
 2. When ready to publish, tag the reviewed commit and push only that tag.
-   For example, `git tag -a v2.3.0 <commit> -m "Nebula Drift v2.3.0"`
-   followed by `git push origin refs/tags/v2.3.0` triggers publication.
+   For example, `git tag -a v2.3.1 <commit> -m "Nebula Drift v2.3.1"`
+   followed by `git push origin refs/tags/v2.3.1` triggers publication.
 3. Follow the tag run through **verify**. Only **publish** gets write access.
    It checks the manifest digest from the build, the file checksums and
    the remote tag's commit, then creates a GitHub Release with generated

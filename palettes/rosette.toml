@@ -33,7 +33,7 @@ removed = ["#2A0A0A", 52]
 diff = ["#3B5EA6", 25]
 
 [dark.ansi]
-normal = ['#20182F', 'red', '#80B879', 'gold', 'iris', 'violet', 'teal', 'text']
+normal = ['#857595', 'red', '#80B879', 'gold', 'iris', 'violet', 'teal', '#E6DAF6']
 bright = ['comment', '#FF8080', '#ADE49C', 'yellow', 'blue', '#D9A3F0', '#82D4CE', 'bright']
 
 [light]
@@ -69,8 +69,8 @@ removed = ["#FCE5E5", 224]
 diff = ["#C4DDF1", 153]
 
 [light.ansi]
-normal = ['text', 'red', '#336A36', 'gold', 'iris', 'violet', 'teal', 'panel']
-bright = ['comment', '#BE233C', '#397740', '#985800', 'blue', '#8A3397', '#007979', '#FFFFFF']
+normal = ['bright', 'red', '#336A36', 'gold', 'iris', 'violet', 'teal', '#72647E']
+bright = ['comment', '#BE233C', '#397740', '#985800', 'blue', '#8A3397', '#007979', '#786D82']
 
 # These roles replace the matching standard entries in high-contrast mode.
 [dark.high_contrast]

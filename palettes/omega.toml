@@ -32,8 +32,8 @@ selectionText = "#fff8eb"
 menuKind = "#76c2a0"
 
 [dark.ansi]
-normal = ['bg0', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', 'fg0']
-bright = ['fg3', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#4ec4a8', '#f2e8d0']
+normal = ['#76848a', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', '#f2e8d0']
+bright = ['gutter', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#4ec4a8', '#fff8e6']
 
 [dark.high_contrast]
 bg0 = "#050e11"
@@ -89,8 +89,8 @@ selectionText = "#fff8eb"
 menuKind = "#005241"
 
 [light.ansi]
-normal = ['bg0', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', 'fg0']
-bright = ['fg3', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#007364', '#0c1a1e']
+normal = ['#6a7475', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', 'fg0']
+bright = ['gutter', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#007364', '#0c1a1e']
 
 [light.high_contrast]
 bg0 = "#ffffff"

@@ -15,7 +15,7 @@ try
         let g:nebula_drift_omega_high_contrast = enhanced
         colorscheme nebula-drift-omega
         let groups = {}
-        for name in split('Normal CursorLine Visual VisualNOS Keyword Function Operator'
+        for name in split('Normal CursorLine Visual VisualNOS VertSplit MatchParen Keyword Function Operator'
               \ . ' Delimiter SpecialChar Character Type Number NebulaMember'
               \ . ' Identifier Comment String Boolean Special')
           let id = synIDtrans(hlID(name))
@@ -45,7 +45,7 @@ try
     call assert_equal('', synIDattr(hlID('DiagnosticUnderlineError'), 'fg#', 'gui'))
     call assert_match('guisp=\S\+', execute('highlight DiagnosticUnderlineError'))
     if has('nvim')
-      call assert_equal(bg, g:terminal_color_0)
+      call assert_notequal(bg, g:terminal_color_0)
     endif
     for file in glob('samples/omega/**/*', 0, 1)
       if filereadable(file)

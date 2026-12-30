@@ -13,14 +13,14 @@ text = "#F4F0E8"
 background = "#735491"
 
 [colors.normal]
-black = "#20182F"
+black = "#857595"
 red = "#F07380"
 green = "#80B879"
 yellow = "#D4A020"
 blue = "#6092D7"
 magenta = "#B88AE6"
 cyan = "#58A39E"
-white = "#D4C8E8"
+white = "#E6DAF6"
 
 [colors.bright]
 black = "#A18DBB"

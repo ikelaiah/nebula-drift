@@ -116,22 +116,22 @@
     "editorBracketHighlight.foreground4": "#c89840",
     "editorBracketHighlight.foreground5": "#a8c8e0",
     "editorBracketHighlight.foreground6": "#e58b59",
-    "terminal.ansiBlack": "#0c1a1e",
+    "terminal.ansiBlack": "#76848a",
     "terminal.ansiRed": "#d37161",
     "terminal.ansiGreen": "#5aaa88",
     "terminal.ansiYellow": "#d48820",
     "terminal.ansiBlue": "#50a7b6",
     "terminal.ansiMagenta": "#e58b59",
     "terminal.ansiCyan": "#6ab8c8",
-    "terminal.ansiWhite": "#eedcb8",
-    "terminal.ansiBrightBlack": "#786f61",
+    "terminal.ansiWhite": "#f2e8d0",
+    "terminal.ansiBrightBlack": "#8d8271",
     "terminal.ansiBrightRed": "#e07868",
     "terminal.ansiBrightGreen": "#50a68a",
     "terminal.ansiBrightYellow": "#e8a838",
     "terminal.ansiBrightBlue": "#a8c8e0",
     "terminal.ansiBrightMagenta": "#ee9868",
     "terminal.ansiBrightCyan": "#4ec4a8",
-    "terminal.ansiBrightWhite": "#f2e8d0"
+    "terminal.ansiBrightWhite": "#fff8e6"
   },
   "tokenColors": [
     {

@@ -116,14 +116,14 @@
     "editorBracketHighlight.foreground4": "#765011",
     "editorBracketHighlight.foreground5": "#285A91",
     "editorBracketHighlight.foreground6": "#963D12",
-    "terminal.ansiBlack": "#352C40",
+    "terminal.ansiBlack": "#271930",
     "terminal.ansiRed": "#A52535",
     "terminal.ansiGreen": "#336A36",
     "terminal.ansiYellow": "#805000",
     "terminal.ansiBlue": "#4356A0",
     "terminal.ansiMagenta": "#7742A0",
     "terminal.ansiCyan": "#236665",
-    "terminal.ansiWhite": "#EDE5F2",
+    "terminal.ansiWhite": "#72647E",
     "terminal.ansiBrightBlack": "#695775",
     "terminal.ansiBrightRed": "#BE233C",
     "terminal.ansiBrightGreen": "#397740",
@@ -131,7 +131,7 @@
     "terminal.ansiBrightBlue": "#285A91",
     "terminal.ansiBrightMagenta": "#8A3397",
     "terminal.ansiBrightCyan": "#007979",
-    "terminal.ansiBrightWhite": "#FFFFFF"
+    "terminal.ansiBrightWhite": "#786D82"
   },
   "tokenColors": [
     {

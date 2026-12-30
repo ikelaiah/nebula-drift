@@ -4,8 +4,9 @@ Two colour schemes for Vim, Neovim, VS Code, VSCodium, Zed, Helix, Kate and KDev
 deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
 with plum or soft white backgrounds. Both include high-contrast variants.
 
-**[Nebula Drift v2.3.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.0)**
-brings all eight variants to Zed, Helix, Kate and KDevelop. Explore the [guides](https://ikelaiah.github.io/nebula-drift/)
+**[Nebula Drift v2.3.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.1)**
+makes split windows easier to distinguish, improves matching brackets in
+Omega Light and restores visibility to terminal text that blended into the background. Explore the [guides](https://ikelaiah.github.io/nebula-drift/)
 or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 [migration guide](MIGRATION.md) before updating Rosette.
 
@@ -14,11 +15,13 @@ or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 | ![Omega dark](assets/omega/dark/py.png) | ![Rosette dark](assets/rosette/dark/py.png) |
 | ![Omega light](assets/omega/light/py.png) | ![Rosette light](assets/rosette/light/py.png) |
 
+[![vimcolorschemes previews](https://img.shields.io/badge/vimcolorschemes-4%20previews-416f80)](https://vimcolorschemes.com/r/ikelaiah/nebula-drift) · [Omega dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=dark) · [Omega light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=light) · [Rosette dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=dark) · [Rosette light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=light)
+
 [Documentation](https://ikelaiah.github.io/nebula-drift/) · [Compare themes](docs/index.md) · [Install and verify](docs/install.md) · [Customise colours](docs/options.md) · [Troubleshooting](docs/troubleshooting.md)
 
 ## Zed, Helix, Kate and KDevelop
 
-[Download the editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.0/nebula-drift-editors-v2.3.0.zip) and
+[Download the editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.1/nebula-drift-editors-v2.3.1.zip) and
 [follow the illustrated guide](docs/editors.md). Copy the JSON files for Zed,
 the TOML files for Helix or the shared KDE theme files for Kate and KDevelop.
 
@@ -28,7 +31,7 @@ the TOML files for Helix or the shared KDE theme files for Kate and KDevelop.
 
 ## VS Code and VSCodium
 
-The v2.3.0 extension includes all eight variants, workbench colours, TextMate
+The v2.3.1 extension includes all eight variants, workbench colours, TextMate
 and semantic highlighting, Git decorations and integrated terminal colours.
 [Install the VSIX and compare screenshots](docs/vscode.md). In the Command
 Palette, choose **Preferences: Color Theme** and search for **Nebula Drift**.
@@ -125,7 +128,9 @@ depend on the font.
 
 </details>
 
-Both themes support high contrast and transparency. To leave Neovim's
+Both themes support high contrast and transparency. For custom colours,
+Omega uses a `ColorScheme` hook and Rosette accepts RGB and xterm pairs.
+[Compare the configuration examples](docs/options.md). To leave Neovim's
 terminal colours alone, set `g:nebula_drift_omega_terminal` or
 `g:nebula_drift_rosette_terminal` to `0` before loading the corresponding theme. See
 [:help nebula-drift-omega](doc/nebula-drift-omega.txt) and
@@ -181,7 +186,19 @@ Both themes provide highlights for these optional integrations.
 Completion colours cover all 25 LSP item kinds in nvim-cmp and blink.cmp.
 See the theme help for fzf colour mappings and indent guide settings.
 
-### Plugin examples from v1
+### Split windows and matching brackets
+
+The cursor is on the opening parenthesis on line 9. Look for its partner on
+line 11 and the divider between the Python and JavaScript panes.
+[Compare all eight GVim screenshots](docs/contrast.md#split-windows).
+
+| Omega Light | Rosette Dark |
+|---|---|
+| ![Omega Light split windows](assets/omega/light/split.png) | ![Rosette Dark split windows](assets/rosette/dark/split.png) |
+
+<details>
+<summary>Historical plugin examples from v1</summary>
+
 
 | Omega | Rosette |
 |---|---|
@@ -192,11 +209,15 @@ The original [Omega gallery](https://github.com/ikelaiah/nebula-drift-omega/tree
 and [Rosette gallery](https://github.com/ikelaiah/nebula-drift-rosette/tree/v1.5.0)
 contain additional examples. Use the installation instructions above for the combined plugin.
 
+</details>
+
 ## Terminal presets
 
 Choose `omega` or `rosette` and `dark` or `light` under [terminals](terminals).
 The terminal ZIP contains the same 16 presets. Back up your settings before
-merging a profile.
+merging a profile. To pick up the v2.3.1 ANSI changes, reimport your
+preset and open a new terminal. The existing profile names are unchanged.
+[Check your terminal colours](docs/terminals.md#check-ansi-text).
 
 | Terminal | Apply the preset |
 |---|---|
@@ -207,16 +228,16 @@ merging a profile.
 
 ## Release downloads
 
-Choose the files you need from the [v2.3.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.0).
+Choose the files you need from the [v2.3.1 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.1).
 
 | File | Contents |
 |---|---|
-| `nebula-drift-v2.3.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
-| `nebula-drift-terminals-v2.3.0.zip` | All 16 terminal presets and licence |
+| `nebula-drift-v2.3.1.zip` | Both themes, Lualine, Vim help, licence and migration guide |
+| `nebula-drift-terminals-v2.3.1.zip` | All 16 terminal presets and licence |
 | `nebula-drift-omega.vim` | Standalone Omega colourscheme |
 | `nebula-drift-rosette.vim` | Standalone Rosette colourscheme |
-| `nebula-drift-v2.3.0.vsix` | Eight themes for VS Code and VSCodium |
-| `nebula-drift-editors-v2.3.0.zip` | Zed, Helix, Kate and KDevelop themes, illustrated guide and licence |
+| `nebula-drift-v2.3.1.vsix` | Eight themes for VS Code and VSCodium |
+| `nebula-drift-editors-v2.3.1.zip` | Zed, Helix, Kate and KDevelop themes, illustrated guide and licence |
 | `SHA256SUMS` | SHA-256 checksums for the six files above |
 
 To verify a complete download, place all seven files in one directory and

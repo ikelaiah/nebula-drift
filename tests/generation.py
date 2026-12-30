@@ -8,6 +8,8 @@ import tempfile
 import tomllib
 import unittest
 
+from accessibility import contrast
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -97,6 +99,15 @@ class Generation(unittest.TestCase):
                     active = roles | roles["high_contrast"] if enhanced else roles
                     expected = [active.get(slot, slot) for slot in slots]
                     expected = [v[0] if isinstance(v, list) else v for v in expected]
+                    # The same slot may be a foreground or part of a prompt.
+                    # Check the actual resolved colours, including HC overrides.
+                    canvas = active["bg0"] if theme == "omega" else active["void"][0]
+                    for i, color in enumerate(expected):
+                        with self.subTest(theme=theme, mode=mode, hc=enhanced, slot=i):
+                            self.assertGreaterEqual(contrast(color, canvas), 4.5)
+                    for white in (7, 15):
+                        with self.subTest(theme=theme, mode=mode, hc=enhanced, pair=(0, white)):
+                            self.assertGreaterEqual(contrast(expected[0], expected[white]), 3)
                     subprocess.run(["nvim", "--headless", "-u", "NONE", "-i", "NONE",
                                     "-l", ROOT / "tests/ansi.lua", theme, mode,
                                     str(enhanced), json.dumps(expected)], cwd=self.root, check=True)
@@ -104,7 +115,10 @@ class Generation(unittest.TestCase):
     def test_bad_input_does_not_write(self):
         for name, old, new, message in [
             ("omega", "bg0 = \"#", "bg0 = \"x", "RGB"),
-            ("omega", "'bg0', ", "", "eight"),
+            ("omega", "'rose0', ", "", "eight"),
+            ("omega", "'rose0'", "false", "ANSI slot"),
+            ("omega", 'fg0 = "#eedcb8"', 'fg0 = "#eedcb8ff"', "RGB"),
+            ("rosette", ", 232]", ", true]", "xterm"),
             ("rosette", "'red'", "'unknown'", "ANSI slot"),
             ("rosette", ", 232]", ", 256]", "xterm"),
             ("rosette", "[dark.high_contrast]", "[dark.high_contrast]\nextra = 1", "Unknown"),

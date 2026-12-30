@@ -33,6 +33,27 @@ Merge the colour entries from `mintty/omega-light.minttyrc` into `~/.minttyrc`. 
 
 Add the complete object from `windows-terminal/rosette-light.json` to the top-level `schemes` array in `settings.json`. In the profile you use, set `"colorScheme": "Rosette Light"`. When switching files, copy the exact `name` value from that file.
 
+## Check ANSI text
+
+Version 2.3.1 adjusts the neutral colours in all 16 profiles and in the
+Neovim, VS Code, VSCodium and Zed terminal palettes. Explicit black text in
+Omega previously used the canvas colour. Rosette's dark black and light
+white slots also blended into the background. Some prompts will look different.
+
+Reimport your preset and open a new shell. Run this sample in Bash or Git Bash.
+Check the four labels and both prompt combinations.
+
+```sh
+for slot in 30 37 90 97; do
+  printf '\033[%smANSI %s on default\033[0m\n' "$slot" "$slot"
+done
+printf '\033[37;40mwhite on black\033[0m  \033[30;47mblack on white\033[0m\n'
+```
+
+On the supplied opaque canvas, the 16 foreground slots each reach 4.5:1.
+Black against white or bright white reaches 3:1. Arbitrary colour pairs,
+bold-to-bright remapping, transparency and personal overrides can change the result.
+
 ## Keep Neovim terminal colours independent
 
 By default, each theme supplies 16 ANSI slots for new terminal buffers. To keep your own slots, set the switches before loading a scheme.

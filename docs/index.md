@@ -2,6 +2,12 @@
 
 Choose Omega or Rosette for [Vim and Neovim](install.md), [VS Code and VSCodium](vscode.md) or [Zed, Helix, Kate and KDevelop](editors.md). Each editor has eight variants.
 
+## Live previews
+
+Try the standard palettes on vimcolorschemes. High contrast is an editor option.
+
+[Omega dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=dark) · [Omega light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=light) · [Rosette dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=dark) · [Rosette light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=light)
+
 ## Dark backgrounds
 
 Compare the same Python file in both themes. Select a screenshot to see the code at full size.
@@ -34,7 +40,7 @@ On an xterm-256 terminal, use Rosette with `:set notermguicolors`. To keep your 
 - [Match your terminal](terminals.md) if the shell and editor backgrounds clash.
 - [Upgrade from the individual plugins](upgrade.md) if you used either theme before v2.
 
-[Download Nebula Drift v2.3.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.0) for the Vim plugin, standalone Vim files, terminal presets, VSIX and editors ZIP. To verify a download, compare its SHA-256 hash with the matching entry in [SHA256SUMS](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.0/SHA256SUMS).
+[Download Nebula Drift v2.3.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.1) for the Vim plugin, standalone Vim files, terminal presets, VSIX and editors ZIP. To verify a download, compare its SHA-256 hash with the matching entry in [SHA256SUMS](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.1/SHA256SUMS).
 
 ## Change the guide’s appearance
 

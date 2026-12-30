@@ -83,7 +83,7 @@ let s:dark_hc = {
       \ 'bright': ['#FFFFFF', 231],
       \ }
 
-let s:dark_ansi = ['#20182F', 'red', '#80B879', 'gold', 'iris', 'violet', 'teal', 'text', 'comment', '#FF8080', '#ADE49C', 'yellow', 'blue', '#D9A3F0', '#82D4CE', 'bright']
+let s:dark_ansi = ['#857595', 'red', '#80B879', 'gold', 'iris', 'violet', 'teal', '#E6DAF6', 'comment', '#FF8080', '#ADE49C', 'yellow', 'blue', '#D9A3F0', '#82D4CE', 'bright']
 
 let s:light = {
       \ 'void': ['#FAF7F5', 255],
@@ -138,7 +138,7 @@ let s:light_hc = {
       \ 'bright': ['#150C20', 233],
       \ }
 
-let s:light_ansi = ['text', 'red', '#336A36', 'gold', 'iris', 'violet', 'teal', 'panel', 'comment', '#BE233C', '#397740', '#985800', 'blue', '#8A3397', '#007979', '#FFFFFF']
+let s:light_ansi = ['bright', 'red', '#336A36', 'gold', 'iris', 'violet', 'teal', '#72647E', 'comment', '#BE233C', '#397740', '#985800', 'blue', '#8A3397', '#007979', '#786D82']
 
 " Explicit style settings take priority over the editor background.
 if index(['dark', 'light'], s:style) >= 0
@@ -217,7 +217,7 @@ call s:paint('CursorLine', '', 'line')
 call s:paint('CursorLineNr', 'violet', 'line')
 call s:paint('SignColumn', 'dust', 'void')
 call s:paint('ColorColumn', '', 'line')
-call s:paint('VertSplit', 'edge', 'void')
+call s:paint('VertSplit', 'dust', '')
 call s:paint('StatusLine', 'text', 'panel', 'bold', 'bold')
 call s:paint('StatusLineNC', 'dust', 'quiet')
 call s:paint('Pmenu', 'text', 'panel')

@@ -27,6 +27,10 @@ if len(sys.argv) > 1:
         errors = []
         audit_rgb(groups, errors, "NebulaMember")
         canvas = groups["Normal"][1]
+        if contrast(groups["VertSplit"][0], canvas) < 3:
+            errors.append("VertSplit below 3:1 on the canvas")
+        if contrast(*groups["MatchParen"]) < 4.5:
+            errors.append("MatchParen below 4.5:1 on its own background")
         marks = ("Operator", "Delimiter", "SpecialChar", "Function")
         if len({groups[name][0] for name in marks}) != len(marks):
             errors.append("Operators, delimiters, escapes and functions must be distinct")
@@ -37,7 +41,7 @@ if len(sys.argv) > 1:
             if contrast(canvas, bg) < 3 or contrast(fg, bg) < 4.5:
                 errors.append(f"{name} selection contrast too low")
         for name, (fg, _) in groups.items():
-            if name in ("CursorLine", "Visual", "VisualNOS"):
+            if name in ("CursorLine", "Visual", "VisualNOS", "VertSplit", "MatchParen"):
                 continue
             if contrast(fg, canvas) < (7 if mode.endswith("_hc") else 4.5):
                 errors.append(f"{name} below canvas target")

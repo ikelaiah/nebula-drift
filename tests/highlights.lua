@@ -38,7 +38,8 @@ local function audit(mode, enhanced)
   check([[Normal LineNr Comment Keyword Function Identifier Type String Operator Number Boolean
     Special Directory DiagnosticError DiagnosticWarn DiagnosticInfo DiagnosticHint]],
     nil, enhanced and 7 or 4.5)
-  check([[Pmenu PmenuSel Visual NormalFloat StatusLine StatusLineNC
+  check('WinSeparator NeoTreeWinSeparator NvimTreeWinSeparator', 'Normal', 3)
+  check([[MatchParen Pmenu PmenuSel Visual NormalFloat StatusLine StatusLineNC
     MiniStatuslineModeNormal MiniStatuslineModeInsert MiniStatuslineModeVisual
     MiniStatuslineModeReplace MiniStatuslineModeCommand MiniStatuslineDevinfo
     MiniStatuslineFileinfo NeoTreeRootFolder NeoTreeFileNameOpened NeoTreeGitStaged

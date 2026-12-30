@@ -26,7 +26,7 @@ def compare(reference, capture):
 
 if __name__ == "__main__":
     errors = []
-    for theme, extensions in (("omega", ("py", "js")), ("rosette", ("py", "sql", "lua", "ini", "js"))):
+    for theme, extensions in (("omega", ("py", "js", "split")), ("rosette", ("py", "sql", "lua", "ini", "js", "split"))):
         for mode, ext, suffix in product(("dark", "light"), extensions, ("", "-hc")):
             path = Path(theme) / mode / f"{ext}{suffix}.png"
             error = compare(Path("assets") / path, Path(sys.argv[1]) / path)

@@ -30,10 +30,25 @@ Look for the escaped newline inside `join("\n")`. Both themes use bold gold for 
 
 Vim syntax, Tree-sitter and language servers can divide the same line into different tokens. In Neovim, run `:Inspect` on the character to see which groups apply. If the character is part of a larger string token, an escape-specific colour may never appear.
 
+## Split windows
+
+Each capture shows the same Python and JavaScript files. Check the divider,
+then follow the opening parenthesis on line 9 to the closing one on line 11.
+Select any image to see it at full size.
+
+| Palette | Standard | High contrast |
+|---|---|---|
+| Omega Dark | [![Omega Dark standard split view](assets/omega/dark/split.png)](assets/omega/dark/split.png) | [![Omega Dark high contrast split view](assets/omega/dark/split-hc.png)](assets/omega/dark/split-hc.png) |
+| Omega Light | [![Omega Light standard split view](assets/omega/light/split.png)](assets/omega/light/split.png) | [![Omega Light high contrast split view](assets/omega/light/split-hc.png)](assets/omega/light/split-hc.png) |
+| Rosette Dark | [![Rosette Dark standard split view](assets/rosette/dark/split.png)](assets/rosette/dark/split.png) | [![Rosette Dark high contrast split view](assets/rosette/dark/split-hc.png)](assets/rosette/dark/split-hc.png) |
+| Rosette Light | [![Rosette Light standard split view](assets/rosette/light/split.png)](assets/rosette/light/split.png) | [![Rosette Light high contrast split view](assets/rosette/light/split-hc.png)](assets/rosette/light/split-hc.png) |
+
 ## What the tests measure
 
 | Test on the default opaque palettes | Target |
 | --- | --- |
+| Split separator against the canvas | At least 3:1 |
+| Matched brackets on their own background | At least 4.5:1 |
 | Tested text on its background | At least 4.5:1 |
 | Key true-colour syntax on the canvas | At least 6:1 |
 | High-contrast primary syntax, normal text, line numbers and diagnostics | At least 7:1 |

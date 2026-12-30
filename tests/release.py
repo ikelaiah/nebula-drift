@@ -1,5 +1,6 @@
 """Exercise release policy and reject incomplete or modified downloads."""
 from pathlib import Path
+import json
 import re
 import sys
 import tempfile
@@ -13,12 +14,30 @@ import release
 
 class Release(unittest.TestCase):
     def test_documentation(self):
-        for name in ("README.md", "CHANGELOG.md", "MIGRATION.md", "ENGINEERING.md"):
-            text = Path(name).read_text(encoding="utf-8")
+        pages = [Path(name) for name in ("README.md", "CHANGELOG.md", "MIGRATION.md", "ENGINEERING.md")]
+        for page in [*pages, *Path("docs").glob("*.md")]:
+            text = page.read_text(encoding="utf-8")
             for link in re.findall(r"\]\(([^)]+)\)", text):
                 path = link.split("#")[0]
                 if path and "://" not in path:
-                    self.assertTrue(Path(path).exists(), f"{name} links to missing {path}")
+                    self.assertTrue((page.parent / path).exists(), f"{page} links to missing {path}")
+
+    def test_current_downloads(self):
+        tag = "v" + json.loads(Path("editors/vscode/package.json").read_text())["version"]
+        assets = {*release.archives(tag), release.vsix_name(tag), "SHA256SUMS",
+                  *(name + ".vim" for name in release.THEMES)}
+        readme = Path("README.md").read_text(encoding="utf-8")
+        for name in assets:
+            self.assertIn(f"`{name}`", readme)
+        log = Path("CHANGELOG.md").read_text(encoding="utf-8")
+        self.assertEqual(re.search(r"^## \[(v[0-9.]+)\]", log, re.M)[1], tag)
+        version_ref = r"(?:nebula-drift(?:-editors|-terminals)?-|--tag |releases/(?:tag|download)/)(v[0-9]+\.[0-9]+\.[0-9]+)"
+        for page in [Path("README.md"), Path("ENGINEERING.md"), *Path("docs").glob("*.md")]:
+            text = page.read_text(encoding="utf-8")
+            for version in re.findall(version_ref, text):
+                self.assertEqual(version, tag, page)
+            for name in re.findall(r"releases/download/[^/]+/([^\s)]+)", text):
+                self.assertIn(name, assets, page)
 
     def test_documentation_screenshots(self):
         # DocSprout requires images inside docs/. Keep the visual references authoritative.

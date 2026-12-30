@@ -1,5 +1,12 @@
 # Nebula Drift changelog
 
+## [v2.3.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.1) — 2026-12-30
+
+- Improved split dividers in Omega and classic Vim Rosette. Omega Light uses a deeper amber for matching brackets.
+- Adjusted neutral ANSI slots for Neovim, VS Code, VSCodium, Zed and all 16 terminal presets. Reimport external presets to update existing profiles.
+- Added eight [split-window comparisons](docs/contrast.md#split-windows) and links to the four [live previews](https://vimcolorschemes.com/r/ikelaiah/nebula-drift).
+- Added checks for terminal and split contrast, malformed settings, preview syntax colours, documentation links and release filenames.
+
 ## [v2.3.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.0) — 2026-12-30
 
 - Added all eight Omega and Rosette variants to Zed, Helix, Kate and KDevelop. Each palette has dark, light and high-contrast options.

@@ -11,7 +11,7 @@ text = "#fff8eb"
 background = "#416f80"
 
 [colors.normal]
-black = "#fff8eb"
+black = "#6a7475"
 red = "#aa343a"
 green = "#216344"
 yellow = "#854510"
@@ -21,7 +21,7 @@ cyan = "#006477"
 white = "#152b30"
 
 [colors.bright]
-black = "#887b68"
+black = "#7c705f"
 red = "#a52632"
 green = "#006454"
 yellow = "#864d00"

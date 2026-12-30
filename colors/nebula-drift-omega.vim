@@ -82,7 +82,7 @@ let s:dark_hc = {
       \ 'gold0': ['#ffce6d'],
       \ }
 
-let s:dark_ansi = ['bg0', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', 'fg0', 'fg3', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#4ec4a8', '#f2e8d0']
+let s:dark_ansi = ['#76848a', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', '#f2e8d0', 'gutter', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#4ec4a8', '#fff8e6']
 
 let s:light = {
       \ 'selection': ['#416f80'],
@@ -139,7 +139,7 @@ let s:light_hc = {
       \ 'gold0': ['#683d00'],
       \ }
 
-let s:light_ansi = ['bg0', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', 'fg0', 'fg3', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#007364', '#0c1a1e']
+let s:light_ansi = ['#6a7475', 'rose0', 'jade0', 'amber0', 'teal0', 'sienna0', 'teal1', 'fg0', 'gutter', 'rose1', 'jade1', 'amber1', 'var0', 'sienna1', '#007364', '#0c1a1e']
 
 " Explicit style settings take priority over the editor background.
 if index(['dark', 'light'], s:style) >= 0
@@ -201,8 +201,8 @@ call s:paint('SignColumn', 'gutter', 'bg0')
 call s:paint('ColorColumn', '', 'bg2')
 call s:paint('FoldColumn', 'gutter', 'bg0')
 call s:paint('Folded', 'fg1', 'bg2', 'italic', 'italic')
-call s:paint('VertSplit', 'bg4', '')
-call s:paint('WinSeparator', 'bg4', '')
+call s:paint('VertSplit', 'gutter', '')
+call s:paint('WinSeparator', 'gutter', '')
 call s:paint('EndOfBuffer', 'bg3', '')
 call s:paint('Conceal', 'gutter', '')
 
@@ -213,7 +213,7 @@ call s:paint('Search', 'bg0', 'amber1', 'bold', 'bold')
 call s:paint('IncSearch', 'bg0', 'teal1', 'bold', 'bold')
 call s:paint('CurSearch', 'bg0', 'rose1', 'bold', 'bold')
 call s:paint('Substitute', 'bg0', 'rose0', 'bold', 'bold')
-call s:paint('MatchParen', 'amber1', 'bg4', 'bold', 'bold')
+call s:paint('MatchParen', s:light_mode ? 'amber0' : 'amber1', 'bg4', 'bold', 'bold')
 
 " ── Status Bar & UI ────────────────────────────────────────
 call s:paint('StatusLine', 'fg0', 'bg3')

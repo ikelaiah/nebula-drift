@@ -4,7 +4,7 @@ set -euo pipefail
 output=${1:-captures}
 export GDK_BACKEND=x11 GDK_SCALE=1 GDK_DPI_SCALE=1
 for theme in omega rosette; do
-  samples=(python.py symbols.js)
+  samples=(python.py symbols.js split)
   if [[ $theme == rosette ]]; then samples+=(sample.sql observatory.lua observatory.ini); fi
   for mode in dark light; do
     mkdir -p "$output/$theme/$mode"
@@ -12,9 +12,13 @@ for theme in omega rosette; do
       for contrast in 0 1; do
         suffix=''
         if (( contrast )); then suffix=-hc; fi
+        file="samples/$theme/$sample"
         focus='normal! 10G0'
         if [[ $sample == symbols.js ]]; then
           focus='set cursorline | normal! 9G0'
+        elif [[ $sample == split ]]; then
+          file=samples/shared/catalogue.py
+          focus='set columns=100 splitright | vsplit samples/shared/targets.js | runtime plugin/matchparen.vim | set cursorline | normal! 9G0f('
         fi
         gvim -f -Nu NONE -U NONE -i NONE -n --noplugin \
           -c 'set rtp^=. guioptions= guifont=DejaVu\ Sans\ Mono\ 13' \
@@ -22,7 +26,7 @@ for theme in omega rosette; do
           -c 'set guicursor=a:block-blinkon0' \
           -c 'syntax on' -c "set background=$mode" -c "let g:nebula_drift_${theme}_high_contrast=$contrast" -c "colorscheme nebula-drift-$theme" \
           -c 'set statusline=\ \ %t\ %=%{&filetype}\ \ ' -c "$focus" \
-          "samples/$theme/$sample" &
+          "$file" &
         pid=$!
         trap 'kill "$pid" 2>/dev/null || true' EXIT
         window=$(timeout 15 xdotool search --sync --onlyvisible --all --pid "$pid" --class 'Gvim')

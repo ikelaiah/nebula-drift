@@ -69,8 +69,8 @@
         "modified": "#c89840",
         "conflict": "#c89840",
         "version_control.modified": "#c89840",
-        "terminal.ansi.black": "#0c1a1e",
-        "terminal.ansi.bright_black": "#786f61",
+        "terminal.ansi.black": "#76848a",
+        "terminal.ansi.bright_black": "#8d8271",
         "terminal.ansi.red": "#d37161",
         "terminal.ansi.bright_red": "#e07868",
         "terminal.ansi.green": "#5aaa88",
@@ -83,8 +83,8 @@
         "terminal.ansi.bright_magenta": "#ee9868",
         "terminal.ansi.cyan": "#6ab8c8",
         "terminal.ansi.bright_cyan": "#4ec4a8",
-        "terminal.ansi.white": "#eedcb8",
-        "terminal.ansi.bright_white": "#f2e8d0",
+        "terminal.ansi.white": "#f2e8d0",
+        "terminal.ansi.bright_white": "#fff8e6",
         "search.match_background": "#c8984040",
         "players": [
           {

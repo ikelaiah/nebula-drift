@@ -37,6 +37,14 @@ unlet g:nebula_drift_rosette_colors
 colorscheme nebula-drift-rosette
 call assert_equal('#7742a0', tolower(synIDattr(hlID('Function'), 'fg#', 'gui')))
 
+for s:invalid in [0, [], {'light': 42}, {'light': {'violet': ['#123456']}},
+      \ {'light': {'violet': ['#123456', -1], 'unknown': ['#123456', 20]}}]
+  let g:nebula_drift_rosette_colors = s:invalid
+  colorscheme nebula-drift-rosette
+  call assert_equal('#7742a0', tolower(synIDattr(hlID('Function'), 'fg#', 'gui')))
+endfor
+unlet g:nebula_drift_rosette_colors
+
 if has('nvim')
   colorscheme default
   let g:terminal_color_1 = '#112233'

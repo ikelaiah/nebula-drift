@@ -34,6 +34,12 @@ class NativeThemes(unittest.TestCase):
         self.assertEqual(len(kde["text-styles"]), 31)
         self.assertEqual(len(kde["editor-colors"]), 28)
         style = zed["style"]
+        self.assertEqual(style["terminal.background"], reference["colors"]["terminal.background"])
+        for hue in "black red green yellow blue magenta cyan white".split():
+            for bright in (False, True):
+                terminal = "terminal.ansi." + ("bright_" if bright else "") + hue
+                vscode = "terminal.ansi" + ("Bright" if bright else "") + hue.title()
+                self.assertEqual(style[terminal], reference["colors"][vscode])
         palette = hx.pop("palette")
         for rule in hx.values():
             for field in ("fg", "bg"):

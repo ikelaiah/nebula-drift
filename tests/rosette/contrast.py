@@ -27,8 +27,12 @@ def audit(groups, enhanced, backend):
     ratios = []
     primary = []
     for group, (fg, bg) in groups.items():
-        if not fg or group == "VertSplit":
-            continue  # Background-only groups and decorative separators.
+        if group == "VertSplit":
+            if contrast(fg, bg or groups["Normal"][1]) < 3:
+                errors.append("VertSplit below 3:1 on the canvas")
+            continue
+        if not fg:
+            continue
         surfaces = {"default": bg or groups["Normal"][1]}
         if not bg and group.startswith(("Diagnostic", "Rosette", "Coc")):
             surfaces["popup"] = groups["Pmenu"][1]
