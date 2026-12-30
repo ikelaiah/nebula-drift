@@ -1,0 +1,25 @@
+/* Keep each caption with its screenshot when the comparison stacks. */
+.prose ul:has(> li > a > img) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.prose ul:has(> li > a > img) > li {
+  margin: 0;
+  max-width: none;
+}
+.prose li > a:has(> img) {
+  display: block;
+  margin-top: .5rem;
+  cursor: zoom-in;
+}
+.prose li > a > img {
+  display: block;
+  border: 1px solid var(--dk-border);
+  border-radius: var(--dk-radius);
+}
+.hero-figure .banner {
+  object-position: center 56%;
+}

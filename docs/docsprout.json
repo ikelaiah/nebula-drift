@@ -5,11 +5,16 @@
     "description": "Choose, install and customise the Omega and Rosette colour schemes for Vim and Neovim.",
     "repository_url": "https://github.com/ikelaiah/nebula-drift"
   },
-  "theme": {"style": "classic", "style_picker": true, "accent": "#006477", "accent_secondary": "#694095"},
+  "theme": {"style": "classic", "style_picker": true, "custom_css": "docs/assets/guide.css", "accent": "#006477", "accent_secondary": "#694095"},
+  "identity": {"logo": "docs/assets/orbit.svg"},
+  "banner": {
+    "path": "docs/assets/nebula-drift.webp",
+    "alt": "A gold spacecraft flies from a teal ringed planet towards a violet nebula."
+  },
   "homepage": {
     "capabilities": [
-      {"title": "Omega", "description": "Amber and teal on deep blue-green or warm cream. Choose a GUI or true-colour terminal."},
-      {"title": "Rosette", "description": "Violet and gold on plum or soft white. Works in true colour and xterm-256."}
+      {"title": "Omega", "description": "Amber and teal on deep blue-green or cream. Use a GUI or true-colour terminal."},
+      {"title": "Rosette", "description": "Violet and gold on plum or soft white. Supports true colour and xterm-256."}
     ],
     "sections": {"release_context": false}
   }

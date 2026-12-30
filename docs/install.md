@@ -1,6 +1,10 @@
 # Install and verify
 
-**Choose one installation method.** The full plugin includes both themes, editor help and Lualine themes. A standalone Vim file supplies one colour scheme. Neither requires Python, Node or a running service.
+Choose one method, then [save your choice](#save-your-choice) and [verify the installation](#verify-the-installation). You can use either theme without Python or Node.
+
+- **Already using vim-plug?** [Add one plugin entry](#use-vim-plug).
+- **Want both themes without a plugin manager?** [Install a native package](#install-a-native-package) for both themes, editor help and Lualine support.
+- **Only need one scheme?** [Copy a standalone file](#install-one-standalone-file).
 
 ## Use vim-plug
 
@@ -14,7 +18,7 @@ Save the file, restart the editor and run `:PlugInstall`. Restart again before a
 
 ## Install a native package
 
-Download the full plugin ZIP from [Nebula Drift releases](https://github.com/ikelaiah/nebula-drift/releases/latest). For v2.1.0 the file is `nebula-drift-v2.1.0.zip`. Extract the plugin into a single package directory.
+Download [the full v2.1.0 plugin ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.1.0/nebula-drift-v2.1.0.zip). Extract the plugin into a single package directory.
 
 | Editor | Default package directory on Linux and macOS |
 | --- | --- |
@@ -37,7 +41,7 @@ Restart, then run `:helptags /path/to/nebula-drift/doc` with your actual path. T
 
 ## Install one standalone file
 
-From the same release, copy `nebula-drift-omega.vim` or `nebula-drift-rosette.vim` into `~/.vim/colors/` for Vim or `~/.config/nvim/colors/` for Neovim on Linux and macOS. Create the directory if needed. For other locations, use a `colors/` directory under a user entry in `:set runtimepath?`.
+Download [Omega](https://github.com/ikelaiah/nebula-drift/releases/download/v2.1.0/nebula-drift-omega.vim) or [Rosette](https://github.com/ikelaiah/nebula-drift/releases/download/v2.1.0/nebula-drift-rosette.vim). Copy the file into `~/.vim/colors/` for Vim or `~/.config/nvim/colors/` for Neovim on Linux and macOS. Create the directory if needed. For other locations, use a `colors/` directory under a user entry in `:set runtimepath?`.
 
 ## Save your choice
 

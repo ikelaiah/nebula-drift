@@ -1,24 +1,22 @@
 # Nebula Drift
 
-Choose a colour scheme for Vim or Neovim. Compare the same Python code in both themes, then [install the plugin](install.md) to switch between them.
-
-To change the appearance of this guide, choose **Style** in the header. On narrow screens, open **Display** first. Use **Mode** to follow your system or choose light or dark. These controls affect the guide only.
+Switch between Omega and Rosette in Vim or Neovim. One plugin includes both colour schemes.
 
 ## Dark backgrounds
 
-| Omega | Rosette |
-| --- | --- |
-| ![Omega dark with amber keywords and teal functions](assets/omega/dark/py.png) | ![Rosette dark with violet functions on plum](assets/rosette/dark/py.png) |
+Compare the same Python file in both themes. Select a screenshot to see the code at full size.
+
+- **Omega · dark** [![Omega dark with amber keywords and teal functions](assets/omega/dark/py.png)](assets/omega/dark/py.png)
+- **Rosette · dark** [![Rosette dark with violet functions on plum](assets/rosette/dark/py.png)](assets/rosette/dark/py.png)
 
 ## Light backgrounds
 
-| Omega | Rosette |
-| --- | --- |
-| ![Omega light with dark teal functions on cream](assets/omega/light/py.png) | ![Rosette light with purple functions on soft white](assets/rosette/light/py.png) |
+- **Omega · light** [![Omega light with dark teal functions on cream](assets/omega/light/py.png)](assets/omega/light/py.png)
+- **Rosette · light** [![Rosette light with purple functions on soft white](assets/rosette/light/py.png)](assets/rosette/light/py.png)
 
 ## Try both in one session
 
-After installing the full plugin, open a familiar file. In a true-colour editor, run these commands one at a time. Watch how comments, function names and the current line change.
+After [installing the full plugin](install.md), open a familiar file. In a true-colour editor, run these commands one at a time. Watch how comments, function names and the current line change.
 
 ```vim
 :set termguicolors cursorline
@@ -37,3 +35,7 @@ On an xterm-256 terminal, use Rosette with `:set notermguicolors`. To keep your 
 - [Upgrade from the individual plugins](upgrade.md) if you used either theme before v2.
 
 [Download Nebula Drift v2.1.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.1.0) for both themes, standalone Vim files and terminal presets.
+
+## Change the guide’s appearance
+
+Use **Style** to change the layout and **Mode** to switch between light, dark and system colours. On small screens, open **Display** first. For the editor itself, see [Options and colours](options.md).

@@ -4,10 +4,10 @@ Open a file you edit often and run `:set cursorline`. Compare comments, operator
 
 ## High contrast
 
-| Omega | Rosette |
-| --- | --- |
-| ![Omega high contrast on a dark canvas](assets/omega/dark/py-hc.png) | ![Rosette high contrast on a dark canvas](assets/rosette/dark/py-hc.png) |
-| ![Omega high contrast on a light canvas](assets/omega/light/py-hc.png) | ![Rosette high contrast on a light canvas](assets/rosette/light/py-hc.png) |
+- **Omega · dark** [![Omega high contrast on a dark canvas](assets/omega/dark/py-hc.png)](assets/omega/dark/py-hc.png)
+- **Rosette · dark** [![Rosette high contrast on a dark canvas](assets/rosette/dark/py-hc.png)](assets/rosette/dark/py-hc.png)
+- **Omega · light** [![Omega high contrast on a light canvas](assets/omega/light/py-hc.png)](assets/omega/light/py-hc.png)
+- **Rosette · light** [![Rosette high contrast on a light canvas](assets/rosette/light/py-hc.png)](assets/rosette/light/py-hc.png)
 
 To try high contrast for both schemes, run the following in Vim or Neovim. Switch between them with `:colorscheme`.
 
@@ -23,10 +23,10 @@ Set the corresponding value to `0` and reload for standard contrast. [Compare th
 
 Look for the escaped newline inside `join("\n")`. Both themes use bold gold for recognised escapes. Omega pairs warm neutral punctuation with sienna operators. Rosette pairs lavender-grey punctuation with orange operators.
 
-| Omega | Rosette |
-| --- | --- |
-| ![Omega dark JavaScript with a highlighted filter expression](assets/omega/dark/js.png) | ![Rosette dark JavaScript with nested calls and escaped text](assets/rosette/dark/js.png) |
-| ![Omega light JavaScript with gold escapes](assets/omega/light/js.png) | ![Rosette light JavaScript with orange operators](assets/rosette/light/js.png) |
+- **Omega · dark** [![Omega dark JavaScript with a highlighted filter expression](assets/omega/dark/js.png)](assets/omega/dark/js.png)
+- **Rosette · dark** [![Rosette dark JavaScript with nested calls and escaped text](assets/rosette/dark/js.png)](assets/rosette/dark/js.png)
+- **Omega · light** [![Omega light JavaScript with gold escapes](assets/omega/light/js.png)](assets/omega/light/js.png)
+- **Rosette · light** [![Rosette light JavaScript with orange operators](assets/rosette/light/js.png)](assets/rosette/light/js.png)
 
 Vim syntax, Tree-sitter and language servers can divide the same line into different tokens. In Neovim, run `:Inspect` on the character to see which groups apply. If the character is part of a larger string token, an escape-specific colour may never appear.
 
