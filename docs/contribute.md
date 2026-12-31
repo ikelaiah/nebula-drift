@@ -1,5 +1,7 @@
 # Contribute
 
+For bug reports, accessibility feedback and editor requests, [choose an issue form](https://github.com/ikelaiah/nebula-drift/issues/new/choose). Read the [contribution guide](https://github.com/ikelaiah/nebula-drift/blob/main/CONTRIBUTING.md) before opening a pull request.
+
 Work from the repository root. The editor runtime is self-contained. Before running release tests, use Node.js 24 and run `npm ci --prefix tools/vsce --ignore-scripts`. For development, use Python 3.11 or newer, Vim 9.1 and Neovim 0.11.5.
 
 ## Change a colour
@@ -14,7 +16,7 @@ python3 scripts/generate.py --check
 python3 tests/check.py
 ```
 
-Review `git diff` for the standalone files and affected terminal profiles. Commit the sources and generated outputs together. Avoid hand-editing the generated files in `colors/`.
+Review `git diff` for the standalone files, native editor themes and affected terminal profiles. Commit the sources and generated outputs together. Avoid hand-editing the generated files in `colors/`.
 
 ## Check a change
 

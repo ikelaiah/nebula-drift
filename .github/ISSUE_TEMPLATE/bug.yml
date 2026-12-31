@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a problem installing or using an existing theme.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns, follow the [security policy](https://github.com/ikelaiah/nebula-drift/security/policy). Remove private paths and data from samples and screenshots."
+  - type: input
+    id: environment
+    attributes:
+      label: Editor, version and operating system
+      placeholder: Neovim 0.11.5 on Linux in Kitty
+    validations:
+      required: true
+  - type: input
+    id: installation
+    attributes:
+      label: Nebula Drift version, installation method and variant
+      placeholder: v2.4.0 via vim-plug, Omega Dark High Contrast
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: Include a minimal configuration, sample file and any relevant plugins.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include exact error messages if available.
+    validations:
+      required: true

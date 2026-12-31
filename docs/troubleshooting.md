@@ -38,4 +38,4 @@ In Neovim, use `:Inspect` to include Tree-sitter and semantic tokens. Try disabl
 
 ## Report a reproducible problem
 
-Include the editor version, terminal or GUI, scheme name, background, contrast setting, filetype and a short code sample. Mention whether you use Vim syntax, Tree-sitter or an LSP client. Remove private paths and project data before sharing screenshots in [the issue tracker](https://github.com/ikelaiah/nebula-drift/issues).
+Include the editor version, terminal or GUI, scheme name, background, contrast setting, filetype and a short code sample. Mention whether you use Vim syntax, Tree-sitter or an LSP client. Remove private paths and project data before sharing screenshots in [the issue forms](https://github.com/ikelaiah/nebula-drift/issues/new/choose).

@@ -1,0 +1,28 @@
+name: Editor request
+description: Propose support for another editor or text editing environment.
+title: "[Editor] "
+body:
+  - type: input
+    id: editor
+    attributes:
+      label: Editor name and project URL
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: How would you use Nebula Drift in this editor?
+      description: Mention your platform, editor version and any limitations of existing themes.
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: Theme format or documentation
+      description: Link to the editor’s theme specification or an example if available.
+  - type: checkboxes
+    id: testing
+    attributes:
+      label: Testing
+      options:
+        - label: I can try a preview and provide feedback.

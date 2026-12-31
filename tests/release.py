@@ -14,7 +14,8 @@ import release
 
 class Release(unittest.TestCase):
     def test_documentation(self):
-        pages = [Path(name) for name in ("README.md", "CHANGELOG.md", "MIGRATION.md", "ENGINEERING.md")]
+        pages = [Path(name) for name in ("README.md", "CHANGELOG.md", "MIGRATION.md",
+                                        "ENGINEERING.md", "CONTRIBUTING.md", "SECURITY.md")]
         for page in [*pages, *Path("docs").glob("*.md")]:
             text = page.read_text(encoding="utf-8")
             for link in re.findall(r"\]\(([^)]+)\)", text):
