@@ -52,6 +52,34 @@ local function audit(mode, enhanced)
     'WhichKeyNormal')
   check('TelescopeResultsComment TelescopeMatching TelescopePromptPrefix', 'TelescopeNormal')
   check('TelescopeMatching', 'TelescopeSelection')
+  check([[OilDir OilFile OilLink OilLinkTarget OilHidden OilOrphanLink OilOrphanLinkTarget
+    OilDirIcon]], 'CursorLine')
+  check('OilCreate OilCopy OilMove OilChange OilDelete')
+  check([[TroubleText TroubleFilename TroubleDirectory TroubleSource TroublePos TroubleCount
+    TroubleIndent TroubleCode TroubleDiagnosticsCode TroubleDiagnosticsItemSource
+    DiagnosticError DiagnosticWarn DiagnosticInfo DiagnosticHint]], 'TroubleNormal')
+  check('NoiceFormatKind NoiceFormatDate NoiceFormatEvent', 'NoiceSplit')
+  check('NoiceCmdlineIcon NoiceCmdlineIconSearch NoiceCmdlinePopupTitle', 'NoiceCmdlinePopup')
+  check('NoicePopupmenuMatch', 'NoicePopupmenuSelected')
+  check('MiniPickPrompt MiniPickMatchRanges MiniPickBorderText', 'MiniPickNormal')
+  check('MiniPickMatchRanges', 'MiniPickMatchCurrent')
+  check('SnacksPickerPrompt SnacksPickerTotals SnacksPickerTitle', 'SnacksPicker')
+  for _, surface in ipairs({'SnacksPicker', 'SnacksPickerListCursorLine'}) do
+    check([[SnacksPickerMatch SnacksPickerSelected SnacksPickerDirectory SnacksPickerDir
+      SnacksPickerLink SnacksPickerLinkBroken SnacksPickerTree SnacksPickerFile SnacksPickerPathHidden SnacksPickerPathIgnored]], surface)
+  end
+  for _, surface in ipairs({'MiniFilesNormal', 'MiniFilesCursorLine'}) do
+    check('MiniFilesFile MiniFilesDirectory', surface)
+  end
+  check('SnacksPickerBorder MiniPickBorder MiniFilesBorder NoiceCmdlinePopupBorder NoicePopupBorder',
+    'NormalFloat', 3)
+  for _, level in ipairs({'Error', 'Warn', 'Info', 'Debug', 'Trace'}) do
+    local surface = 'SnacksNotifier' .. level
+    check(surface)
+    for _, part in ipairs({'Title', 'Icon', 'Border', 'Footer'}) do
+      check('SnacksNotifier' .. part .. level, surface)
+    end
+  end
   for _, severity in ipairs({'Error', 'Warning', 'Info', 'Hint'}) do
     check('Coc' .. severity .. 'Float', 'CocFloating')
     check('Coc' .. severity .. 'VirtualText')

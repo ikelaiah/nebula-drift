@@ -4,9 +4,9 @@ Two colour schemes for Vim, Neovim, VS Code, VSCodium, Zed, Helix, Kate and KDev
 deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
 with plum or soft white backgrounds. Both include high-contrast variants.
 
-**[Nebula Drift v2.3.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.1)**
-makes split windows easier to distinguish, improves matching brackets in
-Omega Light and restores visibility to terminal text that blended into the background. Explore the [guides](https://ikelaiah.github.io/nebula-drift/)
+**[Nebula Drift v2.4.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.4.0)**
+adds Neovim highlights for Oil, Trouble, Snacks, Noice, mini.files and
+mini.pick. [Compare the plugin screenshots](docs/plugins.md#plugin-gallery)
 or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 [migration guide](MIGRATION.md) before updating Rosette.
 
@@ -21,7 +21,7 @@ or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 
 ## Zed, Helix, Kate and KDevelop
 
-[Download the editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.1/nebula-drift-editors-v2.3.1.zip) and
+[Download the editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.4.0/nebula-drift-editors-v2.4.0.zip) and
 [follow the illustrated guide](docs/editors.md). Copy the JSON files for Zed,
 the TOML files for Helix or the shared KDE theme files for Kate and KDevelop.
 
@@ -31,7 +31,7 @@ the TOML files for Helix or the shared KDE theme files for Kate and KDevelop.
 
 ## VS Code and VSCodium
 
-The v2.3.1 extension includes all eight variants, workbench colours, TextMate
+The v2.4.0 extension includes all eight variants, workbench colours, TextMate
 and semantic highlighting, Git decorations and integrated terminal colours.
 [Install the VSIX and compare screenshots](docs/vscode.md). In the Command
 Palette, choose **Preferences: Color Theme** and search for **Nebula Drift**.
@@ -178,10 +178,10 @@ control functions and operators.
 
 Both themes provide highlights for these optional integrations.
 
-- **Completion and diagnostics** – nvim-cmp, blink.cmp, coc.nvim and Neovim LSP.
-- **Files and navigation** – Telescope, fzf, which-key.nvim, Neo-tree, nvim-tree and NERDTree.
+- **Completion and diagnostics** – nvim-cmp, blink.cmp, coc.nvim, Trouble and Neovim LSP.
+- **Files and navigation** – Telescope, fzf, which-key.nvim, Neo-tree, nvim-tree, NERDTree, Oil, mini.files, mini.pick and the Snacks picker and explorer.
 - **Git** – Gitsigns, GitGutter, Signify, Fugitive and mini.diff.
-- **Editor UI** – Lualine, mini.statusline, vim-illuminate and vim-indent-guides.
+- **Editor UI** – Lualine, mini.statusline, vim-illuminate, vim-indent-guides, Noice and the Snacks notifier.
 
 Completion colours cover all 25 LSP item kinds in nvim-cmp and blink.cmp.
 See the theme help for fzf colour mappings and indent guide settings.
@@ -196,26 +196,23 @@ line 11 and the divider between the Python and JavaScript panes.
 |---|---|
 | ![Omega Light split windows](assets/omega/light/split.png) | ![Rosette Dark split windows](assets/rosette/dark/split.png) |
 
-<details>
-<summary>Historical plugin examples from v1</summary>
+### Neovim plugins
 
+Oil shows a broken link to `lost.csv` and a working link to `data/stars.csv`.
+Gitsigns marks the edit on line 6. Trouble lists three diagnostics with
+letter markers for severity.
 
-| Omega | Rosette |
+| Omega Dark | Rosette Light |
 |---|---|
-| ![Omega plugins in dark mode](assets/omega/plugins-dark.png) | ![Rosette Git changes in dark mode](assets/rosette/dark/git.png) |
-| ![Omega plugins in light mode](assets/omega/plugins-light.png) | ![Rosette Git changes in light mode](assets/rosette/light/git.png) |
+| ![Omega Dark with Oil and Trouble](assets/plugins/omega-dark-workbench.png) | ![Rosette Light with Oil and Trouble](assets/plugins/rosette-light-workbench.png) |
 
-The original [Omega gallery](https://github.com/ikelaiah/nebula-drift-omega/tree/v1.5.1)
-and [Rosette gallery](https://github.com/ikelaiah/nebula-drift-rosette/tree/v1.5.0)
-contain additional examples. Use the installation instructions above for the combined plugin.
-
-</details>
+[See all eight variants and compare pickers, notifications and command menus](docs/plugins.md#plugin-gallery).
 
 ## Terminal presets
 
 Choose `omega` or `rosette` and `dark` or `light` under [terminals](terminals).
 The terminal ZIP contains the same 16 presets. Back up your settings before
-merging a profile. To pick up the v2.3.1 ANSI changes, reimport your
+merging a profile. To pick up the updated ANSI colours, reimport your
 preset and open a new terminal. The existing profile names are unchanged.
 [Check your terminal colours](docs/terminals.md#check-ansi-text).
 
@@ -228,16 +225,16 @@ preset and open a new terminal. The existing profile names are unchanged.
 
 ## Release downloads
 
-Choose the files you need from the [v2.3.1 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.1).
+Choose the files you need from the [v2.4.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.4.0).
 
 | File | Contents |
 |---|---|
-| `nebula-drift-v2.3.1.zip` | Both themes, Lualine, Vim help, licence and migration guide |
-| `nebula-drift-terminals-v2.3.1.zip` | All 16 terminal presets and licence |
+| `nebula-drift-v2.4.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
+| `nebula-drift-terminals-v2.4.0.zip` | All 16 terminal presets and licence |
 | `nebula-drift-omega.vim` | Standalone Omega colourscheme |
 | `nebula-drift-rosette.vim` | Standalone Rosette colourscheme |
-| `nebula-drift-v2.3.1.vsix` | Eight themes for VS Code and VSCodium |
-| `nebula-drift-editors-v2.3.1.zip` | Zed, Helix, Kate and KDevelop themes, illustrated guide and licence |
+| `nebula-drift-v2.4.0.vsix` | Eight themes for VS Code and VSCodium |
+| `nebula-drift-editors-v2.4.0.zip` | Zed, Helix, Kate and KDevelop themes, illustrated guide and licence |
 | `SHA256SUMS` | SHA-256 checksums for the six files above |
 
 To verify a complete download, place all seven files in one directory and

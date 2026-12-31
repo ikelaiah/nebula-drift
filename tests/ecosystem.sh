@@ -17,3 +17,4 @@ for theme in omega rosette; do
   nvim --headless -u NONE -n -i NONE -l "tests/$theme/ecosystem.lua"
   nvim --headless -u NONE -n -i NONE -l tests/plugins.lua "$theme"
 done
+python3 tests/plugin_ui.py

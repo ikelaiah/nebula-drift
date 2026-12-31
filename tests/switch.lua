@@ -9,6 +9,7 @@ for group in pairs(vim.api.nvim_get_hl(0, {})) do
   for _, prefix in ipairs({
     'BlinkCmp', 'CmpItem', 'Coc', 'GitGutter', 'GitSigns', 'Illuminated', 'IndentGuides',
     'LspCxxHlSym', 'LspSemantic', 'MiniDiff', 'MiniStatusline', 'NERDTree', 'NeoTree',
+    'MiniFiles', 'MiniPick', 'Noice', 'Oil', 'SnacksPicker', 'SnacksNotifier', 'Trouble',
     'NvimTree', 'Signify', 'Telescope', 'WhichKey', 'fugitive', 'fzf', 'illuminated',
   }) do
     if vim.startswith(group, prefix) then

@@ -15,6 +15,11 @@ for _, plugin in ipairs({'fugitive', 'fzf', 'indent_guides', 'coc'}) do
   vim.cmd('runtime plugin/' .. plugin .. '.vim')
 end
 assert(vim.g.did_coc_loaded and vim.g.loaded_fugitive and vim.g.loaded_indent_guides)
+require('oil').setup({default_file_explorer=false})
+require('trouble').setup({})
+require('snacks').setup({picker={enabled=true}, notifier={enabled=true}})
+require('mini.files').setup({options={use_as_default_explorer=false}})
+require('mini.pick').setup()
 require('gitsigns').setup({auto_attach=false})
 require('mini.statusline').setup({use_icons=false})
 local diff = require('mini.diff')
@@ -29,6 +34,22 @@ for _, enhanced in ipairs({false, true}) do
     if omega then vim.g.nebula_drift_omega_style = style end
     vim.o.background = style
     vim.cmd.colorscheme(scheme)
+    local transparent = 'nebula_drift_' .. theme .. '_transparent'
+    for _, value in ipairs({true, false}) do
+      vim.g[transparent] = value
+      vim.cmd.colorscheme(scheme)
+      assert((hl('Normal').bg == nil) == value)
+      assert(hl('NormalFloat').bg and hl('PmenuSel').bg)
+      for group, target in pairs({
+        OilDir='Directory', OilOrphanLink='DiagnosticError', TroubleCode='Identifier',
+        TroubleNormal='NormalFloat', SnacksPickerListCursorLine='PmenuSel',
+        SnacksNotifierTitleWarn='DiagnosticWarn', MiniFilesCursorLine='PmenuSel',
+        MiniPickMatchRanges='TelescopeMatching', NoiceCmdlinePopup='NormalFloat',
+        NoicePopupmenuSelected='PmenuSel',
+      }) do
+        assert(hl(target).fg and vim.deep_equal(hl(group), hl(target)), group)
+      end
+    end
     assert(MiniStatusline.active():find('MiniStatuslineModeNormal'))
     assert(hl('MiniStatuslineModeNormal').bg == hl(omega and 'NebulaFunction' or 'Identifier').fg)
     for suffix, group in pairs({Add='GitSignsAdd', Change='GitSignsChange', Delete='GitSignsDelete'}) do

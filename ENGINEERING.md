@@ -82,6 +82,26 @@ The GUI tests require GVim, Xvfb, xauth, xdotool, ImageMagick, DejaVu Sans
 Mono and Pillow. Keep the two Omega reference grids and the 36 GVim
 captures across both themes under review. Preserve per-theme sample paths and asset directories.
 
+### Neovim plugin screens
+
+`tests/ecosystem.sh` runs ten layouts per variant with pinned plugins. Each
+run uses a temporary Git repository, a clean profile and a real Neovim grid.
+The tests check visible text, highlights applied by plugins and window
+mappings. The Noice command line uses the Linux `script` utility for a TTY.
+Run the tests from the repository root with an absolute `NEBULA_PLUGINS`
+path. For a single layout, use `python3 tests/plugin_ui.py --scene picker`.
+
+To reproduce the [gallery](docs/plugins.md#plugin-gallery), install Alacritty
+and ImageMagick and use a dedicated X11 display after fetching the plugins.
+
+```sh
+xvfb-run -a -s '-screen 0 1200x750x24' python3 tests/plugin_ui.py --capture captures/plugins
+```
+
+Inspect the screenshots before copying the selected files to both
+`assets/plugins/` and `docs/assets/plugins/`. Capture times and cursor
+positions can vary. CI checks the plugin windows independently of these PNGs.
+
 ## Shared highlighting engine
 
 Edit `src/common/engine.vim` for background selection, high contrast,
@@ -198,8 +218,8 @@ from HEAD, so commit intended runtime changes before rehearsing.
 npm ci --prefix tools/vsce --ignore-scripts
 python3 tests/release.py
 tmp=$(mktemp -d)
-python3 scripts/release.py build "$tmp/assets" --tag v2.3.1
-python3 scripts/release.py verify "$tmp/assets" --tag v2.3.1
+python3 scripts/release.py build "$tmp/assets" --tag v2.4.0
+python3 scripts/release.py verify "$tmp/assets" --tag v2.4.0
 ```
 
 These commands do not create a Git tag or contact GitHub. Omit both
@@ -218,8 +238,8 @@ including prereleases, fail validation. Tag deletions cannot publish.
    the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.
 2. When ready to publish, tag the reviewed commit and push only that tag.
-   For example, `git tag -a v2.3.1 <commit> -m "Nebula Drift v2.3.1"`
-   followed by `git push origin refs/tags/v2.3.1` triggers publication.
+   For example, `git tag -a v2.4.0 <commit> -m "Nebula Drift v2.4.0"`
+   followed by `git push origin refs/tags/v2.4.0` triggers publication.
 3. Follow the tag run through **verify**. Only **publish** gets write access.
    It checks the manifest digest from the build, the file checksums and
    the remote tag's commit, then creates a GitHub Release with generated

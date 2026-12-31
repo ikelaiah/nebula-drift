@@ -1,5 +1,11 @@
 # Nebula Drift changelog
 
+## [v2.4.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.4.0) — 2026-12-31
+
+- Added Neovim highlights for Oil, Trouble, Snacks, Noice, mini.files and mini.pick to both schemes. These plugins remain optional.
+- Replaced the historical README examples with a [plugin gallery](docs/plugins.md#plugin-gallery) comparing the same project in all eight variants.
+- Added tests for ten plugin layouts in every variant, including NERDTree, Telescope, Gitsigns and nvim-cmp. The contrast checks now cover file links, diagnostic details, selected rows and notifications.
+
 ## [v2.3.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.3.1) — 2026-12-31
 
 - Improved split dividers in Omega and classic Vim Rosette. Omega Light uses a deeper amber for matching brackets.

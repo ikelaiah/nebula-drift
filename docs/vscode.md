@@ -4,7 +4,7 @@ The Nebula Drift extension includes eight themes. Omega pairs amber with teal. R
 
 ## Install the VSIX
 
-Download the [v2.3.1 VSIX](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.1/nebula-drift-v2.3.1.vsix) or [build it locally](#build-it-locally).
+Download the [v2.4.0 VSIX](https://github.com/ikelaiah/nebula-drift/releases/download/v2.4.0/nebula-drift-v2.4.0.vsix) or [build it locally](#build-it-locally).
 
 1. Save the VSIX file without extracting it.
 2. Open the Command Palette with **Ctrl+Shift+P** or **Cmd+Shift+P**.
@@ -14,8 +14,8 @@ Download the [v2.3.1 VSIX](https://github.com/ikelaiah/nebula-drift/releases/dow
 Alternatively, install from a terminal. Use the command for your editor and substitute your VSIX path.
 
 ```sh
-code --install-extension nebula-drift-v2.3.1.vsix
-codium --install-extension nebula-drift-v2.3.1.vsix
+code --install-extension nebula-drift-v2.4.0.vsix
+codium --install-extension nebula-drift-v2.4.0.vsix
 ```
 
 ## Compare standard colours

@@ -59,6 +59,9 @@ Plugins                                                 *nebula-omega-plugins*
 Both themes highlight nvim-cmp, blink.cmp, Telescope, which-key, Neo-tree,
 nvim-tree, NERDTree, Gitsigns, GitGutter, Signify, mini.statusline,
 mini.diff, Fugitive, coc.nvim and vim-illuminate when installed.
+In Neovim both also cover oil.nvim, trouble.nvim, mini.files, mini.pick,
+the snacks.nvim picker, explorer and notifier, and the noice.nvim command
+line, completion menu and history. Enable the features in each plugin.
 Set g:indent_guides_auto_colors to 0 before
 loading vim-indent-guides to preserve the theme's guide colours.
 

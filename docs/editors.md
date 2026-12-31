@@ -4,7 +4,7 @@ Choose **Omega** for amber keywords and teal functions or **Rosette** for violet
 
 ## Download the themes
 
-[Download the v2.3.1 editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.3.1/nebula-drift-editors-v2.3.1.zip). Extract it and open the folder containing `editors/`. The archive includes these instructions and screenshots in `docs/`.
+[Download the v2.4.0 editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.4.0/nebula-drift-editors-v2.4.0.zip). Extract it and open the folder containing `editors/`. The archive includes these instructions and screenshots in `docs/`.
 
 The examples use a Linux shell from that folder. Create the destination directory before copying. If you set `XDG_CONFIG_HOME` or `XDG_DATA_HOME`, use those locations in place of the defaults. Files ending in `-hc` provide higher contrast.
 
