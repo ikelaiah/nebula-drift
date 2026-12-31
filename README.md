@@ -1,14 +1,31 @@
+![A gold spacecraft crosses from a teal ringed planet to a violet nebula](docs/assets/nebula-drift.webp)
+
 # Nebula Drift
 
-Two colour schemes for Vim, Neovim, VS Code, VSCodium, Zed, Helix, Kate and KDevelop. Omega pairs amber and teal with
-deep blue-green or warm cream backgrounds. Rosette pairs violet and gold
-with plum or soft white backgrounds. Both include high-contrast variants.
+[![Theme checks](https://github.com/ikelaiah/nebula-drift/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/ikelaiah/nebula-drift/actions/workflows/test.yml)
+[![Latest release](https://img.shields.io/github/v/release/ikelaiah/nebula-drift?color=416f80)](https://github.com/ikelaiah/nebula-drift/releases/latest)
+[![Documentation](https://img.shields.io/badge/docs-installation_guide-694095)](https://ikelaiah.github.io/nebula-drift/)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-006477)](LICENSE)
 
-**[Nebula Drift v2.4.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.4.0)**
-adds Neovim highlights for Oil, Trouble, Snacks, Noice, mini.files and
-mini.pick. [Compare the plugin screenshots](docs/plugins.md#plugin-gallery)
-or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
-[migration guide](MIGRATION.md) before updating Rosette.
+**Omega** pairs amber and teal with deep blue-green or warm cream.
+**Rosette** pairs violet and gold with plum or soft white.
+Both come in dark and light, each with a high-contrast option.
+
+[Compare the eight variants](docs/index.md) · [Customise colours](docs/options.md) · [Troubleshoot](docs/troubleshooting.md) · [Contribute](CONTRIBUTING.md) · [Report a security concern](SECURITY.md)
+
+## Choose your editor
+
+| Editor | Compatibility | Installation |
+|---|---|---|
+| Vim and Neovim | Tested with Vim 9.1 and Neovim 0.11.5. Omega needs true colour. Rosette also supports xterm-256. | [Plugin or standalone Vim file](docs/install.md) |
+| VS Code and VSCodium | VS Code API 1.85 or newer | [Install the VSIX](docs/vscode.md#install-the-vsix) |
+| Zed | Native JSON themes | [Copy the theme files](docs/editors.md#zed) |
+| Helix | TOML themes and a true-colour terminal | [Install and select a theme](docs/editors.md#helix) |
+| Kate and KDevelop | Shared KDE syntax highlighting themes | [Install once for both editors](docs/editors.md#kate-and-kdevelop) |
+
+[Match your terminal](docs/terminals.md) with presets for Alacritty, Kitty, Mintty and Windows Terminal.
+
+## Compare Omega and Rosette
 
 | Omega | Rosette |
 |---|---|
@@ -17,7 +34,11 @@ or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
 
 [![vimcolorschemes previews](https://img.shields.io/badge/vimcolorschemes-4%20previews-416f80)](https://vimcolorschemes.com/r/ikelaiah/nebula-drift) · [Omega dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=dark) · [Omega light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=light) · [Rosette dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=dark) · [Rosette light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=light)
 
-[Documentation](https://ikelaiah.github.io/nebula-drift/) · [Compare themes](docs/index.md) · [Install and verify](docs/install.md) · [Customise colours](docs/options.md) · [Troubleshooting](docs/troubleshooting.md)
+**[Nebula Drift v2.4.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.4.0)**
+adds Neovim highlights for Oil, Trouble, Snacks, Noice, mini.files and
+mini.pick. [Compare the plugin screenshots](docs/plugins.md#plugin-gallery)
+or read the [changelog](CHANGELOG.md). Upgrading from v1? Follow the
+[migration guide](MIGRATION.md) before updating Rosette.
 
 ## Zed, Helix, Kate and KDevelop
 

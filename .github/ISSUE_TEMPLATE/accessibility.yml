@@ -1,0 +1,38 @@
+name: Colour and accessibility
+description: Report low contrast, indistinguishable colours or hard-to-read text.
+title: "[Accessibility] "
+body:
+  - type: dropdown
+    id: scheme
+    attributes:
+      label: Colour scheme
+      options: [Omega, Rosette, Both]
+    validations:
+      required: true
+  - type: dropdown
+    id: variant
+    attributes:
+      label: Affected variants
+      multiple: true
+      options: [Dark, Light, Dark High Contrast, Light High Contrast]
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Editor, version and display settings
+      description: Include the Nebula Drift version, terminal or GUI and any colour overrides.
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What is difficult to read or distinguish?
+      description: Identify the text or control, its background and how to reproduce the problem. No medical information is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Optional example
+      description: A short sample, cropped screenshot, colour values or contrast measurement can help. Remove private data first.

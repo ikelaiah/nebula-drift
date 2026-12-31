@@ -1,5 +1,10 @@
 # Nebula Drift changelog
 
+## Unreleased
+
+- Added an editor compatibility table, installation links, contribution and security guides, and issue forms for bugs, accessibility and editor requests.
+- Added weekly dependency updates and automated checks for documentation links and heading anchors.
+
 ## [v2.4.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.4.0) — 2026-12-31
 
 - Added Neovim highlights for Oil, Trouble, Snacks, Noice, mini.files and mini.pick to both schemes. These plugins remain optional.
