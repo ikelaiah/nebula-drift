@@ -21,7 +21,8 @@ def compare(reference, capture):
     print(f"{capture}: {changed} pixels differ by more than 12 levels")
     if changed > 32:
         diff.save(capture.with_suffix(".diff.png"))
-        return f"{changed} changed pixels"
+        box = delta.point(lambda value: 255 if value > 12 else 0).getbbox()
+        return f"{changed} changed pixels in box {box}"
 
 
 if __name__ == "__main__":
@@ -31,6 +32,7 @@ if __name__ == "__main__":
             path = Path(theme) / mode / f"{ext}{suffix}.png"
             error = compare(Path("assets") / path, Path(sys.argv[1]) / path)
             if error:
+                print(f"::error file=assets/{path}::{path}: {error}", flush=True)
                 errors.append(f"{path}: {error}")
     if errors:
         sys.exit("\n".join(errors))

@@ -12,26 +12,31 @@ for theme in omega rosette; do
       for contrast in 0 1; do
         suffix=''
         if (( contrast )); then suffix=-hc; fi
+        columns=86
         file="samples/$theme/$sample"
         focus='normal! 10G0'
         if [[ $sample == symbols.js ]]; then
           focus='set cursorline | normal! 9G0'
         elif [[ $sample == split ]]; then
           file=samples/shared/catalogue.py
-          focus='set columns=100 splitright | vsplit samples/shared/targets.js | runtime plugin/matchparen.vim | set cursorline | normal! 9G0f('
+          columns=100
+          focus='set splitright | vsplit samples/shared/targets.js | runtime plugin/matchparen.vim | set cursorline | normal! 9G0f('
         fi
+        export NEBULA_CAPTURE_COLUMNS="$columns"
         gvim -f -Nu NONE -U NONE -i NONE -n --noplugin \
           -c 'set rtp^=. guioptions= guifont=DejaVu\ Sans\ Mono\ 13' \
-          -c 'set lines=25 columns=86 number laststatus=2 noruler noshowmode' \
+          -c "set lines=25 columns=$columns number laststatus=2 noruler noshowmode" \
           -c 'set guicursor=a:block-blinkon0' \
           -c 'syntax on' -c "set background=$mode" -c "let g:nebula_drift_${theme}_high_contrast=$contrast" -c "colorscheme nebula-drift-$theme" \
           -c 'set statusline=\ \ %t\ %=%{&filetype}\ \ ' -c "$focus" \
-          "$file" &
+          -S scripts/capture-ready.vim "$file" &
         pid=$!
         trap 'kill "$pid" 2>/dev/null || true' EXIT
-        window=$(timeout 15 xdotool search --sync --onlyvisible --all --pid "$pid" --class 'Gvim')
-        test -n "$window"
-        sleep 1
+        if ! window=$(timeout 15 xdotool search --sync --onlyvisible --all --pid "$pid" \
+            --name '^NebulaCaptureReady$'); then
+          echo "GVim layout did not settle for $theme/$mode/$sample$suffix" >&2
+          exit 1
+        fi
         import -window "${window%%$'\n'*}" -strip "$output/$theme/$mode/${sample##*.}$suffix.png"
         kill "$pid"
         wait "$pid" || true
