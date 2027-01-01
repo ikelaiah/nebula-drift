@@ -4,7 +4,7 @@ Match your shell to your editor. Each terminal has **eight presets** covering Om
 
 ## Choose an external profile
 
-Download the [v2.5.1 terminal ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.5.1/nebula-drift-terminals-v2.5.1.zip) or browse [the presets on GitHub](https://github.com/ikelaiah/nebula-drift/tree/main/terminals). If you already use a standard profile, its filename and colours are unchanged.
+Download the [v2.6.0 terminal ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.6.0/nebula-drift-terminals-v2.6.0.zip) or browse [the presets on GitHub](https://github.com/ikelaiah/nebula-drift/tree/main/terminals). If you already use a standard profile, its filename and colours are unchanged.
 
 | Palette | Dark | Light |
 |---|---|---|

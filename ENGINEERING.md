@@ -265,8 +265,8 @@ from HEAD, so commit intended runtime changes before rehearsing.
 npm ci --prefix tools/vsce --ignore-scripts
 python3 tests/release.py
 tmp=$(mktemp -d)
-python3 scripts/release.py build "$tmp/assets" --tag v2.5.1
-python3 scripts/release.py verify "$tmp/assets" --tag v2.5.1
+python3 scripts/release.py build "$tmp/assets" --tag v2.6.0
+python3 scripts/release.py verify "$tmp/assets" --tag v2.6.0
 ```
 
 These commands do not create a Git tag or contact GitHub. Omit both
@@ -285,8 +285,8 @@ including prereleases, fail validation. Tag deletions cannot publish.
    the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.
 2. When ready to publish, tag the reviewed commit and push only that tag.
-   For example, `git tag -a v2.5.1 <commit> -m "Nebula Drift v2.5.1"`
-   followed by `git push origin refs/tags/v2.5.1` triggers publication.
+   For example, `git tag -a v2.6.0 <commit> -m "Nebula Drift v2.6.0"`
+   followed by `git push origin refs/tags/v2.6.0` triggers publication.
 3. Follow the tag run through **verify**. Only **publish** gets write access.
    It checks the manifest digest from the build, the file checksums and
    the remote tag's commit, then creates a GitHub Release with generated
@@ -306,7 +306,16 @@ for corrections. Re-running publication cannot overwrite an existing release.
 Edit the role mappings in `scripts/generators/native.py` and run
 `python3 scripts/generate.py`. The KDE files serve both Kate and KDevelop.
 Run `python3 tests/native.py` for cross-editor agreement and contrast checks.
-The editors ZIP includes the installation guide, its screenshots and all 24 files.
+The editors ZIP includes the installation guide, its screenshots and all 48 files.
+
+For Emacs, Geany and Micro, open the same `samples/omega/python.py` with
+DejaVu Sans Mono at 13 pt, line numbers and a highlighted first line.
+Use a clean graphical Emacs session, a Geany profile without the sidebar
+or message pane, and Micro with true colour in Alacritty. Save each window
+under `assets/editors/<editor>/<stem>.png` using the Helix filename stem.
+Mirror the images under `docs/assets/editors/`. Run `python3 tests/native_visual.py`
+to check all 24 references and `emacs -Q --batch -l tests/emacs.el` to test
+loading and disabling every Emacs theme.
 
 For visual verification, use the [installation guide](docs/editors.md) in isolated
 profiles. Open `samples/omega/python.py` in each host at the top of the file with

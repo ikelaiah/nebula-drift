@@ -72,6 +72,9 @@ class Release(unittest.TestCase):
             self.assertEqual(len(list((installed / "terminals").glob("*/*"))), 64)
             self.assertTrue((installed / "docs/terminals.md").is_file())
             self.assertEqual(len(list((installed / "docs/assets/terminals").rglob("*.png"))), 64)
+            for app in ("emacs", "geany", "micro"):
+                self.assertEqual(len(list((installed / "editors" / app).iterdir())), 8)
+                self.assertEqual(len(list((installed / "docs/assets/editors" / app).glob("*.png"))), 8)
             sums = assets / "SHA256SUMS"
             sums.write_bytes(sums.read_bytes().splitlines(keepends=True)[0])
             with self.assertRaisesRegex(ValueError, "SHA256SUMS"):
