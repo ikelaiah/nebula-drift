@@ -82,6 +82,14 @@ The GUI tests require GVim, Xvfb, xauth, xdotool, ImageMagick, DejaVu Sans
 Mono and Pillow. Keep the two Omega reference grids and the 36 GVim
 captures across both themes under review. Preserve per-theme sample paths and asset directories.
 
+The capture script requests 86 columns for a single file and 100 for a
+split. After startup, `scripts/capture-ready.vim` waits for the expected
+geometry across a redraw. A split needs 49 columns on the left, one divider
+and 50 columns on the right. If the layout never settles, capture fails
+after 15 seconds. For a pixel mismatch, check the annotated filename and
+bounding box, then compare the capture and `.diff.png` in the
+`gvim-screenshots` artifact before changing any reference.
+
 ### Neovim plugin screens
 
 `tests/ecosystem.sh` runs ten layouts per variant with pinned plugins. Each
