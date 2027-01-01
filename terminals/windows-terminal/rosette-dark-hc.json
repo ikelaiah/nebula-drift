@@ -1,0 +1,23 @@
+{
+  "name": "Rosette Dark High Contrast",
+  "foreground": "#F4ECFF",
+  "background": "#080512",
+  "cursorColor": "#FFFFFF",
+  "selectionBackground": "#735491",
+  "black": "#857595",
+  "red": "#FF888B",
+  "green": "#80B879",
+  "yellow": "#F7C447",
+  "blue": "#90B5FF",
+  "magenta": "#D29AFF",
+  "cyan": "#70D5CC",
+  "white": "#E6DAF6",
+  "brightBlack": "#C2ADDA",
+  "brightRed": "#FF8080",
+  "brightGreen": "#ADE49C",
+  "brightYellow": "#FFE89C",
+  "brightBlue": "#AAD5FF",
+  "brightMagenta": "#D9A3F0",
+  "brightCyan": "#82D4CE",
+  "brightWhite": "#FFFFFF"
+}

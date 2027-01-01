@@ -4,7 +4,7 @@ import json
 import re
 import sys
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from textwrap import indent
 
@@ -73,9 +73,13 @@ def parse(theme, data):
     return result
 
 
-def terminals(theme, mode, palette):
+def terminals(theme, mode, palette, enhanced):
     """Retain each terminal's existing profile IDs, optional settings and ordering."""
     stem = f"{theme}-{mode}"
+    if enhanced:
+        stem += "-hc"
+        palette = replace(palette, roles=palette.roles | palette.high_contrast)
+    label = mode + (" high contrast" if enhanced else "")
     rgb = palette.rgb
     ansi = [rgb(v) if v in palette.roles else v for v in palette.slots]
     if theme == "omega":
@@ -95,8 +99,10 @@ def terminals(theme, mode, palette):
                          active_tab_foreground=text, inactive_tab_background=rgb("panel"),
                          inactive_tab_foreground=fg)
         windows = dict(name=f"Rosette {mode.title()}", foreground=fg, background=bg)
-        lines = [f"# Nebula Drift: Rosette {mode} — Alacritty 0.13+"]
+        lines = [f"# Nebula Drift: Rosette {label} — Alacritty 0.13+"]
 
+    if enhanced:
+        windows["name"] += " High Contrast"
     alacritty = {
         "primary": primary,
         "cursor": dict(text=bg, cursor=cursor),
@@ -112,7 +118,7 @@ def terminals(theme, mode, palette):
     yield f"alacritty/{stem}.toml", "\n".join(lines) + "\n"
 
     kitty = dict(primary, cursor=cursor, cursor_text_color=bg, **highlight)
-    lines = [f"# Nebula Drift: Rosette {mode} — kitty"] if theme == "rosette" else []
+    lines = [f"# Nebula Drift: Rosette {label} — kitty"] if theme == "rosette" else []
     lines.extend(f"{k} {v}" for k, v in kitty.items())
     lines.append("")
     lines.extend(f"color{i} {v}" for i, v in enumerate(ansi))
@@ -177,8 +183,8 @@ def generate(theme):
             yield ROOT / "editors/vscode" / name, content
             for name, content in native.render(theme, mode, palettes[mode], enhanced):
                 yield ROOT / "editors" / name, content
-        for name, content in terminals(theme, mode, palettes[mode]):
-            yield ROOT / "terminals" / name, content
+            for name, content in terminals(theme, mode, palettes[mode], enhanced):
+                yield ROOT / "terminals" / name, content
 
 
 def main():

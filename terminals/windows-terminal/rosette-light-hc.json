@@ -1,0 +1,23 @@
+{
+  "name": "Rosette Light High Contrast",
+  "foreground": "#21172C",
+  "background": "#FFFCFA",
+  "cursorColor": "#150C20",
+  "selectionBackground": "#9F83B7",
+  "black": "#150C20",
+  "red": "#89132C",
+  "green": "#336A36",
+  "yellow": "#6C3A00",
+  "blue": "#333E87",
+  "magenta": "#60217F",
+  "cyan": "#075250",
+  "white": "#72647E",
+  "brightBlack": "#594668",
+  "brightRed": "#BE233C",
+  "brightGreen": "#397740",
+  "brightYellow": "#985800",
+  "brightBlue": "#164476",
+  "brightMagenta": "#8A3397",
+  "brightCyan": "#007979",
+  "brightWhite": "#786D82"
+}
