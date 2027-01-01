@@ -71,7 +71,7 @@ class Release(unittest.TestCase):
                 "nebula-drift-preview.vsix", "nebula-drift-omega.vim", "nebula-drift-rosette.vim", "SHA256SUMS"})
             self.assertEqual(len(list((installed / "terminals").glob("*/*"))), 64)
             self.assertTrue((installed / "docs/terminals.md").is_file())
-            self.assertEqual(len(list((installed / "docs/assets/terminals").glob("*.png"))), 8)
+            self.assertEqual(len(list((installed / "docs/assets/terminals").rglob("*.png"))), 64)
             sums = assets / "SHA256SUMS"
             sums.write_bytes(sums.read_bytes().splitlines(keepends=True)[0])
             with self.assertRaisesRegex(ValueError, "SHA256SUMS"):

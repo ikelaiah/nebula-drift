@@ -2,7 +2,7 @@
 
 Choose Omega or Rosette for [Vim and Neovim](install.md), [VS Code and VSCodium](vscode.md) or [Zed, Helix, Kate and KDevelop](editors.md). Each editor has eight variants.
 
-[Compare all eight variants and inspect colour swatches](assets/compare.html). Switch the palette, background or contrast to see the editor and terminal together. Each swatch lists its role and hexadecimal value.
+[Compare all eight variants and inspect colour swatches](assets/compare.html). Select a terminal, palette, background and contrast to see the editor and terminal together. The [terminal gallery](terminals.md#terminal-gallery) also offers all 64 screenshots without JavaScript. Each swatch lists its role and hexadecimal value.
 
 ## Compatibility
 
@@ -52,7 +52,7 @@ On an xterm-256 terminal, use Rosette with `:set notermguicolors`. To keep your 
 - [Match your terminal](terminals.md) if the shell and editor backgrounds clash.
 - [Upgrade from the individual plugins](upgrade.md) if you used either theme before v2.
 
-[Download Nebula Drift v2.5.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.0) for the Vim plugin, standalone Vim files, terminal presets, VSIX and editors ZIP. To verify a download, compare its SHA-256 hash with the matching entry in [SHA256SUMS](https://github.com/ikelaiah/nebula-drift/releases/download/v2.5.0/SHA256SUMS).
+[Download Nebula Drift v2.5.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.1) for the Vim plugin, standalone Vim files, terminal presets, VSIX and editors ZIP. To verify a download, compare its SHA-256 hash with the matching entry in [SHA256SUMS](https://github.com/ikelaiah/nebula-drift/releases/download/v2.5.1/SHA256SUMS).
 
 ## Change the guide’s appearance
 

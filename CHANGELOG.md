@@ -1,5 +1,11 @@
 # Nebula Drift changelog
 
+## [v2.5.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.1) — 2027-01-01
+
+- Added 56 native screenshots to complete the [terminal gallery](docs/terminals.md#terminal-gallery). The terminal ZIP includes all 64 captures for offline viewing.
+- Added a terminal selector to the [interactive comparison](https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html). Compare the same Bash sample across eight terminals alongside GVim.
+- Added checks for missing or repeated screenshots, background colours and all 1,024 ANSI swatches. The themes and presets are unchanged.
+
 ## [v2.5.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.0) — 2027-01-01
 
 - Added Ghostty, WezTerm, foot and Rio profiles and high-contrast options for Alacritty, kitty, Mintty and Windows Terminal. The [terminal ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.5.0/nebula-drift-terminals-v2.5.0.zip) includes 64 profiles and an illustrated guide. Existing standard profiles are unchanged.
