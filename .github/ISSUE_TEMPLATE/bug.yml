@@ -16,7 +16,7 @@ body:
     id: installation
     attributes:
       label: Nebula Drift version, installation method and variant
-      placeholder: v2.4.0 via vim-plug, Omega Dark High Contrast
+      placeholder: v2.5.0 via vim-plug, Omega Dark High Contrast
     validations:
       required: true
   - type: textarea

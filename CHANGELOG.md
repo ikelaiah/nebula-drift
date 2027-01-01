@@ -1,6 +1,11 @@
 # Nebula Drift changelog
 
-## Unreleased
+## [v2.5.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.0) — 2027-01-01
+
+- Added Ghostty, WezTerm, foot and Rio profiles and high-contrast options for Alacritty, kitty, Mintty and Windows Terminal. The [terminal ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.5.0/nebula-drift-terminals-v2.5.0.zip) includes 64 profiles and an illustrated guide. Existing standard profiles are unchanged.
+- Added an [interactive comparison and colour reference](https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html) with GVim and Alacritty screenshots for all eight variants.
+- Added checks for terminal profile formats, ANSI order, cursor and selection contrast, and archive contents.
+- Fixed intermittent GVim screenshots taken during resize or repaint. The checks still reject visual differences at the original thresholds.
 
 - Added an editor compatibility table, installation links, contribution and security guides, and issue forms for bugs, accessibility and editor requests.
 - Added weekly dependency updates and automated checks for documentation links and heading anchors.
