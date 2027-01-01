@@ -1,0 +1,33 @@
+# Nebula Drift: Rosette dark high contrast — Alacritty 0.13+
+
+[colors.primary]
+background = "#080512"
+foreground = "#F4ECFF"
+
+[colors.cursor]
+text = "#080512"
+cursor = "#FFFFFF"
+
+[colors.selection]
+text = "#FFFFFF"
+background = "#735491"
+
+[colors.normal]
+black = "#857595"
+red = "#FF888B"
+green = "#80B879"
+yellow = "#F7C447"
+blue = "#90B5FF"
+magenta = "#D29AFF"
+cyan = "#70D5CC"
+white = "#E6DAF6"
+
+[colors.bright]
+black = "#C2ADDA"
+red = "#FF8080"
+green = "#ADE49C"
+yellow = "#FFE89C"
+blue = "#AAD5FF"
+magenta = "#D9A3F0"
+cyan = "#82D4CE"
+white = "#FFFFFF"

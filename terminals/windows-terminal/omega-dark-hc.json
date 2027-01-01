@@ -1,0 +1,23 @@
+{
+  "name": "Nebula Drift Omega Dark High Contrast",
+  "background": "#050e11",
+  "foreground": "#fff8e6",
+  "cursorColor": "#fff8e6",
+  "selectionBackground": "#416f80",
+  "black": "#76848a",
+  "red": "#ff9382",
+  "green": "#80d6a9",
+  "yellow": "#f3ab4c",
+  "blue": "#7fc2d2",
+  "magenta": "#f3966d",
+  "cyan": "#96dfef",
+  "white": "#f2e8d0",
+  "brightBlack": "#a79b88",
+  "brightRed": "#ffaa98",
+  "brightGreen": "#68c9ac",
+  "brightYellow": "#ffd06b",
+  "brightBlue": "#c5dffb",
+  "brightMagenta": "#f5a676",
+  "brightCyan": "#4ec4a8",
+  "brightWhite": "#fff8e6"
+}

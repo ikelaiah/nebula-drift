@@ -34,7 +34,7 @@ class Generation(unittest.TestCase):
         self.generate()
         expected = self.snapshot()
         profiles = [p for p in expected if p.parts[0] == "terminals"]
-        self.assertEqual(len(profiles), 16)
+        self.assertEqual(len(profiles), 32)
         for path in profiles:
             self.assertEqual(expected[path], (ROOT / path).read_bytes())
         self.generate("--check")
