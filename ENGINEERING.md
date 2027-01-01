@@ -179,6 +179,8 @@ Commit the TOML and regenerated files together. Review the diff
 for profile names, cursor and selection colours and ANSI slot order.
 The check command reports missing or stale outputs without rewriting them.
 Generation requires Python 3.11+ only during development.
+After changing colour roles or the comparison template, run `python3 scripts/compare.py`
+to refresh the interactive reference in `docs/assets/compare.html`.
 
 ## VS Code and VSCodium
 

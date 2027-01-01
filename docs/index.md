@@ -2,9 +2,21 @@
 
 Choose Omega or Rosette for [Vim and Neovim](install.md), [VS Code and VSCodium](vscode.md) or [Zed, Helix, Kate and KDevelop](editors.md). Each editor has eight variants.
 
+[Compare all eight variants and inspect colour swatches](assets/compare.html). Switch the palette, background or contrast to see the editor and terminal together. Each swatch lists its role and hexadecimal value.
+
+## Compatibility
+
+| Application | Variants | Installation |
+|---|---|---|
+| Vim and Neovim | All eight in true colour | [Plugin or standalone](install.md) |
+| VS Code and VSCodium | All eight | [VSIX](vscode.md) |
+| Zed, Helix, Kate and KDevelop | All eight | [Native themes](editors.md) |
+| Alacritty, foot, Ghostty and kitty | All eight | [Terminal profiles](terminals.md) |
+| Mintty, Rio, WezTerm and Windows Terminal | All eight | [Terminal profiles](terminals.md) |
+
 ## Live previews
 
-Try the standard palettes on vimcolorschemes. High contrast is an editor option.
+Try the standard palettes on vimcolorschemes. Use the comparison page above for high contrast.
 
 [Omega dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=dark) · [Omega light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=light) · [Rosette dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=dark) · [Rosette light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=light)
 

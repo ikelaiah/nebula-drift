@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare colours · Nebula Drift</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto; max-width:1320px; padding:clamp(16px,4vw,56px); color:#25213b; background:#f7f6fb; font:1rem/1.5 system-ui,sans-serif}
+a {color:inherit; text-underline-offset:.25em}
+h1 {font-size:clamp(2rem,4vw,3.4rem); line-height:1.1; letter-spacing:-.045em; margin:.55em 0 .3em}
+h2 {font-size:1.35rem; margin:0}
+p {margin:.4em 0 1.3em}
+form,main {display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+form {grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); margin:1.8rem 0}
+label {font-weight:600}
+select {display:block; width:100%; margin-top:.35rem; font:inherit; padding:.65rem; background:white; color:inherit; border:1px solid #86809d; border-radius:.55rem}
+article {min-width:0; padding:clamp(.8rem,2vw,1.5rem); border-radius:1rem; box-shadow:0 4px 20px #20173012; border:1px solid #89809855}
+img {display:block; width:100%; margin:1rem auto; border-radius:.3rem}
+dl {display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:.45rem 1.2rem; margin-bottom:0}
+dl div,dt {display:flex; align-items:center; gap:.6rem}
+dd {font: .93rem monospace; margin-left:auto}
+i {width:1rem; height:1rem; border-radius:50%; background:var(--ink); border:1px solid currentColor}
+:focus-visible {outline:3px solid currentColor; outline-offset:4px}
+@media(prefers-color-scheme:dark){body {color:#f2eefb;background:#191624} select{background:#272239}}
+</style>
+<a href="https://ikelaiah.github.io/nebula-drift/">← Nebula Drift guide</a>
+<h1>Compare colours</h1>
+<p>Choose a variant to see the same Python file in GVim and shell in Alacritty. Open a screenshot for a closer look.</p>
+<form>
+<label>Palette<select name="theme"><option value="both">Side by side</option><option value="omega">Omega</option><option value="rosette">Rosette</option></select></label>
+<label>Background<select name="mode"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+<label>Contrast<select name="contrast"><option value="">Standard</option><option value="-hc">High contrast</option></select></label>
+</form>
+<noscript>Enable JavaScript to switch palettes or use the static galleries in the guide.</noscript>
+<main aria-live="polite"></main>
+<template>
+  <article>
+    <h2></h2>
+    <a><img alt=""></a>
+    <a><img alt=""></a>
+    <h3>Colour reference</h3>
+    <dl></dl>
+  </article>
+</template>
+<script>
+const palettes = {
+  "omega-dark": {
+    "Canvas": "#0C1A1E",
+    "Panel": "#112228",
+    "Line": "#162C32",
+    "Border": "#244048",
+    "Text": "#EEDCB8",
+    "Muted": "#C8B898",
+    "Gutter": "#8D8271",
+    "Selection": "#416F80",
+    "Selected text": "#FFF8EB",
+    "Comment": "#A49681",
+    "Keyword": "#E8A838",
+    "Function": "#6AB8C8",
+    "Variable": "#A8C8E0",
+    "Member": "#50A7B6",
+    "Type": "#50A68A",
+    "String": "#5AAA88",
+    "Number": "#92A457",
+    "Boolean": "#909858",
+    "Operator": "#E58B59",
+    "Punctuation": "#C8B898",
+    "Escape": "#C89840",
+    "Error": "#E07868",
+    "Warning": "#C89840",
+    "Info": "#6AB8C8",
+    "Hint": "#5AAA88"
+  },
+  "omega-dark-hc": {
+    "Canvas": "#050E11",
+    "Panel": "#112228",
+    "Line": "#162C32",
+    "Border": "#244048",
+    "Text": "#FFF8E6",
+    "Muted": "#E5D4B3",
+    "Gutter": "#A79B88",
+    "Selection": "#416F80",
+    "Selected text": "#FFF8EB",
+    "Comment": "#B9AB94",
+    "Keyword": "#FFD06B",
+    "Function": "#96DFEF",
+    "Variable": "#C5DFFB",
+    "Member": "#7FC2D2",
+    "Type": "#68C9AC",
+    "String": "#80D6A9",
+    "Number": "#BBC972",
+    "Boolean": "#C6D685",
+    "Operator": "#F3966D",
+    "Punctuation": "#E5D4B3",
+    "Escape": "#FFCE6D",
+    "Error": "#FFAA98",
+    "Warning": "#FFCE6D",
+    "Info": "#96DFEF",
+    "Hint": "#80D6A9"
+  },
+  "omega-light": {
+    "Canvas": "#FFF8EB",
+    "Panel": "#F5EDDF",
+    "Line": "#EEE4D2",
+    "Border": "#C1D6D1",
+    "Text": "#152B30",
+    "Muted": "#394B49",
+    "Gutter": "#7C705F",
+    "Selection": "#416F80",
+    "Selected text": "#FFF8EB",
+    "Comment": "#65594B",
+    "Keyword": "#864D00",
+    "Function": "#006477",
+    "Variable": "#2E5078",
+    "Member": "#245E78",
+    "Type": "#006454",
+    "String": "#216344",
+    "Number": "#56631A",
+    "Boolean": "#596000",
+    "Operator": "#964224",
+    "Punctuation": "#394B49",
+    "Escape": "#865200",
+    "Error": "#A52632",
+    "Warning": "#865200",
+    "Info": "#006477",
+    "Hint": "#216344"
+  },
+  "omega-light-hc": {
+    "Canvas": "#FFFFFF",
+    "Panel": "#F5EDDF",
+    "Line": "#EEE4D2",
+    "Border": "#C1D6D1",
+    "Text": "#071B20",
+    "Muted": "#203637",
+    "Gutter": "#625745",
+    "Selection": "#416F80",
+    "Selected text": "#FFF8EB",
+    "Comment": "#524738",
+    "Keyword": "#693900",
+    "Function": "#004E5E",
+    "Variable": "#17395B",
+    "Member": "#134666",
+    "Type": "#004B40",
+    "String": "#154B33",
+    "Number": "#424B11",
+    "Boolean": "#464B00",
+    "Operator": "#792C14",
+    "Punctuation": "#203637",
+    "Escape": "#683D00",
+    "Error": "#831621",
+    "Warning": "#683D00",
+    "Info": "#004E5E",
+    "Hint": "#154B33"
+  },
+  "rosette-dark": {
+    "Canvas": "#0D0918",
+    "Panel": "#120922",
+    "Line": "#271A39",
+    "Border": "#2E2440",
+    "Text": "#D4C8E8",
+    "Muted": "#A090C0",
+    "Gutter": "#9582AB",
+    "Selection": "#735491",
+    "Selected text": "#F4F0E8",
+    "Comment": "#A18DBB",
+    "Keyword": "#F07380",
+    "Function": "#B88AE6",
+    "Variable": "#8AB4E8",
+    "Member": "#6092D7",
+    "Type": "#58A39E",
+    "String": "#E8D080",
+    "Number": "#D4A020",
+    "Boolean": "#B88AE6",
+    "Operator": "#E98545",
+    "Punctuation": "#BBA8D4",
+    "Escape": "#F4BC58",
+    "Error": "#F07380",
+    "Warning": "#E98545",
+    "Info": "#8AB4E8",
+    "Hint": "#58A39E"
+  },
+  "rosette-dark-hc": {
+    "Canvas": "#080512",
+    "Panel": "#120922",
+    "Line": "#271A39",
+    "Border": "#2E2440",
+    "Text": "#F4ECFF",
+    "Muted": "#AC9ACE",
+    "Gutter": "#B19ACD",
+    "Selection": "#735491",
+    "Selected text": "#FFFFFF",
+    "Comment": "#C2ADDA",
+    "Keyword": "#FF888B",
+    "Function": "#D29AFF",
+    "Variable": "#AAD5FF",
+    "Member": "#90B5FF",
+    "Type": "#70D5CC",
+    "String": "#FFE89C",
+    "Number": "#F7C447",
+    "Boolean": "#D29AFF",
+    "Operator": "#FF995A",
+    "Punctuation": "#E2D2FA",
+    "Escape": "#FFCF68",
+    "Error": "#FF888B",
+    "Warning": "#FF995A",
+    "Info": "#AAD5FF",
+    "Hint": "#70D5CC"
+  },
+  "rosette-light": {
+    "Canvas": "#FAF7F5",
+    "Panel": "#F4EFF4",
+    "Line": "#EAE0F0",
+    "Border": "#B3A5BC",
+    "Text": "#352C40",
+    "Muted": "#594965",
+    "Gutter": "#6D5E79",
+    "Selection": "#9F83B7",
+    "Selected text": "#271930",
+    "Comment": "#695775",
+    "Keyword": "#A52535",
+    "Function": "#7742A0",
+    "Variable": "#285A91",
+    "Member": "#4356A0",
+    "Type": "#236665",
+    "String": "#795900",
+    "Number": "#805000",
+    "Boolean": "#7742A0",
+    "Operator": "#963D12",
+    "Punctuation": "#584266",
+    "Escape": "#765011",
+    "Error": "#A52535",
+    "Warning": "#963D12",
+    "Info": "#285A91",
+    "Hint": "#236665"
+  },
+  "rosette-light-hc": {
+    "Canvas": "#FFFCFA",
+    "Panel": "#F4EFF4",
+    "Line": "#EAE0F0",
+    "Border": "#B3A5BC",
+    "Text": "#21172C",
+    "Muted": "#594965",
+    "Gutter": "#584766",
+    "Selection": "#9F83B7",
+    "Selected text": "#150C20",
+    "Comment": "#594668",
+    "Keyword": "#89132C",
+    "Function": "#60217F",
+    "Variable": "#164476",
+    "Member": "#333E87",
+    "Type": "#075250",
+    "String": "#5D4200",
+    "Number": "#6C3A00",
+    "Boolean": "#60217F",
+    "Operator": "#853000",
+    "Punctuation": "#47345C",
+    "Escape": "#603800",
+    "Error": "#89132C",
+    "Warning": "#853000",
+    "Info": "#164476",
+    "Hint": "#075250"
+  }
+}
+const form = document.querySelector('form')
+const main = document.querySelector('main')
+function render() {
+  const {theme, mode, contrast} = Object.fromEntries(new FormData(form))
+  main.replaceChildren()
+  for (const name of theme === 'both' ? ['omega', 'rosette'] : [theme]) {
+    const stem = name + '-' + mode + contrast
+    const colours = palettes[stem]
+    const panel = document.querySelector('template').content.firstElementChild.cloneNode(true)
+    panel.style.background = colours.Canvas
+    panel.style.color = colours.Text
+    const title = (name === 'omega' ? 'Omega' : 'Rosette') + ' · ' + mode + (contrast ? ' · high contrast' : '')
+    panel.querySelector('h2').textContent = title
+    const sources = [name + '/' + mode + '/py' + contrast + '.png', 'terminals/' + stem + '.png']
+    panel.querySelectorAll('img').forEach((image, i) => {
+      image.alt = title + (i ? ' in Alacritty' : ' in GVim')
+      image.parentElement.href = image.src = sources[i]
+    })
+    for (const [role, hex] of Object.entries(colours)) {
+      const row = document.createElement('div')
+      row.innerHTML = '<dt><i></i></dt><dd></dd>'
+      row.style.setProperty('--ink', hex)
+      row.querySelector('dt').append(role)
+      row.querySelector('dd').textContent = hex
+      panel.querySelector('dl').append(row)
+    }
+    main.append(panel)
+  }
+}
+form.addEventListener('change', render)
+render()
+</script>
+</html>
