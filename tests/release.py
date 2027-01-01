@@ -65,7 +65,7 @@ class Release(unittest.TestCase):
                 "nebula-drift-preview.zip", "nebula-drift-terminals-preview.zip",
                 "nebula-drift-editors-preview.zip",
                 "nebula-drift-preview.vsix", "nebula-drift-omega.vim", "nebula-drift-rosette.vim", "SHA256SUMS"})
-            self.assertEqual(len(list((installed / "terminals").glob("*/*"))), 32)
+            self.assertEqual(len(list((installed / "terminals").glob("*/*"))), 64)
             sums = assets / "SHA256SUMS"
             sums.write_bytes(sums.read_bytes().splitlines(keepends=True)[0])
             with self.assertRaisesRegex(ValueError, "SHA256SUMS"):

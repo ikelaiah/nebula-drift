@@ -34,7 +34,7 @@ class Generation(unittest.TestCase):
         self.generate()
         expected = self.snapshot()
         profiles = [p for p in expected if p.parts[0] == "terminals"]
-        self.assertEqual(len(profiles), 32)
+        self.assertEqual(len(profiles), 64)
         for path in profiles:
             self.assertEqual(expected[path], (ROOT / path).read_bytes())
         self.generate("--check")
@@ -82,7 +82,7 @@ class Generation(unittest.TestCase):
             self.assertEqual(before, self.snapshot())
             self.generate()
             changed = [path for path, data in self.snapshot().items() if before[path] != data]
-            self.assertEqual(len(changed), 9)
+            self.assertEqual(len(changed), 13)
             for editor, ext in (("zed", "json"), ("helix", "toml"), ("kde", "theme")):
                 self.assertIn(Path(f"editors/{editor}/nebula-drift-{name}-dark.{ext}"), changed)
             self.assertIn(Path(f"editors/vscode/themes/{name}-dark.json"), changed)

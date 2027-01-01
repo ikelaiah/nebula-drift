@@ -1,0 +1,13 @@
+[colors]
+foreground = "#D4C8E8"
+background = "#0D0918"
+cursor_bg = "#F4F0E8"
+cursor_fg = "#0D0918"
+cursor_border = "#F4F0E8"
+selection_fg = "#F4F0E8"
+selection_bg = "#735491"
+ansi = ["#857595", "#F07380", "#80B879", "#D4A020", "#6092D7", "#B88AE6", "#58A39E", "#E6DAF6"]
+brights = ["#A18DBB", "#FF8080", "#ADE49C", "#E8D080", "#8AB4E8", "#D9A3F0", "#82D4CE", "#F4F0E8"]
+
+[metadata]
+name = "rosette-dark"

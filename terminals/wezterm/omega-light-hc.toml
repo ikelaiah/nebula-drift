@@ -1,0 +1,13 @@
+[colors]
+foreground = "#071b20"
+background = "#ffffff"
+cursor_bg = "#071b20"
+cursor_fg = "#ffffff"
+cursor_border = "#071b20"
+selection_fg = "#fff8eb"
+selection_bg = "#416f80"
+ansi = ["#6a7475", "#871d28", "#154b33", "#6e3200", "#134666", "#792c14", "#004e5e", "#071b20"]
+brights = ["#625745", "#831621", "#004b40", "#693900", "#17395b", "#742707", "#007364", "#0c1a1e"]
+
+[metadata]
+name = "omega-light-hc"

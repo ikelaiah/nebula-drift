@@ -1,0 +1,13 @@
+[colors]
+foreground = "#152b30"
+background = "#fff8eb"
+cursor_bg = "#152b30"
+cursor_fg = "#fff8eb"
+cursor_border = "#152b30"
+selection_fg = "#fff8eb"
+selection_bg = "#416f80"
+ansi = ["#6a7475", "#aa343a", "#216344", "#854510", "#245e78", "#964224", "#006477", "#152b30"]
+brights = ["#7c705f", "#a52632", "#006454", "#864d00", "#2e5078", "#963a13", "#007364", "#0c1a1e"]
+
+[metadata]
+name = "omega-light"
