@@ -116,6 +116,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq vim-gtk3 xvfb xauth xdotool imagemagick fonts-dejavu-core python3-pil
+      - name: Test GVim frame stability and regression detection
+        run: /usr/bin/python3 tests/frame_stability.py
       - name: Compare 36 GVim captures across variants and contrast modes
         run: |
           xvfb-run -a bash scripts/screenshots.sh captures

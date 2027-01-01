@@ -25,8 +25,9 @@ function! s:layout(timer) abort
     return
   endif
   call timer_stop(a:timer)
+  " Publish the title without starting another full repaint.
   set title titlestring=NebulaCaptureReady
-  redraw!
+  redraw
 endfunction
 
 autocmd VimEnter * call timer_start(150, function('<SID>layout'), {'repeat': -1})
