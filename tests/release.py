@@ -10,9 +10,13 @@ import zipfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import release
+import compare
 
 
 class Release(unittest.TestCase):
+    def test_colour_reference(self):
+        self.assertEqual(Path("docs/assets/compare.html").read_text(encoding="utf-8"), compare.render())
+
     def test_documentation(self):
         pages = [Path(name) for name in ("README.md", "CHANGELOG.md", "MIGRATION.md",
                                         "ENGINEERING.md", "CONTRIBUTING.md", "SECURITY.md")]
@@ -67,6 +71,7 @@ class Release(unittest.TestCase):
                 "nebula-drift-preview.vsix", "nebula-drift-omega.vim", "nebula-drift-rosette.vim", "SHA256SUMS"})
             self.assertEqual(len(list((installed / "terminals").glob("*/*"))), 64)
             self.assertTrue((installed / "docs/terminals.md").is_file())
+            self.assertEqual(len(list((installed / "docs/assets/terminals").glob("*.png"))), 8)
             sums = assets / "SHA256SUMS"
             sums.write_bytes(sums.read_bytes().splitlines(keepends=True)[0])
             with self.assertRaisesRegex(ValueError, "SHA256SUMS"):

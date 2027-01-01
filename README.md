@@ -23,7 +23,7 @@ Both come in dark and light, each with a high-contrast option.
 | Helix | TOML themes and a true-colour terminal | [Install and select a theme](docs/editors.md#helix) |
 | Kate and KDevelop | Shared KDE syntax highlighting themes | [Install once for both editors](docs/editors.md#kate-and-kdevelop) |
 
-[Match your terminal](docs/terminals.md) with presets for Alacritty, Kitty, Mintty and Windows Terminal.
+[Match your terminal](docs/terminals.md) with [eight variants](#terminal-presets) for each of eight terminals.
 
 ## Compare Omega and Rosette
 
@@ -187,15 +187,7 @@ canvas and 3:1 between the selection and editor backgrounds. In Rosette, set
 these roles independently. Existing `violet` and `orange` overrides still
 control functions and operators.
 
-<details>
-<summary>Compare high-contrast variants</summary>
-
-| Omega | Rosette |
-|---|---|
-| ![Omega dark high contrast](assets/omega/dark/py-hc.png) | ![Rosette dark high contrast](assets/rosette/dark/py-hc.png) |
-| ![Omega light high contrast](assets/omega/light/py-hc.png) | ![Rosette light high contrast](assets/rosette/light/py-hc.png) |
-
-</details>
+[Compare standard and high-contrast themes and inspect colour codes](https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html).
 
 Both themes provide highlights for these optional integrations.
 
@@ -231,18 +223,21 @@ letter markers for severity.
 
 ## Terminal presets
 
-Choose `omega` or `rosette` and `dark` or `light` under [terminals](terminals).
-The terminal ZIP contains the same 16 presets. Back up your settings before
-merging a profile. To pick up the updated ANSI colours, reimport your
-preset and open a new terminal. The existing profile names are unchanged.
-[Check your terminal colours](docs/terminals.md#check-ansi-text).
+[Compare the terminal screenshots](docs/terminals.md#terminal-gallery) or
+[open the installation guide](docs/terminals.md). Each terminal has Omega and
+Rosette in dark and light, with standard and high contrast. Add `-hc` before
+the extension for high contrast, for example `omega-dark-hc.toml`.
 
-| Terminal | Apply the preset |
-|---|---|
-| [Alacritty](terminals/alacritty) | Add the TOML file to `general.import` in your Alacritty config. |
-| [kitty](terminals/kitty) | Add `include /path/to/omega-dark.conf` to `kitty.conf`, using your chosen file. |
-| [Mintty / Git Bash](terminals/mintty) | Merge the colour entries into `~/.minttyrc` and restart Mintty. |
-| [Windows Terminal](terminals/windows-terminal) | Add the JSON object to `schemes`, then set your profile's `colorScheme` to its `name`. |
+| Terminal | Preset | Where to use it |
+|---|---|---|
+| [Alacritty](terminals/alacritty) | TOML | Import in `alacritty.toml` |
+| [foot](terminals/foot) | INI | Include in `foot.ini` |
+| [Ghostty](terminals/ghostty) | No extension | Copy to `themes/` and set `theme` |
+| [kitty](terminals/kitty) | CONF | Include in `kitty.conf` |
+| [Mintty and Git Bash](terminals/mintty) | MINTTYRC | Merge colour entries into `~/.minttyrc` |
+| [Rio](terminals/rio) | TOML | Copy to `themes/` and set `theme` |
+| [WezTerm](terminals/wezterm) | TOML | Copy to `colors/` and set `color_scheme` |
+| [Windows Terminal](terminals/windows-terminal) | JSON | Add to `schemes` and set `colorScheme` |
 
 ## Release downloads
 

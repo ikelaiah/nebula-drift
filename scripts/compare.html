@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare colours · Nebula Drift</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto; max-width:1320px; padding:clamp(16px,4vw,56px); color:#25213b; background:#f7f6fb; font:1rem/1.5 system-ui,sans-serif}
+a {color:inherit; text-underline-offset:.25em}
+h1 {font-size:clamp(2rem,4vw,3.4rem); line-height:1.1; letter-spacing:-.045em; margin:.55em 0 .3em}
+h2 {font-size:1.35rem; margin:0}
+p {margin:.4em 0 1.3em}
+form,main {display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+form {grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); margin:1.8rem 0}
+label {font-weight:600}
+select {display:block; width:100%; margin-top:.35rem; font:inherit; padding:.65rem; background:white; color:inherit; border:1px solid #86809d; border-radius:.55rem}
+article {min-width:0; padding:clamp(.8rem,2vw,1.5rem); border-radius:1rem; box-shadow:0 4px 20px #20173012; border:1px solid #89809855}
+img {display:block; width:100%; margin:1rem auto; border-radius:.3rem}
+dl {display:grid; grid-template-columns:repeat(auto-fit,minmax(12rem,1fr)); gap:.45rem 1.2rem; margin-bottom:0}
+dl div,dt {display:flex; align-items:center; gap:.6rem}
+dd {font: .93rem monospace; margin-left:auto}
+i {width:1rem; height:1rem; border-radius:50%; background:var(--ink); border:1px solid currentColor}
+:focus-visible {outline:3px solid currentColor; outline-offset:4px}
+@media(prefers-color-scheme:dark){body {color:#f2eefb;background:#191624} select{background:#272239}}
+</style>
+<a href="https://ikelaiah.github.io/nebula-drift/">← Nebula Drift guide</a>
+<h1>Compare colours</h1>
+<p>Choose a variant to see the same Python file in GVim and shell in Alacritty. Open a screenshot for a closer look.</p>
+<form>
+<label>Palette<select name="theme"><option value="both">Side by side</option><option value="omega">Omega</option><option value="rosette">Rosette</option></select></label>
+<label>Background<select name="mode"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+<label>Contrast<select name="contrast"><option value="">Standard</option><option value="-hc">High contrast</option></select></label>
+</form>
+<noscript>Enable JavaScript to switch palettes or use the static galleries in the guide.</noscript>
+<main aria-live="polite"></main>
+<template>
+  <article>
+    <h2></h2>
+    <a><img alt=""></a>
+    <a><img alt=""></a>
+    <h3>Colour reference</h3>
+    <dl></dl>
+  </article>
+</template>
+<script>
+const palettes = PALETTES
+const form = document.querySelector('form')
+const main = document.querySelector('main')
+function render() {
+  const {theme, mode, contrast} = Object.fromEntries(new FormData(form))
+  main.replaceChildren()
+  for (const name of theme === 'both' ? ['omega', 'rosette'] : [theme]) {
+    const stem = name + '-' + mode + contrast
+    const colours = palettes[stem]
+    const panel = document.querySelector('template').content.firstElementChild.cloneNode(true)
+    panel.style.background = colours.Canvas
+    panel.style.color = colours.Text
+    const title = (name === 'omega' ? 'Omega' : 'Rosette') + ' · ' + mode + (contrast ? ' · high contrast' : '')
+    panel.querySelector('h2').textContent = title
+    const sources = [name + '/' + mode + '/py' + contrast + '.png', 'terminals/' + stem + '.png']
+    panel.querySelectorAll('img').forEach((image, i) => {
+      image.alt = title + (i ? ' in Alacritty' : ' in GVim')
+      image.parentElement.href = image.src = sources[i]
+    })
+    for (const [role, hex] of Object.entries(colours)) {
+      const row = document.createElement('div')
+      row.innerHTML = '<dt><i></i></dt><dd></dd>'
+      row.style.setProperty('--ink', hex)
+      row.querySelector('dt').append(role)
+      row.querySelector('dd').textContent = hex
+      panel.querySelector('dl').append(row)
+    }
+    main.append(panel)
+  }
+}
+form.addEventListener('change', render)
+render()
+</script>
+</html>
