@@ -1,0 +1,13 @@
+[colors]
+foreground = "#eedcb8"
+background = "#0c1a1e"
+cursor_bg = "#eedcb8"
+cursor_fg = "#0c1a1e"
+cursor_border = "#eedcb8"
+selection_fg = "#fff8eb"
+selection_bg = "#416f80"
+ansi = ["#76848a", "#d37161", "#5aaa88", "#d48820", "#50a7b6", "#e58b59", "#6ab8c8", "#f2e8d0"]
+brights = ["#8d8271", "#e07868", "#50a68a", "#e8a838", "#a8c8e0", "#ee9868", "#4ec4a8", "#fff8e6"]
+
+[metadata]
+name = "omega-dark"

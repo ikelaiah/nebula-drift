@@ -1,0 +1,13 @@
+[colors]
+foreground = "#F4ECFF"
+background = "#080512"
+cursor_bg = "#FFFFFF"
+cursor_fg = "#080512"
+cursor_border = "#FFFFFF"
+selection_fg = "#FFFFFF"
+selection_bg = "#735491"
+ansi = ["#857595", "#FF888B", "#80B879", "#F7C447", "#90B5FF", "#D29AFF", "#70D5CC", "#E6DAF6"]
+brights = ["#C2ADDA", "#FF8080", "#ADE49C", "#FFE89C", "#AAD5FF", "#D9A3F0", "#82D4CE", "#FFFFFF"]
+
+[metadata]
+name = "rosette-dark-hc"

@@ -1,0 +1,13 @@
+[colors]
+foreground = "#21172C"
+background = "#FFFCFA"
+cursor_bg = "#150C20"
+cursor_fg = "#FFFCFA"
+cursor_border = "#150C20"
+selection_fg = "#150C20"
+selection_bg = "#9F83B7"
+ansi = ["#150C20", "#89132C", "#336A36", "#6C3A00", "#333E87", "#60217F", "#075250", "#72647E"]
+brights = ["#594668", "#BE233C", "#397740", "#985800", "#164476", "#8A3397", "#007979", "#786D82"]
+
+[metadata]
+name = "rosette-light-hc"

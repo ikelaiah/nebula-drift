@@ -136,6 +136,34 @@ def terminals(theme, mode, palette, enhanced):
     yield f"mintty/{stem}.minttyrc", "\n".join(lines) + "\n"
     yield f"windows-terminal/{stem}.json", json.dumps(windows, indent=2) + "\n"
 
+    shared = dict(foreground=fg, background=bg)
+    shared["selection-foreground"] = text
+    shared["selection-background"] = selection
+
+    ghostty = {**shared, "cursor-color": cursor, "cursor-text": bg}
+    lines = [f"{key} = {value}" for key, value in ghostty.items()]
+    lines.extend(f"palette = {i}={value}" for i, value in enumerate(ansi))
+    yield f"ghostty/{stem}", "\n".join(lines) + "\n"
+
+    lines = ["[cursor]", f"color={bg[1:]} {cursor[1:]}", "", "[colors]"]
+    lines.extend(f"{key}={value[1:]}" for key, value in shared.items())
+    for row, values in (("regular", ansi[:8]), ("bright", ansi[8:])):
+        lines.extend(f"{row}{i}={value[1:]}" for i, value in enumerate(values))
+    yield f"foot/{stem}.ini", "\n".join(lines) + "\n"
+
+    wezterm = dict(foreground=fg, background=bg, cursor_bg=cursor, cursor_fg=bg,
+                   cursor_border=cursor, selection_fg=text, selection_bg=selection,
+                   ansi=ansi[:8], brights=ansi[8:])
+    lines = ["[colors]", *(f"{k} = {json.dumps(v)}" for k, v in wezterm.items()),
+             "", "[metadata]", f'name = "{stem}"']
+    yield f"wezterm/{stem}.toml", "\n".join(lines) + "\n"
+
+    rio = dict(shared, cursor=cursor)
+    for i, value in enumerate(ansi):
+        rio[("" if i < 8 else "light-") + NAMES[i % 8]] = value
+    lines = ["[colors]", *(f'{k} = "{v}"' for k, v in rio.items())]
+    yield f"rio/{stem}.toml", "\n".join(lines) + "\n"
+
 
 def vim_palettes(palettes):
     blocks = []
