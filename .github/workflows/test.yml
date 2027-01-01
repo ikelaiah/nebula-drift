@@ -20,7 +20,9 @@ jobs:
       - name: Install editors
         run: |
           sudo apt-get update
-          sudo apt-get install -y vim-gtk3 neovim xvfb xauth
+          sudo apt-get install -y vim-gtk3 neovim xvfb xauth foot
+      - name: Validate foot themes with the native parser
+        run: for file in terminals/foot/*.ini; do foot --check-config --config="$file"; done
       - name: Test GVim on a virtual display
         run: timeout 60 xvfb-run -a gvim -f -Nu NONE -U NONE -n -i NONE -c 'set nomore shortmess+=F' -c "if !has('gui_running') | cquit | endif" -S tests/omega/smoke.vim
       - name: Test Neovim
@@ -193,7 +195,7 @@ jobs:
           test "$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)" = "$GITHUB_SHA"
           gh release create "$TAG" --verify-tag --generate-notes \
             --title "Nebula Drift $TAG" \
-            --notes "Install nebula-drift-$TAG.zip for both themes, help and Lualine, or copy either .vim file to your colors/ directory. Use nebula-drift-omega or nebula-drift-rosette. See https://github.com/$GH_REPO/blob/$TAG/MIGRATION.md for v1 upgrades. The editors ZIP includes Zed, Helix, Kate and KDevelop themes. The terminal ZIP contains all 16 presets. Install nebula-drift-$TAG.vsix in VS Code or VSCodium for all eight themes." \
+            --notes "Install nebula-drift-$TAG.zip for both themes, help and Lualine, or copy either .vim file to your colors/ directory. Use nebula-drift-omega or nebula-drift-rosette. See https://github.com/$GH_REPO/blob/$TAG/MIGRATION.md for v1 upgrades. The editors ZIP includes Zed, Helix, Kate and KDevelop themes. The terminal ZIP includes all 64 presets and an installation guide. Install nebula-drift-$TAG.vsix in VS Code or VSCodium for all eight themes." \
             "nebula-drift-editors-$TAG.zip" \
             "nebula-drift-$TAG.zip" "nebula-drift-terminals-$TAG.zip" \
             "nebula-drift-$TAG.vsix" nebula-drift-omega.vim nebula-drift-rosette.vim SHA256SUMS

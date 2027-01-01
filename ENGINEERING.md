@@ -167,8 +167,15 @@ python3 tests/check.py
 
 Use `--theme omega` or `--theme rosette` to scope generation or verification.
 The generator builds the two complete standalone Vim files
-and writes dark and light presets for Alacritty, kitty, Mintty and Windows
-Terminal. Commit the TOML and regenerated files together. Review the diff
+and writes 64 terminal presets across Alacritty, kitty, Mintty, Windows
+Terminal, Ghostty, WezTerm, foot and Rio. Each has four standard and four
+high-contrast profiles. Run `python3 tests/terminal_profiles.py` to compare
+the decoded profiles with their source roles. CI also runs foot's native
+parser. Selection backgrounds must reach 3:1 against the canvas. Selected
+text must reach 4.5:1 where the format allows a separate foreground.
+Terminals that choose their own cursor or selection text can render differently.
+
+Commit the TOML and regenerated files together. Review the diff
 for profile names, cursor and selection colours and ANSI slot order.
 The check command reports missing or stale outputs without rewriting them.
 Generation requires Python 3.11+ only during development.
