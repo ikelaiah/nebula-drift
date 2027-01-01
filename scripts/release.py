@@ -13,7 +13,8 @@ import zipfile
 THEMES = ("nebula-drift-omega", "nebula-drift-rosette")
 PLUGIN = ("colors", "lua", "doc", "LICENSE", "MIGRATION.md")
 PRESETS = ("terminals", "LICENSE", "docs/terminals.md", "docs/assets/terminals")
-EDITORS = ("editors/zed", "editors/helix", "editors/kde", "LICENSE", "docs/editors.md", "docs/assets/editors")
+EDITORS = ("editors/zed", "editors/helix", "editors/kde", "editors/emacs",
+           "editors/geany", "editors/micro", "LICENSE", "docs/editors.md", "docs/assets/editors")
 NUMBER = r"(?:0|[1-9][0-9]*)"
 
 

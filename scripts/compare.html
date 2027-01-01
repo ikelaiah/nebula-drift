@@ -25,11 +25,17 @@ i {width:1rem; height:1rem; border-radius:50%; background:var(--ink); border:1px
 </style>
 <a href="https://ikelaiah.github.io/nebula-drift/">← Nebula Drift guide</a>
 <h1>Compare colours</h1>
-<p>Choose a terminal to compare native Bash screenshots alongside the same Python file in GVim. Open a screenshot for a closer look.</p>
+<p>Choose an editor and a terminal to compare Python and Bash across variants. Open a screenshot for a closer look.</p>
 <form>
 <label>Palette<select name="theme"><option value="both">Side by side</option><option value="omega">Omega</option><option value="rosette">Rosette</option></select></label>
 <label>Background<select name="mode"><option value="dark">Dark</option><option value="light">Light</option></select></label>
 <label>Contrast<select name="contrast"><option value="">Standard</option><option value="-hc">High contrast</option></select></label>
+<label>Editor<select name="editor">
+  <option value="gvim">GVim</option>
+  <option value="emacs">GNU Emacs</option>
+  <option value="geany">Geany</option>
+  <option value="micro">Micro</option>
+</select></label>
 <label>Terminal<select name="terminal">
   <option value="alacritty">Alacritty</option>
   <option value="foot">foot</option>
@@ -46,7 +52,7 @@ i {width:1rem; height:1rem; border-radius:50%; background:var(--ink); border:1px
 <template>
   <article>
     <h2></h2>
-    <h3>GVim</h3>
+    <h3 class="editor"></h3>
     <a><img alt=""></a>
     <h3 class="app"></h3>
     <a><img alt=""></a>
@@ -59,7 +65,8 @@ const palettes = PALETTES
 const form = document.querySelector('form')
 const main = document.querySelector('main')
 function render() {
-  const {theme, mode, contrast, terminal} = Object.fromEntries(new FormData(form))
+  const {theme, mode, contrast, editor, terminal} = Object.fromEntries(new FormData(form))
+  const editorName = form.elements.editor.selectedOptions[0].textContent
   const app = form.elements.terminal.selectedOptions[0].textContent
   const folder = terminal === 'alacritty' ? 'terminals/' : 'terminals/' + terminal + '/'
   main.replaceChildren()
@@ -72,9 +79,12 @@ function render() {
     const title = (name === 'omega' ? 'Omega' : 'Rosette') + ' · ' + mode + (contrast ? ' · high contrast' : '')
     panel.querySelector('h2').textContent = title
     panel.querySelector('.app').textContent = app
-    const sources = [name + '/' + mode + '/py' + contrast + '.png', folder + stem + '.png']
+    panel.querySelector('.editor').textContent = editorName
+    const code = editor === 'gvim' ? name + '/' + mode + '/py' + contrast + '.png'
+      : 'editors/' + editor + '/nebula-drift-' + stem + '.png'
+    const sources = [code, folder + stem + '.png']
     panel.querySelectorAll('img').forEach((image, i) => {
-      image.alt = title + (i ? ' in ' + app : ' in GVim')
+      image.alt = title + ' in ' + (i ? app : editorName)
       image.parentElement.href = image.src = sources[i]
     })
     for (const [role, hex] of Object.entries(colours)) {

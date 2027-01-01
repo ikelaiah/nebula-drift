@@ -1,5 +1,6 @@
-"""Check a directory of 32 real editor captures of samples/omega/python.py."""
+"""Verify the native editor galleries against the shared colour roles."""
 import argparse
+from hashlib import sha256
 from pathlib import Path
 import tomllib
 
@@ -21,16 +22,30 @@ def check(path, palette):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("captures", type=Path)
+    parser.add_argument("captures", type=Path, nargs="?",
+                        help="check the separate Zed, Helix, Kate and KDevelop capture set")
     args = parser.parse_args()
     sources = sorted((Path(__file__).resolve().parents[1] / "editors/helix").glob("*.toml"))
     if len(sources) != 8:
         raise ValueError("Expected eight variants")
+    seen = set()
     for source in sources:
         palette = tomllib.loads(source.read_text())["palette"]
-        for editor in ("zed", "helix", "kate", "kdevelop"):
-            check(args.captures / f"{editor}-{source.stem}.png", palette)
-    print("All 32 editor captures match the expected palettes")
+        if args.captures:
+            for editor in ("zed", "helix", "kate", "kdevelop"):
+                check(args.captures / f"{editor}-{source.stem}.png", palette)
+            continue
+        for editor in ("emacs", "geany", "micro"):
+            path = Path("assets/editors") / editor / (source.stem + ".png")
+            check(path, palette)
+            if path.read_bytes() != (Path("docs") / path).read_bytes():
+                raise ValueError(f"Refresh docs/{path}")
+            with Image.open(path) as image:
+                digest = sha256(image.convert("RGB").tobytes()).digest()
+            if digest in seen:
+                raise ValueError(f"Repeated screenshot: {path}")
+            seen.add(digest)
+    print(f"Verified {32 if args.captures else len(seen)} native editor captures")
 
 
 if __name__ == "__main__":

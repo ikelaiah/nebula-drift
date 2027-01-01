@@ -1,5 +1,11 @@
 # Nebula Drift changelog
 
+## [v2.6.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.6.0) — 2027-01-01
+
+- Added all eight Omega and Rosette variants to GNU Emacs, Geany and Micro. The [editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.6.0/nebula-drift-editors-v2.6.0.zip) includes 48 theme files for seven editors.
+- Added [24 native screenshots and installation instructions](docs/editors.md) and an editor selector in the [interactive comparison](https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html).
+- Added checks for theme generation, Emacs activation, Micro cursor lines, Geany selection colours and screenshot palettes.
+
 ## [v2.5.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.1) — 2027-01-01
 
 - Added 56 native screenshots to complete the [terminal gallery](docs/terminals.md#terminal-gallery). The terminal ZIP includes all 64 captures for offline viewing.

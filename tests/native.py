@@ -1,5 +1,7 @@
 """Check each native theme against independently packaged VS Code colours."""
+import configparser
 import json
+import shlex
 from pathlib import Path
 import tomllib
 import sys
@@ -15,12 +17,50 @@ class NativeThemes(unittest.TestCase):
     def test_variants(self):
         sources = sorted((ROOT / "vscode/themes").glob("*.json"))
         self.assertEqual(len(sources), 8)
-        for folder, ext in (("zed", "json"), ("helix", "toml"), ("kde", "theme")):
+        for folder, ext in (("zed", "json"), ("helix", "toml"), ("kde", "theme"),
+                            ("geany", "conf"), ("micro", "micro"), ("emacs", "el")):
+            suffix = "-theme" if folder == "emacs" else ""
             self.assertEqual({p.name for p in (ROOT / folder).iterdir()},
-                             {f"nebula-drift-{p.stem}.{ext}" for p in sources})
+                             {f"nebula-drift-{p.stem}{suffix}.{ext}" for p in sources})
         for path in sources:
             with self.subTest(theme=path.stem):
                 self.check_theme(path)
+
+    def check_additional_editors(self, slug, palette):
+        emacs = (ROOT / "emacs" / (slug + "-theme.el")).read_text()
+        self.assertIn(f"(deftheme {slug} ", emacs)
+        self.assertIn(f"(provide-theme '{slug})", emacs)
+        geany = configparser.ConfigParser(interpolation=None)
+        geany.read(ROOT / "geany" / (slug + ".conf"), encoding="utf-8")
+        styles = geany["named_styles"]
+        micro = {}
+        for line in (ROOT / "micro" / (slug + ".micro")).read_text().splitlines():
+            cmd, key, value = shlex.split(line)
+            self.assertEqual(cmd, "color-link")
+            self.assertNotIn(key, micro)
+            micro[key] = value.split()[-1].split(",")
+
+        for role, face, style, group in (
+            ("text", "default", "default", "default"),
+            ("keyword", "font-lock-keyword-face", "keyword_1", "statement"),
+            ("function", "font-lock-function-name-face", "function", "identifier"),
+            ("type", "font-lock-type-face", "type", "type"),
+            ("string", "font-lock-string-face", "string_1", "constant.string"),
+            ("comment", "font-lock-comment-face", "comment_line", "comment"),
+            ("operator", "font-lock-operator-face", "operator", "symbol.operator"),
+            ("number", "font-lock-number-face", "number_1", "constant.number"),
+        ):
+            colour = palette[role]
+            self.assertIn(f"'({face} ((t (:foreground \"{colour}\"", emacs)
+            self.assertEqual(styles[style].split(";")[0], "0x" + colour[1:])
+            self.assertEqual(micro[group][0], colour)
+        for role, style, group in (("canvas", "default", "default"), ("selection", "selection", "selection")):
+            self.assertEqual(styles[style].split(";")[1], "0x" + palette[role][1:])
+            self.assertEqual(micro[group][1], palette[role])
+        self.assertEqual(micro["cursor-line"], [palette["line"]])
+        self.assertEqual(styles["current_line"].split(";")[1], "0x" + palette["line"][1:])
+        self.assertEqual(styles["selection"].split(";")[2:], ["true", "true"])
+        self.assertEqual(micro["selection"][0], palette["selected_text"])
 
     def check_theme(self, path):
         reference = json.loads(path.read_bytes())
@@ -41,6 +81,7 @@ class NativeThemes(unittest.TestCase):
                 vscode = "terminal.ansi" + ("Bright" if bright else "") + hue.title()
                 self.assertEqual(style[terminal], reference["colors"][vscode])
         palette = hx.pop("palette")
+        self.check_additional_editors(slug, palette)
         for rule in hx.values():
             for field in ("fg", "bg"):
                 if field in rule:

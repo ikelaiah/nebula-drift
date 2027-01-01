@@ -19,6 +19,9 @@ Both come in dark and light, each with a high-contrast option.
 |---|---|---|
 | Vim and Neovim | Tested with Vim 9.1 and Neovim 0.11.5. Omega needs true colour. Rosette also supports xterm-256. | [Plugin or standalone Vim file](docs/install.md) |
 | VS Code and VSCodium | VS Code API 1.85 or newer | [Install the VSIX](docs/vscode.md#install-the-vsix) |
+| GNU Emacs | Graphical Emacs 30.1 | [Load a custom theme](docs/editors.md#gnu-emacs) |
+| Geany | Geany 2.0 colour schemes | [Install the configuration files](docs/editors.md#geany) |
+| Micro | Micro 2.0.14 in a true-colour terminal | [Select a colour scheme](docs/editors.md#micro) |
 | Zed | Native JSON themes | [Copy the theme files](docs/editors.md#zed) |
 | Helix | TOML themes and a true-colour terminal | [Install and select a theme](docs/editors.md#helix) |
 | Kate and KDevelop | Shared KDE syntax highlighting themes | [Install once for both editors](docs/editors.md#kate-and-kdevelop) |
@@ -34,18 +37,21 @@ Both come in dark and light, each with a high-contrast option.
 
 [![vimcolorschemes previews](https://img.shields.io/badge/vimcolorschemes-4%20previews-416f80)](https://vimcolorschemes.com/r/ikelaiah/nebula-drift) · [Omega dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=dark) · [Omega light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-omega&background=light) · [Rosette dark](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=dark) · [Rosette light](https://vimcolorschemes.com/r/ikelaiah/nebula-drift?colorscheme=nebula-drift-rosette&background=light)
 
-**[Nebula Drift v2.5.1](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.1)**
-adds [64 native terminal screenshots](docs/terminals.md#terminal-gallery).
-[Switch terminals in the interactive comparison](https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html)
-or [download the presets and offline gallery](https://github.com/ikelaiah/nebula-drift/releases/download/v2.5.1/nebula-drift-terminals-v2.5.1.zip).
+**[Nebula Drift v2.6.0](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.6.0)**
+adds **GNU Emacs, Geany and Micro** in all eight variants.
+[Browse 24 native screenshots](docs/editors.md#editor-gallery) or
+[switch editors in the interactive comparison](https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html).
 Upgrading from v1? Follow the
 [migration guide](MIGRATION.md) before updating Rosette.
 
-## Zed, Helix, Kate and KDevelop
+## Native editor themes
 
-[Download the editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.5.1/nebula-drift-editors-v2.5.1.zip) and
-[follow the illustrated guide](docs/editors.md). Copy the JSON files for Zed,
-the TOML files for Helix or the shared KDE theme files for Kate and KDevelop.
+[Download the editors ZIP](https://github.com/ikelaiah/nebula-drift/releases/download/v2.6.0/nebula-drift-editors-v2.6.0.zip) and
+[follow the illustrated guide](docs/editors.md). Choose your editor’s folder after extracting the ZIP. Kate and KDevelop share the KDE files.
+
+| Emacs · Omega Dark | Geany · Rosette Light | Micro · Omega Light High Contrast |
+|---|---|---|
+| ![Emacs with Omega Dark](assets/editors/emacs/nebula-drift-omega-dark.png) | ![Geany with Rosette Light](assets/editors/geany/nebula-drift-rosette-light.png) | ![Micro with Omega Light High Contrast](assets/editors/micro/nebula-drift-omega-light-hc.png) |
 
 | Omega Dark in Zed | Rosette Light in Helix |
 |---|---|
@@ -53,7 +59,7 @@ the TOML files for Helix or the shared KDE theme files for Kate and KDevelop.
 
 ## VS Code and VSCodium
 
-The v2.5.1 extension includes all eight variants, workbench colours, TextMate
+The v2.6.0 extension includes all eight variants, workbench colours, TextMate
 and semantic highlighting, Git decorations and integrated terminal colours.
 [Install the VSIX and compare screenshots](docs/vscode.md). In the Command
 Palette, choose **Preferences: Color Theme** and search for **Nebula Drift**.
@@ -242,16 +248,16 @@ the extension for high contrast, for example `omega-dark-hc.toml`.
 
 ## Release downloads
 
-Choose the files you need from the [v2.5.1 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.5.1).
+Choose the files you need from the [v2.6.0 release](https://github.com/ikelaiah/nebula-drift/releases/tag/v2.6.0).
 
 | File | Contents |
 |---|---|
-| `nebula-drift-v2.5.1.zip` | Both themes, Lualine, Vim help, licence and migration guide |
-| `nebula-drift-terminals-v2.5.1.zip` | 64 terminal presets, installation guide, 64 screenshots and licence |
+| `nebula-drift-v2.6.0.zip` | Both themes, Lualine, Vim help, licence and migration guide |
+| `nebula-drift-terminals-v2.6.0.zip` | 64 terminal presets, installation guide, 64 screenshots and licence |
 | `nebula-drift-omega.vim` | Standalone Omega colourscheme |
 | `nebula-drift-rosette.vim` | Standalone Rosette colourscheme |
-| `nebula-drift-v2.5.1.vsix` | Eight themes for VS Code and VSCodium |
-| `nebula-drift-editors-v2.5.1.zip` | Zed, Helix, Kate and KDevelop themes, illustrated guide and licence |
+| `nebula-drift-v2.6.0.vsix` | Eight themes for VS Code and VSCodium |
+| `nebula-drift-editors-v2.6.0.zip` | 48 theme files for seven editors, illustrated guide and licence |
 | `SHA256SUMS` | SHA-256 checksums for the six files above |
 
 To verify a complete download, place all seven files in one directory and

@@ -82,7 +82,9 @@ class Generation(unittest.TestCase):
             self.assertEqual(before, self.snapshot())
             self.generate()
             changed = [path for path, data in self.snapshot().items() if before[path] != data]
-            self.assertEqual(len(changed), 13)
+            self.assertEqual(len(changed), 16)
+            for folder, suffix in (("emacs", "-theme.el"), ("geany", ".conf"), ("micro", ".micro")):
+                self.assertIn(Path(f"editors/{folder}/nebula-drift-{name}-dark{suffix}"), changed)
             for editor, ext in (("zed", "json"), ("helix", "toml"), ("kde", "theme")):
                 self.assertIn(Path(f"editors/{editor}/nebula-drift-{name}-dark.{ext}"), changed)
             self.assertIn(Path(f"editors/vscode/themes/{name}-dark.json"), changed)
