@@ -99,6 +99,27 @@ For a pixel mismatch, check the annotated filename and
 bounding box, then compare the capture and `.diff.png` in the
 `gvim-screenshots` artifact before changing any reference.
 
+### Native terminal gallery
+
+The 64 reference images are captures of the applications themselves. On
+Linux we used Alacritty 0.15.1, foot 1.21.0 under Weston, Ghostty 1.4.0,
+kitty 0.41.1, Rio 0.6.1 and WezTerm 20240203. On Windows Server 2025 we used
+Git for Windows Mintty and Windows Terminal 1.25.3551.0 in portable mode.
+
+Load the matching preset in a clean profile with DejaVu Sans Mono at 13 pt
+(17 px in Rio). Use a 52 × 15 grid or a similar 540 × 340 window. Run
+`bash samples/shared/terminal.sh Omega 'Dark · High contrast'` with the
+matching labels. Capture the terminal content without window chrome or a
+mouse pointer. Press a key to exit. Review text, glyphs and both ANSI rows.
+
+Save the PNG under `assets/terminals/<app>/<stem>.png`. Alacritty retains
+the original flat paths. Mirror the file under `docs/assets/terminals` and
+run `python3 tests/terminal_gallery.py` with Pillow. CI checks the committed
+screenshots against the shipped profiles. It does not launch the terminals.
+Rio's Vulkan captures match sRGB to Display P3 conversion within one level
+per channel on ANSI swatches. All other swatches and all backgrounds must
+match exactly. The separate GVim comparison still runs against live renders.
+
 ### Neovim plugin screens
 
 `tests/ecosystem.sh` runs ten layouts per variant with pinned plugins. Each
@@ -244,8 +265,8 @@ from HEAD, so commit intended runtime changes before rehearsing.
 npm ci --prefix tools/vsce --ignore-scripts
 python3 tests/release.py
 tmp=$(mktemp -d)
-python3 scripts/release.py build "$tmp/assets" --tag v2.5.0
-python3 scripts/release.py verify "$tmp/assets" --tag v2.5.0
+python3 scripts/release.py build "$tmp/assets" --tag v2.5.1
+python3 scripts/release.py verify "$tmp/assets" --tag v2.5.1
 ```
 
 These commands do not create a Git tag or contact GitHub. Omit both
@@ -264,8 +285,8 @@ including prereleases, fail validation. Tag deletions cannot publish.
    the intended commit on main has passed checks. Review the
    migration guide and preview files. Make sure the version is unused.
 2. When ready to publish, tag the reviewed commit and push only that tag.
-   For example, `git tag -a v2.5.0 <commit> -m "Nebula Drift v2.5.0"`
-   followed by `git push origin refs/tags/v2.5.0` triggers publication.
+   For example, `git tag -a v2.5.1 <commit> -m "Nebula Drift v2.5.1"`
+   followed by `git push origin refs/tags/v2.5.1` triggers publication.
 3. Follow the tag run through **verify**. Only **publish** gets write access.
    It checks the manifest digest from the build, the file checksums and
    the remote tag's commit, then creates a GitHub Release with generated

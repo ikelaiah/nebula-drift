@@ -25,18 +25,30 @@ i {width:1rem; height:1rem; border-radius:50%; background:var(--ink); border:1px
 </style>
 <a href="https://ikelaiah.github.io/nebula-drift/">← Nebula Drift guide</a>
 <h1>Compare colours</h1>
-<p>Choose a variant to see the same Python file in GVim and shell in Alacritty. Open a screenshot for a closer look.</p>
+<p>Choose a terminal to compare native Bash screenshots alongside the same Python file in GVim. Open a screenshot for a closer look.</p>
 <form>
 <label>Palette<select name="theme"><option value="both">Side by side</option><option value="omega">Omega</option><option value="rosette">Rosette</option></select></label>
 <label>Background<select name="mode"><option value="dark">Dark</option><option value="light">Light</option></select></label>
 <label>Contrast<select name="contrast"><option value="">Standard</option><option value="-hc">High contrast</option></select></label>
+<label>Terminal<select name="terminal">
+  <option value="alacritty">Alacritty</option>
+  <option value="foot">foot</option>
+  <option value="ghostty">Ghostty</option>
+  <option value="kitty">kitty</option>
+  <option value="mintty">Mintty</option>
+  <option value="rio">Rio</option>
+  <option value="wezterm">WezTerm</option>
+  <option value="windows-terminal">Windows Terminal</option>
+</select></label>
 </form>
 <noscript>Enable JavaScript to switch palettes or use the static galleries in the guide.</noscript>
 <main aria-live="polite"></main>
 <template>
   <article>
     <h2></h2>
+    <h3>GVim</h3>
     <a><img alt=""></a>
+    <h3 class="app"></h3>
     <a><img alt=""></a>
     <h3>Colour reference</h3>
     <dl></dl>
@@ -264,7 +276,9 @@ const palettes = {
 const form = document.querySelector('form')
 const main = document.querySelector('main')
 function render() {
-  const {theme, mode, contrast} = Object.fromEntries(new FormData(form))
+  const {theme, mode, contrast, terminal} = Object.fromEntries(new FormData(form))
+  const app = form.elements.terminal.selectedOptions[0].textContent
+  const folder = terminal === 'alacritty' ? 'terminals/' : 'terminals/' + terminal + '/'
   main.replaceChildren()
   for (const name of theme === 'both' ? ['omega', 'rosette'] : [theme]) {
     const stem = name + '-' + mode + contrast
@@ -274,9 +288,10 @@ function render() {
     panel.style.color = colours.Text
     const title = (name === 'omega' ? 'Omega' : 'Rosette') + ' · ' + mode + (contrast ? ' · high contrast' : '')
     panel.querySelector('h2').textContent = title
-    const sources = [name + '/' + mode + '/py' + contrast + '.png', 'terminals/' + stem + '.png']
+    panel.querySelector('.app').textContent = app
+    const sources = [name + '/' + mode + '/py' + contrast + '.png', folder + stem + '.png']
     panel.querySelectorAll('img').forEach((image, i) => {
-      image.alt = title + (i ? ' in Alacritty' : ' in GVim')
+      image.alt = title + (i ? ' in ' + app : ' in GVim')
       image.parentElement.href = image.src = sources[i]
     })
     for (const [role, hex] of Object.entries(colours)) {

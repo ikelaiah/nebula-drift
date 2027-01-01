@@ -109,7 +109,7 @@ jobs:
   visual:
     if: github.event.deleted != true
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -118,6 +118,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq vim-gtk3 xvfb xauth xdotool imagemagick fonts-dejavu-core python3-pil
+      - name: Verify 64 native terminal screenshots
+        run: /usr/bin/python3 tests/terminal_gallery.py
       - name: Test GVim frame stability and regression detection
         run: /usr/bin/python3 tests/frame_stability.py
       - name: Compare 36 GVim captures across variants and contrast modes
@@ -195,7 +197,7 @@ jobs:
           test "$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)" = "$GITHUB_SHA"
           gh release create "$TAG" --verify-tag --generate-notes \
             --title "Nebula Drift $TAG" \
-            --notes "Install nebula-drift-$TAG.zip for both themes, help and Lualine, or copy either .vim file to your colors/ directory. Use nebula-drift-omega or nebula-drift-rosette. See https://github.com/$GH_REPO/blob/$TAG/MIGRATION.md for v1 upgrades. The editors ZIP includes Zed, Helix, Kate and KDevelop themes. The terminal ZIP includes all 64 presets and an illustrated installation guide. Ghostty, WezTerm, foot and Rio join Alacritty, kitty, Mintty and Windows Terminal. Compare standard and high-contrast colours at https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html. Install nebula-drift-$TAG.vsix in VS Code or VSCodium for all eight themes." \
+            --notes "Install nebula-drift-$TAG.zip for both themes, help and Lualine, or copy either .vim file to your colors/ directory. Use nebula-drift-omega or nebula-drift-rosette. See https://github.com/$GH_REPO/blob/$TAG/MIGRATION.md for v1 upgrades. The editors ZIP includes Zed, Helix, Kate and KDevelop themes. The terminal ZIP includes all 64 presets and a gallery of 64 native screenshots. Switch between eight terminals in the interactive comparison at https://ikelaiah.github.io/nebula-drift/assets/content/assets/compare.html. Install nebula-drift-$TAG.vsix in VS Code or VSCodium for all eight themes." \
             "nebula-drift-editors-$TAG.zip" \
             "nebula-drift-$TAG.zip" "nebula-drift-terminals-$TAG.zip" \
             "nebula-drift-$TAG.vsix" nebula-drift-omega.vim nebula-drift-rosette.vim SHA256SUMS
