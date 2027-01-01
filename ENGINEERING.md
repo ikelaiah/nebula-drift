@@ -74,6 +74,7 @@ for test in tokens screenshots; do
   nvim --headless -u NONE -i NONE -l tests/omega/$test.lua
 done
 xvfb-run -a gvim -f -Nu NONE -U NONE -n -i NONE -S tests/omega/smoke.vim
+python3 tests/frame_stability.py
 xvfb-run -a bash scripts/screenshots.sh captures
 python3 tests/visual.py captures
 ```
@@ -86,7 +87,15 @@ The capture script requests 86 columns for a single file and 100 for a
 split. After startup, `scripts/capture-ready.vim` waits for the expected
 geometry across a redraw. A split needs 49 columns on the left, one divider
 and 50 columns on the right. If the layout never settles, capture fails
-after 15 seconds. For a pixel mismatch, check the annotated filename and
+after 15 seconds.
+
+Once GVim signals readiness, `scripts/capture_frame.py` samples the window
+with a 100 ms pause between grabs. It requires three consecutive identical
+PNGs with metadata stripped and fails after 20 samples. Only then does
+`tests/visual.py` compare the saved frame with the reviewed reference.
+A mismatch fails the check without recapturing.
+
+For a pixel mismatch, check the annotated filename and
 bounding box, then compare the capture and `.diff.png` in the
 `gvim-screenshots` artifact before changing any reference.
 

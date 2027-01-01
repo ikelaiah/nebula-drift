@@ -37,7 +37,7 @@ for theme in omega rosette; do
           echo "GVim layout did not settle for $theme/$mode/$sample$suffix" >&2
           exit 1
         fi
-        import -window "${window%%$'\n'*}" -strip "$output/$theme/$mode/${sample##*.}$suffix.png"
+        python3 scripts/capture_frame.py "${window%%$'\n'*}" "$output/$theme/$mode/${sample##*.}$suffix.png"
         kill "$pid"
         wait "$pid" || true
         trap - EXIT
